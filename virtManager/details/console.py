@@ -134,21 +134,35 @@ def build_keycombo_menu(on_send_key_fn):
 
 
 class vmmOverlayToolbar:
-    def __init__(self, on_leave_fn, on_send_key_fn):
+    def __init__(self, on_leave_fn, on_send_key_fn, on_minimize_fn):
+        self._minimize_button = None
         self._send_key_button = None
         self._keycombo_menu = None
         self._toolbar = None
 
-        self.timed_revealer = None
-        self._init_ui(on_leave_fn, on_send_key_fn)
+        self._settings = Gtk.Settings.get_default()
+        self._settings_signal = None
 
-    def _init_ui(self, on_leave_fn, on_send_key_fn):
+        self.timed_revealer = None
+        self._init_ui(on_leave_fn, on_send_key_fn, on_minimize_fn)
+
+    def _init_ui(self, on_leave_fn, on_send_key_fn, on_minimize_fn):
         self._keycombo_menu = build_keycombo_menu(on_send_key_fn)
 
         self._toolbar = Gtk.Toolbar()
         self._toolbar.set_show_arrow(False)
         self._toolbar.set_style(Gtk.ToolbarStyle.BOTH_HORIZ)
         self._toolbar.get_accessible().set_name("Fullscreen Toolbar")
+
+        # Minimize button
+        self._minimize_button = Gtk.ToolButton()
+        self._minimize_button.set_label(_("Minimize"))
+        self._minimize_button.set_icon_name("window-minimize")
+        self._minimize_button.set_tooltip_text(_("Minimize window"))
+        self._minimize_button.set_no_show_all(True)
+        self._minimize_button.get_accessible().set_name("Fullscreen Minimize")
+        self._minimize_button.connect("clicked", on_minimize_fn)
+        self._toolbar.add(self._minimize_button)
 
         # Exit button
         button = Gtk.ToolButton()
@@ -170,6 +184,13 @@ class vmmOverlayToolbar:
 
         self.timed_revealer = _TimedRevealer(self._toolbar)
 
+        self._sync_minimize_button()
+        if self._settings is not None:
+            self._settings_signal = self._settings.connect(
+                "notify::gtk-decoration-layout",
+                self._on_decoration_layout_changed_cb,
+            )
+
     def _on_send_key_button_clicked_cb(self, src):
         event = Gtk.get_current_event()
         win = self._toolbar.get_window()
@@ -180,11 +201,31 @@ class vmmOverlayToolbar:
             win, rect, Gdk.Gravity.NORTH_WEST, Gdk.Gravity.NORTH_WEST, event
         )
 
+    def _on_decoration_layout_changed_cb(self, *args):
+        self._sync_minimize_button()
+
+    def _wm_supports_minimize(self):
+        if self._settings is None:
+            return False
+
+        layout = self._settings.get_property("gtk-decoration-layout") or ""
+        return "minimize" in layout.replace(":", ",").split(",")
+
+    def _sync_minimize_button(self):
+        if self._minimize_button is not None:
+            self._minimize_button.set_visible(self._wm_supports_minimize())
+
     def cleanup(self):
+        if self._settings is not None and self._settings_signal is not None:
+            self._settings.disconnect(self._settings_signal)
+        self._settings = None
+        self._settings_signal = None
+
         self._keycombo_menu.destroy()
         self._keycombo_menu = None
         self._toolbar.destroy()
         self._toolbar = None
+        self._minimize_button = None
         self.timed_revealer.cleanup()
         self.timed_revealer = None
 
@@ -369,7 +410,9 @@ class vmmConsolePages(vmmGObjectUI):
         self._keycombo_menu = build_keycombo_menu(self._do_send_key)
 
         self._overlay_toolbar_fullscreen = vmmOverlayToolbar(
-            on_leave_fn=self._leave_fullscreen, on_send_key_fn=self._do_send_key
+            on_leave_fn=self._leave_fullscreen,
+            on_send_key_fn=self._do_send_key,
+            on_minimize_fn=self._minimize_window,
         )
         self.widget("console-overlay").add_overlay(
             self._overlay_toolbar_fullscreen.timed_revealer.get_overlay_widget()
@@ -518,6 +561,9 @@ class vmmConsolePages(vmmGObjectUI):
 
     def _leave_fullscreen(self, ignore=None):
         self.emit("leave-fullscreen")
+
+    def _minimize_window(self, ignore=None):
+        self.topwin.iconify()
 
     def _change_fullscreen(self, do_fullscreen):
         if do_fullscreen:
