@@ -711,7 +711,7 @@ class Installer:
         try:
             self._prepare(guest, meter)
 
-            if not dry and not self._is_reinstall:
+            if not dry and not self._is_reinstall and not return_xml:
                 for dev in disks:
                     dev.build_storage(meter)
 
