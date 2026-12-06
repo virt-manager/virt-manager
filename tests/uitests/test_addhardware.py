@@ -170,6 +170,14 @@ def testAddDisks2(app):
     tab.find("GiB", "spin button").set_text("200000")
     _finish(addhw, check=details)
 
+    # SATA disk reported as SSD
+    addhw = _open_addhw(app, details)
+    tab = _select_hw(addhw, "Storage", "storage-tab")
+    tab.combo_select("Bus type:", "SATA")
+    tab.find("Advanced options", "toggle button").click_expander()
+    tab.combo_select("Rotation rate:", "SSD")
+    _finish(addhw, check=details)
+
     # USB disk with removable setting
     addhw = _open_addhw(app, details)
     tab = _select_hw(addhw, "Storage", "storage-tab")

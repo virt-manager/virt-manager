@@ -797,6 +797,7 @@ class vmmDomain(vmmLibvirtObject):
         discard=_SENTINEL,
         bus=_SENTINEL,
         serial=_SENTINEL,
+        rotation_rate=_SENTINEL,
     ):
         xmlobj = self._make_xmlobj_to_define()
         editdev = self._lookup_device_to_define(xmlobj, devobj, do_hotplug)
@@ -823,6 +824,8 @@ class vmmDomain(vmmLibvirtObject):
             editdev.driver_cache = cache or None
         if discard != _SENTINEL:
             editdev.driver_discard = discard or None
+        if rotation_rate != _SENTINEL:
+            editdev.rotation_rate = rotation_rate
 
         if bus != _SENTINEL:
             editdev.change_bus(self.xmlobj, bus)

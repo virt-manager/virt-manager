@@ -20,6 +20,10 @@
       <readonly/>
       <address type='drive' controller='0' bus='0' target='0' unit='3'/>
     </disk>
+    <disk type="file" device="disk">
+      <source file="/var/lib/libvirt/images/ssd.img"/>
+      <target dev="sdb" bus="sata" rotation_rate="1"/>
+    </disk>
   </devices>
 </domain>
 
