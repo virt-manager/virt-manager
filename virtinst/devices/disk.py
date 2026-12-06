@@ -217,6 +217,9 @@ class DeviceDisk(Device):
     DEVICE_CDROM = "cdrom"
     DEVICE_FLOPPY = "floppy"
 
+    # Buses where libvirt accepts <target rotation_rate=.../>
+    ROTATION_RATE_BUSES = ["scsi", "ide", "sata"]
+
     TYPE_FILE = "file"
     TYPE_BLOCK = "block"
     TYPE_DIR = "dir"
@@ -1020,6 +1023,8 @@ class DeviceDisk(Device):
         self.bus = newbus
 
         self.address.clear()
+        if newbus not in self.ROTATION_RATE_BUSES:
+            self.rotation_rate = None
 
         if oldprefix == self.get_target_prefix()[0]:
             return

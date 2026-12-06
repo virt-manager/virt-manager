@@ -692,6 +692,11 @@ def testDiskChangeBus():
     disk = guest.devices.disk[2]
     disk.change_bus(guest, "scsi")
 
+    # rotation_rate is dropped for buses libvirt rejects it on
+    disk = guest.devices.disk[3]
+    disk.change_bus(guest, "virtio")
+    assert disk.rotation_rate is None
+
     _alter_compare(conn, guest.get_xml(), outfile)
 
 
