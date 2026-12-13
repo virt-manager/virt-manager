@@ -54,6 +54,7 @@ def has_old_osinfo():
 class _URIs:
     def __init__(self):
         self._conn_cache = {}
+        self._conn_cache_owners = {}
         self._testdriver_cache = None
         self._testdriver_error = None
         self._testdriver_default = None
@@ -169,6 +170,11 @@ class _URIs:
             self._conn_cache[uri] = {}
             for key, value in conn._fetch_cache.items():
                 self._conn_cache[uri][key] = value[:]
+            # The cached objects reference this connection via
+            # weakref.proxy, so it must outlive them: otherwise every
+            # later connection for this URI gets objects pointing to
+            # a dead connection and fails with ReferenceError
+            self._conn_cache_owners[uri] = conn
 
         # Prime the internal connection cache
         for key, value in self._conn_cache[uri].items():
