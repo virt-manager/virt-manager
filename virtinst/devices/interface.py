@@ -16,10 +16,10 @@ from ..xmlbuilder import XMLBuilder, XMLChildProperty, XMLProperty
 def _random_mac(conn):
     """Generate a random MAC address.
 
+    52-54-00 default unless a driver overrides it
     00-16-3E allocated to xensource
-    52-54-00 used by qemu/kvm
 
-    The OUI list is available at https://standards.ieee.org/regauth/oui/oui.txt.
+    The OUI list is available at https://standards-oui.ieee.org/oui/oui.txt.
 
     The remaining 3 fields are random, with the first bit of the first
     random field set 0.
@@ -27,11 +27,10 @@ def _random_mac(conn):
     @return: MAC address string
     """
 
-    if conn.is_qemu():
-        oui = [0x52, 0x54, 0x00]
-    else:
-        # Xen
+    if conn.is_xen():
         oui = [0x00, 0x16, 0x3E]
+    else:
+        oui = [0x52, 0x54, 0x00]
 
     mac = oui + [random.randint(0x00, 0xFF), random.randint(0x00, 0xFF), random.randint(0x00, 0xFF)]
     return ":".join(["%02x" % x for x in mac])
