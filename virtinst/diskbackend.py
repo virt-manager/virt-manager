@@ -627,12 +627,7 @@ class CloneStorageCreator(_StorageCreator):
         meter.start(text, size_bytes)
 
         # Plain file clone
-        try:
-            self._clone_local(meter, size_bytes, cancel_event)
-        except CloneCancelled:
-            # Don't leave a half written file behind
-            self.rollback()
-            raise
+        self._clone_local(meter, size_bytes, cancel_event)
 
     def _clone_local(self, meter, size_bytes, cancel_event=None):
         if self._input_path == "/dev/null":  # pragma: no cover
