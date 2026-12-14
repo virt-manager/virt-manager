@@ -62,7 +62,7 @@ from virtinst.devices import *  # pylint: disable=wildcard-import
 from virtinst.install.installer import Installer
 
 from virtinst.guest import Guest
-from virtinst.cloner import Cloner
+from virtinst.cloner import Cloner, CloneCancelled
 from virtinst.snapshot import DomainSnapshot
 
 from virtinst.connection import VirtinstConnection

@@ -9,6 +9,7 @@
 
 import re
 import os
+import threading
 from itertools import chain
 
 import libvirt
@@ -19,6 +20,7 @@ from . import xmlutil
 from .guest import Guest
 from .devices import DeviceInterface
 from .devices import DeviceDisk
+from .diskbackend import CloneCancelled
 from .logger import log
 from .devices import DeviceChannel
 from .devices import DeviceSerial
@@ -334,6 +336,9 @@ class Cloner:
         self._replace = False
         self._reflink = False
 
+        self._cancel_event = threading.Event()
+        self._was_cancelled = False
+
     #################
     # Init routines #
     #################
@@ -588,15 +593,70 @@ class Cloner:
         diff = xmlutil.diff(self._src_guest.get_xml(), self._new_guest.get_xml())
         log.debug("Clone guest xml diff:\n%s", diff)
 
+    ###################
+    # Cancel handling #
+    ###################
+
+    def _get_clone_diskinfos(self):
+        diskinfos = self.get_diskinfos()
+        if self._nvram_diskinfo:
+            diskinfos.append(self._nvram_diskinfo)
+        return [d for d in diskinfos if d.is_clone_requested()]
+
+    def cancel(self):
+        """
+        Ask a running start_duplicate() to stop. This is safe to call
+        from another thread. start_duplicate() will then clean up
+        and raise CloneCancelled.
+        """
+        log.debug("Clone cancel requested")
+        self._cancel_event.set()
+
+    def is_cancelable(self):
+        """
+        Whether cancel() is worth offering to the user. A copy that
+        libvirt performs can't be stopped part way through, so cancel is
+        only noticed between disks. Without another disk after it,
+        there would be nothing to stop.
+        """
+        diskinfos = self._get_clone_diskinfos()
+        if len(diskinfos) > 1:
+            return True
+        return any(d.new_disk.can_interrupt_build() for d in diskinfos)
+
+    @property
+    def was_cancelled(self):
+        """
+        True if start_duplicate() stopped because of cancel()
+        """
+        return self._was_cancelled
+
+    def _raise_if_cancelled(self):
+        if self._cancel_event.is_set():
+            raise CloneCancelled(_("Clone cancelled"))
+
+    def _rollback_storage(self, disks):
+        for disk in disks:
+            try:
+                disk.rollback_storage()
+            except Exception:
+                log.warning(
+                    "Error removing cloned storage %s", disk.get_source_path(), exc_info=True
+                )
+
     def start_duplicate(self, meter=None):
         """
         Actually perform the duplication: cloning disks if needed and defining
         the new clone xml.
+
+        If cancel() is called, stops as soon as possible, removes the new
+        guest and any storage this call created, and raises CloneCancelled.
         """
         log.debug("Starting duplicate.")
         meter = progress.ensure_meter(meter)
 
         dom = None
+        started_disks = []
         try:
             # Replace orig VM if required
             if self._replace:
@@ -605,18 +665,21 @@ class Cloner:
             # Define domain early to catch any xml errors before duping storage
             dom = self.conn.defineXML(self._new_guest.get_xml())
 
-            diskinfos = self.get_diskinfos()
-            if self._nvram_diskinfo:
-                diskinfos.append(self._nvram_diskinfo)
+            for diskinfo in self._get_clone_diskinfos():
+                self._raise_if_cancelled()
+                started_disks.append(diskinfo.new_disk)
+                diskinfo.new_disk.build_storage(meter, self._cancel_event)
 
-            for diskinfo in diskinfos:
-                if not diskinfo.is_clone_requested():
-                    continue
-                diskinfo.new_disk.build_storage(meter)
+            # A copy libvirt is doing can't be interrupted, so cancel may
+            # only have been requested once the last disk was underway
+            self._raise_if_cancelled()
         except Exception as e:
             log.debug("Duplicate failed: %s", str(e))
             if dom:
                 dom.undefine()
+            if isinstance(e, CloneCancelled):
+                self._was_cancelled = True
+                self._rollback_storage(started_disks)
             raise
 
         log.debug("Duplicating finished.")
