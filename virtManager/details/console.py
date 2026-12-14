@@ -379,8 +379,12 @@ class vmmConsolePages(vmmGObjectUI):
         # make them fill the whole window, and they paint the non-VM areas of
         # the viewer black. But when scaling is enabled, the viewer widget is
         # constrained. This change makes sure the non-VM portions in that case
-        # are also colored black, rather than the default theme window color.
-        self.widget("console-gfx-viewport").modify_bg(Gtk.StateType.NORMAL, Gdk.Color(0, 0, 0))
+        # are also colored black (by default), rather than the default theme
+        # window color. The color is configurable in the preferences.
+        self._refresh_background_color()
+        self.add_gsettings_handle(
+            self.config.on_console_background_color_changed(self._refresh_background_color)
+        )
 
         self.widget("console-pages").set_show_tabs(False)
         self.widget("serial-pages").set_show_tabs(False)
@@ -452,6 +456,13 @@ class vmmConsolePages(vmmGObjectUI):
 
         for g in self._accel_groups:
             self.topwin.add_accel_group(g)
+
+    def _refresh_background_color(self):
+        # Fall back to black if the stored value isn't a valid color
+        ok, color = Gdk.Color.parse(self.config.get_console_background_color())
+        if not ok:
+            color = Gdk.Color(0, 0, 0)
+        self.widget("console-gfx-viewport").modify_bg(Gtk.StateType.NORMAL, color)
 
     def _do_send_key(self, src, keys):
         ignore = src

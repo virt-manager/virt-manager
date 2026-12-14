@@ -41,6 +41,7 @@ class vmmPreferences(vmmGObjectUI):
         self.refresh_update_interval()
         self.refresh_console_scaling()
         self.refresh_console_resizeguest()
+        self.refresh_console_background_color()
         self.refresh_console_autoredir()
         self.refresh_console_autoconnect()
         self.refresh_graphics_type()
@@ -69,6 +70,7 @@ class vmmPreferences(vmmGObjectUI):
                 "on_prefs_stats_update_interval_changed": self.change_update_interval,
                 "on_prefs_console_scaling_changed": self.change_console_scaling,
                 "on_prefs_console_resizeguest_changed": self.change_console_resizeguest,
+                "on_prefs_console_background_color_set": self.change_console_background_color,
                 "on_prefs_console_autoredir_changed": self.change_console_autoredir,
                 "on_prefs_console_autoconnect_toggled": self.change_console_autoconnect,
                 "on_prefs_graphics_type_changed": self.change_graphics_type,
@@ -234,6 +236,12 @@ class vmmPreferences(vmmGObjectUI):
         val = self.config.get_console_resizeguest()
         uiutil.set_list_selection(combo, val)
 
+    def refresh_console_background_color(self):
+        rgba = Gdk.RGBA()
+        if not rgba.parse(self.config.get_console_background_color()):
+            rgba.parse("#000000")
+        self.widget("prefs-console-background-color").set_rgba(rgba)
+
     def refresh_console_autoredir(self):
         combo = self.widget("prefs-console-autoredir")
         val = self.config.get_auto_usbredir()
@@ -392,6 +400,11 @@ class vmmPreferences(vmmGObjectUI):
     def change_console_resizeguest(self, box):
         val = uiutil.get_list_selection(box)
         self.config.set_console_resizeguest(val)
+
+    def change_console_background_color(self, src):
+        rgba = src.get_rgba()
+        val = "#%02x%02x%02x" % tuple(round(c * 255) for c in (rgba.red, rgba.green, rgba.blue))
+        self.config.set_console_background_color(val)
 
     def change_console_autoredir(self, box):
         val = uiutil.get_list_selection(box)
