@@ -254,3 +254,60 @@ def testCloneNonmanaged(app):
     lib.utils.check(lambda: os.path.exists(tmpdst.name))
 
     assert open(tmpsrc.name).read() == open(tmpdst.name).read()
+
+
+def testCloneCancel(app, tmp_path):
+    """
+    Cancel a clone while a large local disk is being copied, and
+    check nothing is left behind
+    """
+    # Sparse source disk. Copying it takes several seconds, which gives
+    # the test time to hit the progress window's Cancel button.
+    srcpath = tmp_path / "cancel-src.img"
+    with open(srcpath, "wb") as fobj:
+        fobj.truncate(8 * 1024 * 1024 * 1024)
+    clonepath = tmp_path / "cancel-src-clone.img"
+
+    xmlpath = tmp_path / "cancel-clone.xml"
+    xmlpath.write_text(
+        """<node>
+  <domain type='test'>
+    <test:runstate xmlns:test='http://libvirt.org/schemas/domain/test/1.0'>5</test:runstate>
+    <name>cancel-me</name>
+    <uuid>a1b2c3d4-0000-4000-8000-000000000001</uuid>
+    <memory unit='KiB'>1048576</memory>
+    <vcpu>1</vcpu>
+    <os><type arch='i686'>hvm</type></os>
+    <devices>
+      <disk type='file' device='disk'>
+        <driver name='qemu' type='raw'/>
+        <source file='%s'/>
+        <target dev='vda' bus='virtio'/>
+      </disk>
+    </devices>
+  </domain>
+</node>
+"""
+        % srcpath
+    )
+    app.uri = "__virtinst_test__test://%s" % xmlpath
+
+    win = app.manager_open_clone("cancel-me")
+    rows = _get_all_rows(win)
+    assert len(rows) == 1
+    assert rows[0].is_clone_requested
+
+    win.find("Clone", "push button").click()
+    progwin = app.find_window("Creating virtual machine clone")
+    progwin.find("Cancel", "push button").click()
+    lib.utils.check(lambda: not progwin.showing, timeout=20)
+    lib.utils.check(lambda: not win.showing)
+
+    # The partial disk is gone, the source is untouched
+    assert not os.path.exists(clonepath)
+    assert os.path.getsize(srcpath) == 8 * 1024 * 1024 * 1024
+
+    # No VM was left behind: reopening the dialog proposes the same
+    # name, rather than 'cancel-me-clone1'
+    win = app.manager_open_clone("cancel-me")
+    lib.utils.check(lambda: win.find("Name:", "text").text == "cancel-me-clone")

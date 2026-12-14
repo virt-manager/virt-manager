@@ -1,0 +1,55 @@
+<node>
+
+  <!-- Shut off VM with two file disks that are volumes of a real pool,
+       so both are cloned through libvirt storage APIs -->
+  <domain type='test' xmlns:test='http://libvirt.org/schemas/domain/test/1.0'>
+    <test:runstate>5</test:runstate>
+    <name>test</name>
+    <uuid>6695eb01-f6a4-8304-79aa-97f2502e193f</uuid>
+    <memory unit='KiB'>8388608</memory>
+    <vcpu>2</vcpu>
+    <os>
+      <type arch='i686'>hvm</type>
+    </os>
+    <devices>
+      <disk type='file' device='disk'>
+        <driver name='qemu' type='qcow2'/>
+        <source file='/pool-dir/disk1.qcow2'/>
+        <target dev='vda' bus='virtio'/>
+      </disk>
+      <disk type='file' device='disk'>
+        <driver name='qemu' type='qcow2'/>
+        <source file='/pool-dir/disk2.qcow2'/>
+        <target dev='vdb' bus='virtio'/>
+      </disk>
+    </devices>
+  </domain>
+
+  <pool type='dir'>
+    <name>pool-dir</name>
+    <uuid>dfe224cb-28fb-8dd0-c4b2-64eb3f0f4566</uuid>
+    <capacity unit='bytes'>107374182400</capacity>
+    <allocation unit='bytes'>0</allocation>
+    <available unit='bytes'>107374182400</available>
+    <target>
+      <path>/pool-dir</path>
+    </target>
+    <volume type='file'>
+      <name>disk1.qcow2</name>
+      <capacity unit='GiB'>1</capacity>
+      <allocation unit='MiB'>10</allocation>
+      <target>
+        <format type='qcow2'/>
+      </target>
+    </volume>
+    <volume type='file'>
+      <name>disk2.qcow2</name>
+      <capacity unit='GiB'>1</capacity>
+      <allocation unit='MiB'>10</allocation>
+      <target>
+        <format type='qcow2'/>
+      </target>
+    </volume>
+  </pool>
+
+</node>
