@@ -472,6 +472,15 @@ class vmmConfig:
     def set_console_resizeguest(self, pref):
         self.conf.set("/console/resize-guest", pref)
 
+    def get_console_background_color(self):
+        return self.conf.get("/console/background-color")
+
+    def set_console_background_color(self, pref):
+        self.conf.set("/console/background-color", pref)
+
+    def on_console_background_color_changed(self, cb):
+        return self.conf.notify_add("/console/background-color", cb)
+
     def get_auto_usbredir(self):
         return bool(self.conf.get("/console/auto-redirect"))
 

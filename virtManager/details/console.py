@@ -379,8 +379,24 @@ class vmmConsolePages(vmmGObjectUI):
         # make them fill the whole window, and they paint the non-VM areas of
         # the viewer black. But when scaling is enabled, the viewer widget is
         # constrained. This change makes sure the non-VM portions in that case
-        # are also colored black, rather than the default theme window color.
-        self.widget("console-gfx-viewport").modify_bg(Gtk.StateType.NORMAL, Gdk.Color(0, 0, 0))
+        # are also colored black (by default), rather than the default theme
+        # window color. The color is configurable in the preferences.
+        #
+        # But the viewer widgets also paint over the viewport when they fill
+        # it. When a custom color is set and the console is scaled, the
+        # display is sized to just the guest area (see _update_display_layout)
+        # so the viewport, and its color, shows around it.
+        self._display_widget = None
+        self._display_scaled = False
+        self._display_margins = (0, 0, 0, 0)
+        self.widget("console-gfx-viewport").connect(
+            "size-allocate", self._viewport_size_allocate_cb
+        )
+
+        self._refresh_background_color()
+        self.add_gsettings_handle(
+            self.config.on_console_background_color_changed(self._refresh_background_color)
+        )
 
         self.widget("console-pages").set_show_tabs(False)
         self.widget("serial-pages").set_show_tabs(False)
@@ -453,6 +469,60 @@ class vmmConsolePages(vmmGObjectUI):
         for g in self._accel_groups:
             self.topwin.add_accel_group(g)
 
+    def _refresh_background_color(self):
+        # Fall back to black if the stored value isn't a valid color
+        ok, color = Gdk.Color.parse(self.config.get_console_background_color())
+        if not ok:
+            color = Gdk.Color(0, 0, 0)
+        self.widget("console-gfx-viewport").modify_bg(Gtk.StateType.NORMAL, color)
+        self._update_display_layout()
+
+    def _update_display_layout(self, alloc=None):
+        """
+        By default the display fills the viewport and paints its own black
+        margins. With scaling and a custom background color, shrink the area
+        given to the display to the guest's aspect ratio with margins, so the
+        viewport color shows around it. The display is never reparented,
+        since that breaks its pointer grab.
+        """
+        display = self._display_widget
+        if not self._viewer or not display:
+            return
+
+        guest_w, guest_h = self._viewer.console_get_preferred_size()
+        default_color = self.config.get_console_background_color().lower() == "#000000"
+        wrap = self._display_scaled and not default_color and guest_w > 0 and guest_h > 0
+
+        margins = (0, 0, 0, 0)  # start, end, top, bottom
+        if wrap:
+            if alloc is None:
+                alloc = self.widget("console-gfx-viewport").get_allocation()
+            if alloc.width > 1 and alloc.height > 1:
+                scale = min(alloc.width / guest_w, alloc.height / guest_h)
+                extra_w = max(0, alloc.width - int(guest_w * scale))
+                extra_h = max(0, alloc.height - int(guest_h * scale))
+                margins = (
+                    extra_w // 2,
+                    extra_w - extra_w // 2,
+                    extra_h // 2,
+                    extra_h - extra_h // 2,
+                )
+
+        if margins == self._display_margins:
+            return
+        log.debug("Console display margins changed: %s", margins)
+        self._display_margins = margins
+        display.set_margin_start(margins[0])
+        display.set_margin_end(margins[1])
+        display.set_margin_top(margins[2])
+        display.set_margin_bottom(margins[3])
+
+    def _viewport_size_allocate_cb(self, _src, alloc):
+        self._update_display_layout(alloc)
+
+    def _desktop_resolution_changed_cb(self, _src):
+        self._update_display_layout()
+
     def _do_send_key(self, src, keys):
         ignore = src
 
@@ -506,11 +576,17 @@ class vmmConsolePages(vmmGObjectUI):
         scale_type = self.vm.get_console_scaling()
 
         if scale_type == self.config.CONSOLE_SCALE_NEVER:
-            self._viewer.console_set_scaling(False)
+            scaled = False
         elif scale_type == self.config.CONSOLE_SCALE_ALWAYS:
-            self._viewer.console_set_scaling(True)
+            scaled = True
         elif scale_type == self.config.CONSOLE_SCALE_FULLSCREEN:
-            self._viewer.console_set_scaling(self._in_fullscreen)
+            scaled = self._in_fullscreen
+        else:
+            return  # pragma: no cover
+
+        self._viewer.console_set_scaling(scaled)
+        self._display_scaled = scaled
+        self._update_display_layout()
 
     ###################
     # Fullscreen APIs #
@@ -550,6 +626,8 @@ class vmmConsolePages(vmmGObjectUI):
 
         if self._viewer is None:
             return
+        self._display_widget = None
+        self._display_margins = (0, 0, 0, 0)
         self._viewer.console_remove_display_from_widget(self.widget("console-gfx-viewport"))
         self._viewer.cleanup()
         self._viewer = None
@@ -692,6 +770,7 @@ class vmmConsolePages(vmmGObjectUI):
 
     def _viewer_add_display_cb(self, _src, display):
         self.widget("console-gfx-viewport").add(display)
+        self._display_widget = display
 
         # Sync initial settings
         self._sync_scaling_with_display()
@@ -789,6 +868,7 @@ class vmmConsolePages(vmmGObjectUI):
 
     def _connect_viewer_signals(self):
         self._viewer.connect("add-display-widget", self._viewer_add_display_cb)
+        self._viewer.connect("desktop-resolution-changed", self._desktop_resolution_changed_cb)
         self._viewer.connect("pointer-grab", self._pointer_grabbed_cb)
         self._viewer.connect("pointer-ungrab", self._pointer_ungrabbed_cb)
         self._viewer.connect("keyboard-grab", self._viewer_keyboard_grab_cb)
