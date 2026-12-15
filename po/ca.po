@@ -18,13 +18,14 @@
 # Robert Antoni Buj Gelonch <rbuj@fedoraproject.org>, 2018. #zanata
 # Robert Antoni Buj Gelonch <rbuj@fedoraproject.org>, 2019. #zanata
 # David Medina <dmedinacpnl@gmail.com>, 2025.
+# naly zzwd <xeanhort007@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: virt-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/virt-manager/virt-manager/issues\n"
 "POT-Creation-Date: 2025-08-25 23:23+0200\n"
-"PO-Revision-Date: 2025-06-17 10:53+0000\n"
-"Last-Translator: David Medina <dmedinacpnl@gmail.com>\n"
+"PO-Revision-Date: 2026-12-15 06:18+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/virt-"
 "manager/virt-manager/ca/>\n"
 "Language: ca\n"
@@ -32,7 +33,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: data/virt-manager.appdata.xml.in:6 data/virt-manager.desktop.in:2
 #: ui/manager.ui:7 virtManager/systray.py:148
@@ -71,44 +72,36 @@ msgid "Graphical console connection for a virtual machine"
 msgstr "Connexió a la consola gràfica per a una màquina virtual"
 
 #: data/virt-manager.appdata.xml.in:36
-#, fuzzy
-#| msgid "virtualization type '%s'"
 msgid "virtualization"
-msgstr "tipus de virtualització «%s»"
+msgstr "virtualització"
 
 #: data/virt-manager.appdata.xml.in:37
-#, fuzzy
-#| msgid "Libvirt URI:"
 msgid "libvirt"
-msgstr "URI de Libvirt:"
+msgstr "libvirt"
 
 #: data/virt-manager.appdata.xml.in:38
 msgid "qemu"
-msgstr ""
+msgstr "qemu"
 
 #: data/virt-manager.appdata.xml.in:39
 msgid "kvm"
-msgstr ""
+msgstr "kvm"
 
 #: data/virt-manager.desktop.in:3
-#, fuzzy
-#| msgid "Virtual Machine Manager"
 msgid "Virtual machine viewer/manager"
-msgstr "Eina de gestió de màquines virtuals"
+msgstr "Visualitzador i gestor de màquines virtuals"
 
 #: data/virt-manager.desktop.in:4
 msgid "Manage virtual machines"
 msgstr "Gestioneu les màquines virtuals"
 
 #: data/virt-manager.desktop.in:10
-#, fuzzy
-#| msgid "virtualization type '%s'"
 msgid "virtualization;libvirt;vm;vmm;qemu;xen;lxc;kvm;"
-msgstr "tipus de virtualització «%s»"
+msgstr "virtualització;virtualization;libvirt;vm;mv;vmm;qemu;xen;lxc;kvm;"
 
 #: ui/about.ui:10
 msgid "Copyright (C) 2006-2020 Red Hat Inc."
-msgstr ""
+msgstr "Copyright (C) 2006-2020 Red Hat Inc."
 
 #: ui/about.ui:11
 msgid "Powered by libvirt"
@@ -167,10 +160,8 @@ msgid "Host _Device:"
 msgstr "_Dispositiu de l'amfitrió:"
 
 #: ui/addhardware.ui:715 ui/details.ui:3844
-#, fuzzy
-#| msgid "Start Pool"
 msgid "Startup Policy:"
-msgstr "Inicia la reserva"
+msgstr "Política d'inici:"
 
 #: ui/addhardware.ui:785
 msgid "_Path:"
@@ -200,7 +191,7 @@ msgstr "_Canal:"
 
 #: ui/addhardware.ui:944
 msgid "_Share Clipboard:"
-msgstr ""
+msgstr "_Comparteix el porta-retalls:"
 
 #: ui/addhardware.ui:1080 ui/details.ui:4054
 msgid "Ac_tion:"
@@ -224,7 +215,7 @@ msgstr "pànic"
 #: ui/delete.ui:181 ui/details.ui:4920 ui/hoststorage.ui:154 ui/migrate.ui:638
 #: ui/snapshotsnew.ui:343
 msgid "_Cancel"
-msgstr ""
+msgstr "_Cancel·la"
 
 #: ui/addhardware.ui:1504 ui/createnet.ui:813 ui/createpool.ui:493
 #: ui/createvm.ui:2446 ui/createvol.ui:477 ui/snapshotsnew.ui:358
@@ -257,7 +248,7 @@ msgstr "Mode de memòria ca_u:"
 
 #: ui/addstorage.ui:285
 msgid "Discard mod_e:"
-msgstr ""
+msgstr "Mod_e de descart:"
 
 #: ui/addstorage.ui:316
 msgid "R_eadonly:"
@@ -272,10 +263,8 @@ msgid "Removab_le:"
 msgstr "Extraïb_le:"
 
 #: ui/addstorage.ui:399
-#, fuzzy
-#| msgid "Serial"
 msgid "Seria_l:"
-msgstr "Sèrie"
+msgstr "_Sèrie:"
 
 #: ui/addstorage.ui:425
 msgid "Advanced _options"
@@ -304,7 +293,7 @@ msgstr "Canvia el camí d'emmagatzematge"
 
 #: ui/clone.ui:41 ui/connectauth.ui:37
 msgid "_OK"
-msgstr ""
+msgstr "D'_acord"
 
 #: ui/clone.ui:128 ui/hoststorage.ui:417
 msgid "Size:"
@@ -312,7 +301,7 @@ msgstr "Mida:"
 
 #: ui/clone.ui:144
 msgid "Target:"
-msgstr ""
+msgstr "Destinació:"
 
 #: ui/clone.ui:161
 msgid "Path:"
@@ -332,7 +321,7 @@ msgstr "_Navega..."
 
 #: ui/clone.ui:273
 msgid "New _Path:"
-msgstr ""
+msgstr "_Camí nou:"
 
 #: ui/clone.ui:306
 msgid "Clone Virtual Machine"
@@ -340,27 +329,23 @@ msgstr "Clona la màquina virtual"
 
 #: ui/clone.ui:347
 msgid "<span size='large'>Clone virtual machine</span>"
-msgstr ""
+msgstr "<span size='large'>Clona la màquina virtual</span>"
 
 #: ui/clone.ui:422
 msgid "Original VM:"
-msgstr ""
+msgstr "MV original:"
 
 #: ui/clone.ui:434
-#, fuzzy
-#| msgid "C_onnection:"
 msgid "Connection:"
-msgstr "Co_nnexió:"
+msgstr "Connexió:"
 
 #: ui/clone.ui:566 ui/createvm.ui:2234
 msgid "Storage:"
-msgstr ""
+msgstr "Emmagatzematge:"
 
 #: ui/clone.ui:582
-#, fuzzy
-#| msgid "Details..."
 msgid "_Details..."
-msgstr "Detalls..."
+msgstr "_Detalls..."
 
 #: ui/clone.ui:651
 msgid ""
@@ -409,14 +394,10 @@ msgstr ""
 "contrasenya."
 
 #: ui/console.ui:274
-#, fuzzy
-#| msgid "TCP net console"
 msgid "_Connect to console"
-msgstr "Consola de xarxa TCP"
+msgstr "_Connecta a la consola"
 
 #: ui/console.ui:291
-#, fuzzy
-#| msgid "Connect"
 msgid "Connect"
 msgstr "Connecta"
 
@@ -470,11 +451,11 @@ msgstr "Crea una xarxa virtual nova"
 
 #: ui/createnet.ui:55
 msgid "<span size='large'>Create virtual network</span>"
-msgstr ""
+msgstr "<span size='large'>Crea una xarxa virtual</span>"
 
 #: ui/createnet.ui:152
 msgid "Fo_rward to:"
-msgstr ""
+msgstr "_Reenvia a:"
 
 #: ui/createnet.ui:166
 msgid "Device _List:"
@@ -482,11 +463,11 @@ msgstr "_Llista de dispositius:"
 
 #: ui/createnet.ui:244
 msgid "De_vice:"
-msgstr ""
+msgstr "Dis_positiu:"
 
 #: ui/createnet.ui:287
 msgid "_Enable IPv4"
-msgstr ""
+msgstr "_Habilita IPv4"
 
 #: ui/createnet.ui:326 ui/createnet.ui:537
 msgid "_Network:"
@@ -506,11 +487,11 @@ msgstr "Habilita DHCPv4"
 
 #: ui/createnet.ui:473 ui/hostnets.ui:348
 msgid "<b>IPv_4 configuration</b>"
-msgstr ""
+msgstr "<b>Configuració d'IPv_4</b>"
 
 #: ui/createnet.ui:498
 msgid "_Enable IPv6"
-msgstr ""
+msgstr "_Habilita IPv6"
 
 #: ui/createnet.ui:649
 msgid "Enable DHCPv6"
@@ -518,19 +499,19 @@ msgstr "Habilita DHCPv6"
 
 #: ui/createnet.ui:684 ui/hostnets.ui:452
 msgid "<b>IPv_6 configuration</b>"
-msgstr ""
+msgstr "<b>Configuració d'IPv_6</b>"
 
 #: ui/createnet.ui:728
 msgid "Use net_work name"
-msgstr ""
+msgstr "Utilitza el nom de la _xarxa"
 
 #: ui/createnet.ui:746
 msgid "Cust_om"
-msgstr ""
+msgstr "_Personalitzat"
 
 #: ui/createnet.ui:765
 msgid "<b>DNS domain name</b>"
-msgstr ""
+msgstr "<b>Nom de domini DNS</b>"
 
 #: ui/createpool.ui:9
 msgid "Add a New Storage Pool"
@@ -538,11 +519,11 @@ msgstr "Afegeix una nova reserva d'emmagatzematge"
 
 #: ui/createpool.ui:50
 msgid "<span size='large'>Create storage pool</span>"
-msgstr ""
+msgstr "<span size='large'>Crea una reserva d'emmagatzematge</span>"
 
 #: ui/createpool.ui:149
 msgid "Tar_get Path:"
-msgstr ""
+msgstr "Camí de _destinació:"
 
 #: ui/createpool.ui:162 ui/createvol.ui:199
 msgid "F_ormat:"
@@ -570,7 +551,7 @@ msgstr "MV nova"
 
 #: ui/createvm.ui:66
 msgid "<span size='large'>Create a new virtual machine</span>"
-msgstr ""
+msgstr "<span size='large'>Crea una màquina virtual nova</span>"
 
 #: ui/createvm.ui:168
 msgid "Choose virtualization type"
@@ -602,7 +583,7 @@ msgstr "Importació d'una imatge de disc que ja _existeixi"
 
 #: ui/createvm.ui:315
 msgid "Ma_nual install"
-msgstr ""
+msgstr "Instal·lació ma_nual"
 
 #: ui/createvm.ui:355
 msgid "Choose the container type"
@@ -690,6 +671,8 @@ msgid ""
 "<small>Kernel/initrd settings can be configured with 'Customize before "
 "install' on the final page.</small>"
 msgstr ""
+"<small>Els paràmetres del nucli i l'initrd es poden configurar amb «"
+"Personalitza abans d'instal·lar» a la pàgina final.</small>"
 
 #: ui/createvm.ui:1171
 msgid "Provide the _application path:"
@@ -819,7 +802,7 @@ msgstr "_Personalitza la configuració abans d'instal·lar"
 
 #: ui/createvm.ui:2183
 msgid "Install:"
-msgstr ""
+msgstr "Instal·lació:"
 
 #: ui/createvm.ui:2200
 msgid "Memory:"
@@ -827,11 +810,11 @@ msgstr "Memòria:"
 
 #: ui/createvm.ui:2217
 msgid "CPUs:"
-msgstr ""
+msgstr "CPU:"
 
 #: ui/createvm.ui:2251
 msgid "OS:"
-msgstr ""
+msgstr "SO:"
 
 #: ui/createvm.ui:2351
 msgid "N_etwork selection"
@@ -842,16 +825,12 @@ msgid "Finish"
 msgstr "Finalitza"
 
 #: ui/createvm.ui:2415
-#, fuzzy
-#| msgid "_Backend:"
 msgid "_Back"
-msgstr "Capa d'_accés de dades:"
+msgstr "_Enrere"
 
 #: ui/createvm.ui:2431
-#, fuzzy
-#| msgid "Forwarding:"
 msgid "_Forward"
-msgstr "Reenviament:"
+msgstr "En_davant"
 
 #: ui/createvol.ui:24
 msgid "Add a Storage Volume"
@@ -859,7 +838,7 @@ msgstr "Afegeix un volum d'emmagatzematge"
 
 #: ui/createvol.ui:66
 msgid "<span size='large'>Create storage volume</span>"
-msgstr ""
+msgstr "<span size='large'>Crea un volum d'emmagatzematge</span>"
 
 #: ui/createvol.ui:121
 msgid "Create a storage unit to be used directly by a virtual machine."
@@ -880,26 +859,20 @@ msgid "GiB"
 msgstr "GiB"
 
 #: ui/createvol.ui:320
-#, fuzzy
-#| msgid "Max Ca_pacity:"
 msgid "Ca_pacity:"
-msgstr "Ca_pacitat màx.:"
+msgstr "Ca_pacitat:"
 
 #: ui/createvol.ui:331
-#, fuzzy
-#| msgid "Locate directory volume"
 msgid "_Allocate entire volume now"
-msgstr "Cerca el volum del directori"
+msgstr "_Assigna tot el volum ara"
 
 #: ui/createvol.ui:377
 msgid "Pa_th:"
-msgstr ""
+msgstr "_Camí:"
 
 #: ui/createvol.ui:423
-#, fuzzy
-#| msgid "Backing store"
 msgid "_Backing store"
-msgstr "Magatzem de suport"
+msgstr "Emmagatzematge de _suport"
 
 #: ui/delete.ui:9 virtManager/delete.py:294
 msgid "Delete Virtual Machine"
@@ -971,7 +944,7 @@ msgstr "Joc de _xips:"
 
 #: ui/details.ui:503
 msgid "Firm_ware:"
-msgstr ""
+msgstr "_Microprogramari:"
 
 #: ui/details.ui:663
 msgid "<b>Hypervisor Details</b>"
@@ -1014,14 +987,12 @@ msgid "Logical host CPUs:"
 msgstr "CPU lògiques de l'amfitrió:"
 
 #: ui/details.ui:1312
-#, fuzzy
-#| msgid "_Allocation:"
 msgid "vCPU a_llocation:"
-msgstr "_Assignació:"
+msgstr "_Assignació de vCPU:"
 
 #: ui/details.ui:1329
 msgid "2"
-msgstr ""
+msgstr "2"
 
 #: ui/details.ui:1370
 msgid "<small>Overcommitting vCPUs can hurt performance</small>"
@@ -1043,6 +1014,8 @@ msgstr "Copia la configuració de la CP_U de l'amfitrió"
 #: ui/details.ui:1495
 msgid "Enable available CPU security flaw mitigations"
 msgstr ""
+"Habilita les mitigacions disponibles de les vulnerabilitats de seguretat de "
+"la CPU"
 
 #: ui/details.ui:1521
 msgid "<b>Configu_ration</b>"
@@ -1066,23 +1039,19 @@ msgstr "Sòco_ls:"
 
 #: ui/details.ui:1623 ui/details.ui:1641 ui/details.ui:1659
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: ui/details.ui:1698
 msgid "<b>To_pology</b>"
 msgstr "<b>To_pologia</b>"
 
 #: ui/details.ui:1763
-#, fuzzy
-#| msgid "_Allocation:"
 msgid "Current a_llocation:"
-msgstr "_Assignació:"
+msgstr "Assignació a_ctual:"
 
 #: ui/details.ui:1778
-#, fuzzy
-#| msgid "_Allocation:"
 msgid "Ma_ximum allocation:"
-msgstr "_Assignació:"
+msgstr "Assignació mà_xima:"
 
 #: ui/details.ui:1793
 msgid "Total host memory:"
@@ -1090,17 +1059,15 @@ msgstr "Memòria total de l'amfitrió:"
 
 #: ui/details.ui:1826 ui/details.ui:1875
 msgid "50"
-msgstr ""
+msgstr "50"
 
 #: ui/details.ui:1850 ui/details.ui:1899 ui/fsdetails.ui:177
 msgid "MiB"
 msgstr "MiB"
 
 #: ui/details.ui:1915
-#, fuzzy
-#| msgid "External disk and memory"
 msgid "Enable shared _memory"
-msgstr "Disc i memòria externs"
+msgstr "Habilita la _memòria compartida"
 
 #: ui/details.ui:1945
 msgid "<b>Memory</b>"
@@ -1168,7 +1135,7 @@ msgstr "Mida de l'emmagatzematge:"
 
 #: ui/details.ui:2681
 msgid "Source _path:"
-msgstr ""
+msgstr "_Camí d'origen:"
 
 #: ui/details.ui:2749
 msgid "_Browse"
@@ -1184,7 +1151,7 @@ msgstr "B_us de disc:"
 
 #: ui/details.ui:2830
 msgid "disk-bus-label"
-msgstr ""
+msgstr "disk-bus-label"
 
 #: ui/details.ui:2878
 msgid "<b>Virtual Disk</b>"
@@ -1227,22 +1194,16 @@ msgid "<b>Sound Device</b>"
 msgstr "<b>Dispositiu de so</b>"
 
 #: ui/details.ui:3535
-#, fuzzy
-#| msgid "label"
 msgid "label506"
-msgstr "etiqueta"
+msgstr "label506"
 
 #: ui/details.ui:3548 ui/details.ui:3586
-#, fuzzy
-#| msgid "label"
 msgid "label508"
-msgstr "etiqueta"
+msgstr "label508"
 
 #: ui/details.ui:3599 ui/details.ui:3612
-#, fuzzy
-#| msgid "label"
 msgid "label507"
-msgstr "etiqueta"
+msgstr "label507"
 
 #: ui/details.ui:3637
 msgid "Source host:"
@@ -1266,7 +1227,7 @@ msgstr "Estat:"
 
 #: ui/details.ui:3697
 msgid "Clipboard:"
-msgstr ""
+msgstr "Porta-retalls:"
 
 #: ui/details.ui:3709
 msgid "Source path:"
@@ -1342,22 +1303,20 @@ msgstr "Model:"
 
 #: ui/details.ui:4786
 msgid "panic-model"
-msgstr ""
+msgstr "panic-model"
 
 #: ui/details.ui:4806
 msgid "<b>Panic Notifier</b>"
 msgstr "<b>Notificador de Pànic</b>"
 
 #: ui/details.ui:4899
-#, fuzzy
-#| msgid "Removable"
 msgid "_Remove"
-msgstr "Extraïble"
+msgstr "_Elimina"
 
 #: ui/details.ui:4940 ui/hostnets.ui:652 ui/hoststorage.ui:186
 #: ui/snapshots.ui:499
 msgid "_Apply"
-msgstr ""
+msgstr "_Aplica"
 
 #: ui/fsdetails.ui:30
 msgid "E_xport filesystem as readonly mount"
@@ -1377,7 +1336,7 @@ msgstr "_Format:"
 
 #: ui/fsdetails.ui:280
 msgid "blah foo warning message"
-msgstr ""
+msgstr "missatge d'avís blah foo"
 
 #: ui/gfxdetails.ui:75
 msgid "Show passwor_d"
@@ -1415,10 +1374,11 @@ msgstr "T_ipus d'escolta:"
 #: ui/gfxdetails.ui:365
 msgid "OpenGL only works with 'virtio' graphics with '3D acceleration' enabled"
 msgstr ""
+"OpenGL només funciona amb gràfics «virtio» amb l'«Acceleració 3D» activada"
 
 #: ui/gfxdetails.ui:381
 msgid "OpenGL only works with 'Listen type' value 'none'"
-msgstr ""
+msgstr "OpenGL només funciona amb el valor «none» al «Tipus d'escolta»"
 
 #: ui/host.ui:27 ui/manager.ui:26 ui/vmwindow.ui:25
 msgid "_File"
@@ -1529,10 +1489,8 @@ msgid "Cancel and close dialog"
 msgstr "Cancel·la i tanca el diàleg"
 
 #: ui/hoststorage.ui:170
-#, fuzzy
-#| msgid "Choose Volume"
 msgid "Ch_oose Volume"
-msgstr "Tria el volum"
+msgstr "_Tria el volum"
 
 #: ui/hoststorage.ui:174
 msgid "Choose the selected volume"
@@ -1573,11 +1531,11 @@ msgstr "_Nova màquina virtual"
 
 #: ui/manager.ui:59 ui/preferences.ui:1013 ui/vmwindow.ui:49
 msgid "_Close"
-msgstr ""
+msgstr "_Tanca"
 
 #: ui/manager.ui:69 ui/vmwindow.ui:59
 msgid "_Quit"
-msgstr ""
+msgstr "_Surt"
 
 #: ui/manager.ui:83
 msgid "_Edit"
@@ -1592,10 +1550,8 @@ msgid "_Virtual Machine Details"
 msgstr "Detalls de la _màquina virtual"
 
 #: ui/manager.ui:125
-#, fuzzy
-#| msgid "Preferences"
 msgid "_Preferences"
-msgstr "Preferències"
+msgstr "_Preferències"
 
 #: ui/manager.ui:138 ui/vmwindow.ui:112
 msgid "_View"
@@ -1631,7 +1587,7 @@ msgstr "_Ajuda"
 
 #: ui/manager.ui:222
 msgid "_About"
-msgstr ""
+msgstr "_Quant a"
 
 #: ui/manager.ui:253
 msgid "Create a new virtual machine"
@@ -1682,15 +1638,15 @@ msgstr "Migra la màquina virtual"
 
 #: ui/migrate.ui:108
 msgid "Migrating VM:"
-msgstr ""
+msgstr "MV que es migra:"
 
 #: ui/migrate.ui:124
 msgid "Original host:"
-msgstr ""
+msgstr "Amfitrió original:"
 
 #: ui/migrate.ui:140
 msgid "New _host:"
-msgstr ""
+msgstr "_Amfitrió nou:"
 
 #: ui/migrate.ui:233
 msgid "_Address:"
@@ -1786,7 +1742,7 @@ msgstr "_Migra"
 
 #: ui/netlist.ui:17
 msgid "De_vice name:"
-msgstr ""
+msgstr "Nom del _dispositiu:"
 
 #: ui/netlist.ui:63
 msgid ""
@@ -1798,13 +1754,11 @@ msgstr ""
 
 #: ui/netlist.ui:122
 msgid "<small>Failed to find a suitable default network.</small>"
-msgstr ""
+msgstr "<small>No s'ha pogut trobar una xarxa per defecte adequada.</small>"
 
 #: ui/netlist.ui:146
-#, fuzzy
-#| msgid "_Port:"
 msgid "_Portgroup:"
-msgstr "_Port:"
+msgstr "_Grup de ports:"
 
 #: ui/netlist.ui:182
 msgid "_Network source:"
@@ -1816,10 +1770,13 @@ msgid ""
 "Try selecting a similar distro or version, or use one of the 'Generic' "
 "options."
 msgstr ""
+"No trobeu el sistema operatiu que cerqueu?\n"
+"Proveu de seleccionar una distribució o versió similar, o utilitzeu una de "
+"les opcions «Genèric»."
 
 #: ui/oslist.ui:109
 msgid "Include end of life operating systems"
-msgstr ""
+msgstr "Inclou els sistemes operatius que han arribat al final de la vida útil"
 
 #: ui/preferences.ui:14
 msgid "Preferences"
@@ -1831,11 +1788,11 @@ msgstr "Habilita la icona a la _safata del sistema"
 
 #: ui/preferences.ui:67
 msgid "Enable libgues_tfs VM introspection"
-msgstr ""
+msgstr "Habilita la introspecció de MV amb libgues_tfs"
 
 #: ui/preferences.ui:124
 msgid "Enable _XML editing"
-msgstr ""
+msgstr "Habilita l'edició de l'_XML"
 
 #: ui/preferences.ui:178
 msgid "<b>General</b>"
@@ -1911,10 +1868,11 @@ msgstr "Valors per _defecte per a la CPU:"
 #: ui/preferences.ui:522
 msgid "Default Firmware for new VMs. Boot using either BIOS or UEFI."
 msgstr ""
+"Microprogramari per defecte per a les MV noves. Arrenca amb BIOS o amb UEFI."
 
 #: ui/preferences.ui:524
 msgid "x86 _Firmware:"
-msgstr ""
+msgstr "_Microprogramari x86:"
 
 #: ui/preferences.ui:550
 msgid "<b>New VM Defaults</b>"
@@ -1962,12 +1920,12 @@ msgid ""
 "If disabled, the VM window will not automatically connect to the running VM "
 "graphical console."
 msgstr ""
+"Si està desactivat, la finestra de la MV no es connectarà automàticament a "
+"la consola gràfica de la MV en execució."
 
 #: ui/preferences.ui:735
-#, fuzzy
-#| msgid "_Autoconnect:"
 msgid "Console autoconnec_t:"
-msgstr "_Autoconnecta:"
+msgstr "Autoconnec_ta a la consola:"
 
 #: ui/preferences.ui:763
 msgid "<b>Graphical Consoles</b>"
@@ -2064,39 +2022,31 @@ msgstr "Crea una instantània"
 
 #: ui/snapshotsnew.ui:49
 msgid "<span size='large'>Create snapshot</span>"
-msgstr ""
+msgstr "<span size='large'>Crea una instantània</span>"
 
 #: ui/snapshotsnew.ui:131
 msgid "_Description:"
 msgstr "_Descripció:"
 
 #: ui/snapshotsnew.ui:211
-#, fuzzy
-#| msgid "Snapshot Mode:"
 msgid "Snapshot _Mode:"
-msgstr "Mode d'instantània:"
+msgstr "_Mode d'instantània:"
 
 #: ui/snapshotsnew.ui:226
-#, fuzzy
-#| msgid "External"
 msgid "_external"
-msgstr "Extern"
+msgstr "_extern"
 
 #: ui/snapshotsnew.ui:243
-#, fuzzy
-#| msgid "External"
 msgid "_internal"
-msgstr "Extern"
+msgstr "_intern"
 
 #: ui/snapshotsnew.ui:269
-#, fuzzy
-#| msgid "VM State:"
 msgid "Memory _State:"
-msgstr "Estat de la MV:"
+msgstr "_Estat de la memòria:"
 
 #: ui/snapshotsnew.ui:283
 msgid "_auto"
-msgstr ""
+msgstr "_automàtic"
 
 #: ui/tpmdetails.ui:22
 msgid "Device _Path:"
@@ -2107,10 +2057,8 @@ msgid "_Version:"
 msgstr "_Versió:"
 
 #: ui/tpmdetails.ui:162
-#, fuzzy
-#| msgid "Advanced options"
 msgid "Adva_nced options"
-msgstr "Opcions avançades"
+msgstr "_Opcions avançades"
 
 #: ui/vmwindow.ui:7
 msgid "Virtual Machine"
@@ -2171,16 +2119,12 @@ msgid "Auto _resize VM with window"
 msgstr "_Redimensiona automàticament la MV amb la finestra"
 
 #: ui/vmwindow.ui:239
-#, fuzzy
-#| msgid "Console"
 msgid "Co_nsoles"
-msgstr "Consola"
+msgstr "Co_nsoles"
 
 #: ui/vmwindow.ui:247
-#, fuzzy
-#| msgid "_Autoconnect:"
 msgid "_Autoconnect"
-msgstr "_Autoconnecta:"
+msgstr "_Autoconnecta"
 
 #: ui/vmwindow.ui:262
 msgid "T_oolbar"
@@ -2236,17 +2180,19 @@ msgstr "_Cancel·la la instal·lació"
 
 #: ui/vsockdetails.ui:23
 msgid "Guest C_ID:"
-msgstr ""
+msgstr "C_ID del convidat:"
 
 #: ui/xmleditor.ui:96
 msgid ""
 "<small>XML editing is disabled in 'Preferences'. Only enable it if you know "
 "what you are doing.</small>"
 msgstr ""
+"<small>L'edició de l'XML està inhabilitada a «Preferències». Habiliteu-la "
+"només si sabeu el que feu.</small>"
 
 #: ui/xmleditor.ui:122
 msgid "_XML"
-msgstr ""
+msgstr "_XML"
 
 #: virtManager/about.py:20
 #, python-format
@@ -2316,10 +2262,8 @@ msgid "PCI Host Device"
 msgstr "Dispositiu d'amfitrió PCI"
 
 #: virtManager/addhardware.py:295
-#, fuzzy
-#| msgid "Host Device:"
 msgid "MDEV Host Device"
-msgstr "Dispositiu de l'amfitrió:"
+msgstr "Dispositiu MDEV de l'amfitrió"
 
 #: virtManager/addhardware.py:303
 msgid "Video"
@@ -2362,7 +2306,7 @@ msgstr "Notificador de pànic"
 
 #: virtManager/addhardware.py:323 virtManager/details/details.py:252
 msgid "VirtIO VSOCK"
-msgstr ""
+msgstr "VirtIO VSOCK"
 
 #: virtManager/addhardware.py:327
 msgid "Not supported for this hypervisor/libvirt/arch combination."
@@ -2395,10 +2339,8 @@ msgid "UDP net console"
 msgstr "Consola de xarxa UDP"
 
 #: virtManager/addhardware.py:464
-#, fuzzy
-#| msgid "Unix socket"
 msgid "UNIX socket"
-msgstr "Sòcol Unix"
+msgstr "Sòcol UNIX"
 
 #: virtManager/addhardware.py:465
 msgid "Spice agent"
@@ -2410,11 +2352,11 @@ msgstr "Port spice"
 
 #: virtManager/addhardware.py:467
 msgid "QEMU vdagent"
-msgstr ""
+msgstr "QEMU vdagent"
 
 #: virtManager/addhardware.py:483 virtManager/addhardware.py:544
 msgid "IDE"
-msgstr ""
+msgstr "IDE"
 
 #: virtManager/addhardware.py:484 virtManager/details/details.py:2277
 msgid "Floppy"
@@ -2422,54 +2364,52 @@ msgstr "Disquet"
 
 #: virtManager/addhardware.py:485 virtManager/addhardware.py:546
 msgid "SCSI"
-msgstr ""
+msgstr "SCSI"
 
 #: virtManager/addhardware.py:486 virtManager/addhardware.py:545
 msgid "SATA"
-msgstr ""
+msgstr "SATA"
 
 #: virtManager/addhardware.py:487
-#, fuzzy
-#| msgid "Serial"
 msgid "VirtIO Serial"
-msgstr "Sèrie"
+msgstr "Sèrie VirtIO"
 
 #: virtManager/addhardware.py:488 virtManager/addhardware.py:548
 #: virtManager/addhardware.py:599
 msgid "USB"
-msgstr ""
+msgstr "USB"
 
 #: virtManager/addhardware.py:489
 msgid "PCI"
-msgstr ""
+msgstr "PCI"
 
 #: virtManager/addhardware.py:490
 msgid "CCID"
-msgstr ""
+msgstr "CCID"
 
 #: virtManager/addhardware.py:491
 msgid "xenbus"
-msgstr ""
+msgstr "xenbus"
 
 #: virtManager/addhardware.py:499 virtManager/addhardware.py:922
 msgid "VirtIO SCSI"
-msgstr ""
+msgstr "VirtIO SCSI"
 
 #: virtManager/addhardware.py:502
 msgid "PCIe"
-msgstr ""
+msgstr "PCIe"
 
 #: virtManager/addhardware.py:547
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 #: virtManager/addhardware.py:549 virtManager/addhardware.py:600
 msgid "VirtIO"
-msgstr ""
+msgstr "VirtIO"
 
 #: virtManager/addhardware.py:550 virtManager/addhardware.py:601
 msgid "Xen"
-msgstr ""
+msgstr "Xen"
 
 #: virtManager/addhardware.py:557
 msgid "Random"
@@ -2481,7 +2421,7 @@ msgstr "Dimoni de recol·lecció d'entropia"
 
 #: virtManager/addhardware.py:559
 msgid "Builtin RNG"
-msgstr ""
+msgstr "RNG integrat"
 
 #: virtManager/addhardware.py:577
 msgid "Forcefully reset the guest"
@@ -2525,13 +2465,13 @@ msgstr "Tauleta gràfica"
 
 #: virtManager/addhardware.py:598
 msgid "PS/2"
-msgstr ""
+msgstr "PS/2"
 
 #. translators: Examples: 'USB Mouse', 'PS/2 Keyboard'
 #: virtManager/addhardware.py:607
 #, python-format
 msgid "%(input_bus)s %(input_type)s"
-msgstr ""
+msgstr "%(input_type)s %(input_bus)s"
 
 #: virtManager/addhardware.py:704
 msgid "Disk device"
@@ -2565,6 +2505,8 @@ msgid ""
 "%s is not active in the host system.\n"
 "Please start the mdev in the host system before adding it to the guest."
 msgstr ""
+"%s no està actiu al sistema amfitrió.\n"
+"Inicieu el mdev al sistema amfitrió abans d'afegir-lo al convidat."
 
 #: virtManager/addhardware.py:828
 msgid "No Devices Available"
@@ -2584,11 +2526,11 @@ msgstr "Canal spice"
 
 #: virtManager/addhardware.py:919
 msgid "USB 3"
-msgstr ""
+msgstr "USB 3"
 
 #: virtManager/addhardware.py:920
 msgid "USB 2"
-msgstr ""
+msgstr "USB 2"
 
 #: virtManager/addhardware.py:1018
 msgid "Video Device"
@@ -2608,7 +2550,7 @@ msgstr "Generador de Nombres Aleatoris"
 
 #: virtManager/addhardware.py:1034
 msgid "VM Sockets"
-msgstr ""
+msgstr "Sòcols de MV"
 
 #: virtManager/addhardware.py:1038 virtManager/details/details.py:2054
 #, python-format
@@ -2620,10 +2562,8 @@ msgid "PCI Device"
 msgstr "Dispositiu PCI"
 
 #: virtManager/addhardware.py:1044
-#, fuzzy
-#| msgid "%s Device"
 msgid "MDEV Device"
-msgstr "Dispositiu %s"
+msgstr "Dispositiu MDEV"
 
 #: virtManager/addhardware.py:1045
 msgid "USB Device"
@@ -2682,7 +2622,7 @@ msgstr "Realment voleu utilitzar el dispositiu?"
 #: virtManager/addhardware.py:1383
 #, python-format
 msgid "Error building device XML: %s"
-msgstr ""
+msgstr "Error en construir el XML del dispositiu: %s"
 
 #: virtManager/asyncjob.py:228
 msgid "Cancelling job..."
@@ -2695,40 +2635,35 @@ msgstr "No hi ha cap emmagatzematge per clonar."
 #: virtManager/clone.py:118
 #, python-format
 msgid "Disk target: %s"
-msgstr ""
+msgstr "Destinació del disc: %s"
 
 #: virtManager/clone.py:119
-#, fuzzy, python-format
-#| msgid "Ke_rnel path:"
+#, python-format
 msgid "Original path: %s"
-msgstr "_Camí del nucli:"
+msgstr "Camí original: %s"
 
 #: virtManager/clone.py:121
-#, fuzzy, python-format
-#| msgid "Deleting path '%s'"
+#, python-format
 msgid "New path: %s"
-msgstr "S'està eliminant el camí «%s»"
+msgstr "Camí nou: %s"
 
 #: virtManager/clone.py:125
-#, fuzzy, python-format
-#| msgid "Storage is marked as shareable."
+#, python-format
 msgid "Storage is safe to share: %(reason)s"
-msgstr "L'emmagatzematge està marcat com a recurs compartit."
+msgstr "Es pot compartir l'emmagatzematge amb seguretat: %(reason)s"
 
 #: virtManager/clone.py:127
 msgid "Sharing this storage is potentially dangerous."
-msgstr ""
+msgstr "Compartir aquest emmagatzematge pot ser perillós."
 
 #: virtManager/clone.py:130
 #, python-format
 msgid "Storage is not cloneable: %(reason)s"
-msgstr ""
+msgstr "L'emmagatzematge no es pot clonar: %(reason)s"
 
 #: virtManager/clone.py:141
-#, fuzzy
-#| msgid "No storage to clone."
 msgid "No storage."
-msgstr "No hi ha cap emmagatzematge per clonar."
+msgstr "No hi ha emmagatzematge."
 
 #: virtManager/clone.py:146
 #, python-format
@@ -2745,10 +2680,8 @@ msgid "Error launching clone dialog: %s"
 msgstr "Error en llançar el diàleg de clonació: %s"
 
 #: virtManager/clone.py:278
-#, fuzzy
-#| msgid "C_lone"
 msgid "Clone"
-msgstr "C_lona"
+msgstr "Clona"
 
 #: virtManager/clone.py:453
 msgid "Cloning will overwrite the existing file"
@@ -2763,41 +2696,32 @@ msgstr ""
 "de clonatge. Esteu segur que voleu utilitzar aquest camí?"
 
 #: virtManager/clone.py:483
-#, fuzzy
-#| msgid "Skipping disks may cause data to be overwritten."
 msgid "Sharing storage may cause data to be overwritten."
-msgstr "Si ometeu els discs, pot provocar que les dades se sobreescriguin."
+msgstr "Compartir l'emmagatzematge pot fer que se sobreescriguin dades."
 
 #: virtManager/clone.py:485
-#, fuzzy, python-format
-#| msgid ""
-#| "The following disk devices will not be cloned:\n"
-#| "\n"
-#| "%s\n"
-#| "Running the new guest could overwrite data in these disk images."
+#, python-format
 msgid ""
 "The following disk devices will be shared with %(vmname)s:\n"
 "\n"
 "%(pathlist)s\n"
 "Running the new guest could overwrite data in these disk images."
 msgstr ""
-"Els següents dispositius de disc no seran clonats:\n"
+"Els dispositius de disc següents es compartiran amb %(vmname)s:\n"
 "\n"
-"%s\n"
-"L'execució del nou convidat podria sobreescriure les dades en aquestes "
+"%(pathlist)s\n"
+"Si executeu el convidat nou, es podrien sobreescriure dades d'aquestes "
 "imatges de disc."
 
 #: virtManager/clone.py:502
-#, fuzzy, python-format
-#| msgid "Error creating virtual machine clone '%s': %s"
+#, python-format
 msgid "Error creating virtual machine clone '%(vm)s': %(error)s"
-msgstr "Error en crear el clon de la màquina virtual «%s»: %s"
+msgstr "Error en crear el clon de la màquina virtual «%(vm)s»: %(error)s"
 
 #: virtManager/clone.py:562
-#, fuzzy, python-format
-#| msgid "Error changing pool settings: %s"
+#, python-format
 msgid "Error with clone settings: %s"
-msgstr "Error en canviar els ajusts de la reserva: %s"
+msgstr "Error en la configuració del clon: %s"
 
 #: virtManager/clone.py:567
 #, python-format
@@ -2805,12 +2729,13 @@ msgid "Creating virtual machine clone '%s'"
 msgstr "S'està creant el clon de la màquina virtual «%s»"
 
 #: virtManager/clone.py:573
-#, fuzzy, python-format
-#| msgid " and selected storage (this may take a while)"
+#, python-format
 msgid ""
 "Creating virtual machine clone '%s' and selected storage (this may take a "
 "while)"
-msgstr "i l'emmagatzematge seleccionat (això pot trigar una estona)"
+msgstr ""
+"S'està creant el clon de la màquina virtual «%s» i l'emmagatzematge "
+"seleccionat (això pot trigar una estona)"
 
 #: virtManager/connection.py:390
 msgid "User session"
@@ -2825,13 +2750,7 @@ msgid "Connecting"
 msgstr "S'està connectant"
 
 #: virtManager/connection.py:582
-#, fuzzy, python-format
-#| msgid ""
-#| "%s rename failed. Attempting to recover also failed.\n"
-#| "\n"
-#| "Original error: %s\n"
-#| "\n"
-#| "Recover error: %s"
+#, python-format
 msgid ""
 "%(object)s rename failed. Attempting to recover also failed.\n"
 "\n"
@@ -2839,11 +2758,12 @@ msgid ""
 "\n"
 "Recover error: %(recovererror)s"
 msgstr ""
-"Ha fallat el canvi de nom de %s. L'intent de recuperació també ha fallat.\n"
+"Ha fallat el canvi de nom de %(object)s. L'intent de recuperació també ha "
+"fallat.\n"
 "\n"
-"Error original: %s\n"
+"Error original: %(origerror)s\n"
 "\n"
-"Error de recuperació: %s"
+"Error de recuperació: %(recovererror)s"
 
 #: virtManager/createconn.py:51
 #, python-format
@@ -2855,10 +2775,8 @@ msgid "user session"
 msgstr "sessió d'usuari"
 
 #: virtManager/createconn.py:120
-#, fuzzy
-#| msgid "Cu_stom URI:"
 msgid "Custom URI..."
-msgstr "URI per_sonalitzat:"
+msgstr "URI personalitzat..."
 
 #: virtManager/createconn.py:236
 msgid "A hostname is required for remote connections."
@@ -2874,7 +2792,7 @@ msgstr "Qualsevol dispositiu físic"
 
 #: virtManager/createnet.py:99
 msgid "Physical device..."
-msgstr ""
+msgstr "Dispositiu físic..."
 
 #: virtManager/createnet.py:107 virtManager/object/network.py:156
 msgid "NAT"
@@ -2886,11 +2804,11 @@ msgstr "Obre"
 
 #: virtManager/createnet.py:110
 msgid "Isolated"
-msgstr ""
+msgstr "Aïllat"
 
 #: virtManager/createnet.py:111
 msgid "SR-IOV pool"
-msgstr ""
+msgstr "Reserva SR-IOV"
 
 #: virtManager/createnet.py:173
 msgid "No available device"
@@ -2905,7 +2823,7 @@ msgstr "El nom «%s» ja s'està utilitzant en una altra xarxa."
 #: virtManager/createvol.py:255
 #, python-format
 msgid "Error building XML: %s"
-msgstr ""
+msgstr "Error en construir el XML: %s"
 
 #: virtManager/createnet.py:414
 #, python-format
@@ -2915,7 +2833,7 @@ msgstr "Error en crear la xarxa virtual: %s"
 #: virtManager/createnet.py:441
 #, python-format
 msgid "Error validating network: %s"
-msgstr ""
+msgstr "Error en validar la xarxa: %s"
 
 #: virtManager/createnet.py:449
 msgid "Creating virtual network..."
@@ -2927,11 +2845,11 @@ msgstr "La creació de la xarxa virtual pot trigar una estona..."
 
 #: virtManager/createpool.py:210
 msgid "Sou_rce Name:"
-msgstr ""
+msgstr "Nom de l'o_rigen:"
 
 #: virtManager/createpool.py:210
 msgid "Volg_roup Name:"
-msgstr ""
+msgstr "Nom del g_rup de volums:"
 
 #: virtManager/createpool.py:213
 msgid "_Source Path:"
@@ -2943,7 +2861,7 @@ msgstr "IQN de l'_origen:"
 
 #: virtManager/createpool.py:217
 msgid "_Source Adapter:"
-msgstr ""
+msgstr "Adaptador d'_origen:"
 
 #: virtManager/createpool.py:325
 #, python-format
@@ -2953,7 +2871,7 @@ msgstr "Error en crear la reserva: %s"
 #: virtManager/createpool.py:348
 #, python-format
 msgid "Error validating pool: %s"
-msgstr ""
+msgstr "Error en validar la reserva: %s"
 
 #: virtManager/createpool.py:357
 msgid "Creating storage pool..."
@@ -2987,15 +2905,14 @@ msgid "Error launching create dialog: %s"
 msgstr "Error en llançar el diàleg de creació: %s"
 
 #: virtManager/createvm.py:301
-#, fuzzy, python-format
-#| msgid "Error"
+#, python-format
 msgid "Error: %s"
-msgstr "Error"
+msgstr "Error: %s"
 
 #: virtManager/createvm.py:306 virtManager/createvm.py:310
 #, python-format
 msgid "<span size='small'>Warning: %s</span>"
-msgstr ""
+msgstr "<span size='small'>Avís: %s</span>"
 
 #: virtManager/createvm.py:482
 #, python-format
@@ -3003,16 +2920,18 @@ msgid ""
 "Failed to setup UEFI: %s\n"
 "Install options are limited."
 msgstr ""
+"No s'ha pogut configurar l'UEFI: %s\n"
+"Les opcions d'instal·lació són limitades."
 
 #: virtManager/createvm.py:504
 msgid "Libvirt version does not support remote URL installs."
 msgstr "La versió de libvirt no admet instal·lacions d'URL remot."
 
 #: virtManager/createvm.py:510
-#, fuzzy
-#| msgid "%s installs not available for paravirt guests."
 msgid "CDROM/ISO installs not available for paravirt guests."
-msgstr "Les instal·lacions %s no estan disponibles per a convidats paravirt."
+msgstr ""
+"Les instal·lacions des de CD-ROM/ISO no estan disponibles per a convidats "
+"paravirtualitzats."
 
 #: virtManager/createvm.py:513
 #, python-format
@@ -3050,11 +2969,10 @@ msgid "Up to %(maxmem)s available on the host"
 msgstr "FIns a %(maxmem)s disponibles en l'amfitrió"
 
 #: virtManager/createvm.py:634
-#, fuzzy, python-format
-#| msgid "Up to %(numcpus)d available"
+#, python-format
 msgid "Up to %(numcpus)d available"
 msgid_plural "Up to %(numcpus)d available"
-msgstr[0] "Fins a %(numcpus)d disponibles"
+msgstr[0] "Fins a %(numcpus)d disponible"
 msgstr[1] "Fins a %(numcpus)d disponibles"
 
 #: virtManager/createvm.py:669
@@ -3080,7 +2998,7 @@ msgstr "Importa la imatge d'un SO existent"
 
 #: virtManager/createvm.py:941
 msgid "Manual install"
-msgstr ""
+msgstr "Instal·lació manual"
 
 #: virtManager/createvm.py:943
 msgid "Application container"
@@ -3111,7 +3029,7 @@ msgstr "Pas %(current_page)d de %(max_page)d"
 
 #: virtManager/createvm.py:1295
 msgid "Waiting for install media / source"
-msgstr ""
+msgstr "S'està esperant el mitjà o l'origen de la instal·lació"
 
 #: virtManager/createvm.py:1365
 #, python-format
@@ -3212,10 +3130,9 @@ msgid "None detected"
 msgstr "Cap detectat"
 
 #: virtManager/createvm.py:1848
-#, fuzzy, python-format
-#| msgid "Error starting installation: "
+#, python-format
 msgid "Error starting installation: %s"
-msgstr "Error en iniciar la instal·lació:"
+msgstr "Error en iniciar la instal·lació: %s"
 
 #: virtManager/createvm.py:1889
 #, python-format
@@ -3240,21 +3157,18 @@ msgid "VM '%s' didn't show up after expected time."
 msgstr "La MV «%s» no ha aparegut després del temps esperat."
 
 #: virtManager/createvm.py:2039
-#, fuzzy, python-format
-#| msgid "Error continue install: %s"
+#, python-format
 msgid "Error continuing install: %s"
 msgstr "Error en continuar la instal·lació: %s"
 
 #: virtManager/createvm.py:2055
-#, fuzzy
-#| msgid "Application container"
 msgid "Bootstrapping container"
-msgstr "Contenidor d'aplicació"
+msgstr "S'està preparant el contenidor"
 
 #: virtManager/createvol.py:134
 #, python-format
 msgid "<b>%(volume)s's</b> available space: %(size)s"
-msgstr ""
+msgstr "Espai disponible a <b>%(volume)s</b>: %(size)s"
 
 #: virtManager/createvol.py:269
 #, python-format
@@ -3264,7 +3178,7 @@ msgstr "Error en crear el volum: %s"
 #: virtManager/createvol.py:284
 #, python-format
 msgid "Error validating volume: %s"
-msgstr ""
+msgstr "Error en validar el volum: %s"
 
 #: virtManager/createvol.py:292
 msgid "Creating storage volume..."
@@ -3290,10 +3204,9 @@ msgstr ""
 "%s"
 
 #: virtManager/delete.py:197
-#, fuzzy, python-format
-#| msgid "Error deleting virtual machine '%s': %s"
+#, python-format
 msgid "Error deleting virtual machine '%(vm)s': %(error)s"
-msgstr "Error en suprimir la màquina virtual «%s»: %s"
+msgstr "Error en suprimir la màquina virtual «%(vm)s»: %(error)s"
 
 #: virtManager/delete.py:215
 msgid "Additionally, there were errors removing certain storage devices: \n"
@@ -3320,13 +3233,15 @@ msgstr "Error en llançar el diàleg de supressió: %s"
 #: virtManager/delete.py:297
 #, python-format
 msgid "Delete '%(vmname)s'"
-msgstr ""
+msgstr "Suprimeix «%(vmname)s»"
 
 #: virtManager/delete.py:302
 #, python-format
 msgid ""
 "Deleting virtual machine '%s' and selected storage (this may take a while)"
 msgstr ""
+"S'està suprimint la màquina virtual «%s» i l'emmagatzematge seleccionat (pot "
+"trigar una estona)"
 
 #: virtManager/delete.py:307
 #, python-format
@@ -3344,7 +3259,7 @@ msgstr "Aquest canvi tindrà efecte després de la següent aturada del convidat
 
 #: virtManager/delete.py:367
 msgid "Storage will not be deleted."
-msgstr ""
+msgstr "L'emmagatzematge no se suprimirà."
 
 #: virtManager/delete.py:370
 msgid "Device could not be removed from the running machine"
@@ -3352,22 +3267,24 @@ msgstr "No s'ha pogut eliminar el dispositiu de la màquina en execució"
 
 #: virtManager/delete.py:382
 msgid "Remove Disk Device"
-msgstr ""
+msgstr "Treu el dispositiu de disc"
 
 #: virtManager/delete.py:385
 #, python-format
 msgid "Remove disk device '%(target)s'"
-msgstr ""
+msgstr "Treu el dispositiu de disc «%(target)s»"
 
 #: virtManager/delete.py:390
 #, python-format
 msgid "Removing disk device '%s' and selected storage (this may take a while)"
 msgstr ""
+"S'està traient el dispositiu de disc «%s» i l'emmagatzematge seleccionat "
+"(pot trigar una estona)"
 
 #: virtManager/delete.py:394
 #, python-format
 msgid "Removing disk device '%s'"
-msgstr ""
+msgstr "S'està traient el dispositiu de disc «%s»"
 
 #: virtManager/delete.py:526
 msgid "Target"
@@ -3378,10 +3295,8 @@ msgid "Storage Path"
 msgstr "Camí d'emmagatzematge"
 
 #: virtManager/delete.py:589
-#, fuzzy
-#| msgid "Cannot delete iscsi share."
 msgid "Cannot delete iSCSI share."
-msgstr "No s'ha pogut suprimir el recurs compartit iscsi."
+msgstr "No es pot suprimir el recurs compartit iSCSI."
 
 #: virtManager/delete.py:591
 msgid "Cannot delete SCSI device."
@@ -3420,22 +3335,14 @@ msgid "Storage is a media device."
 msgstr "L'emmagatzematge és un dispositiu de mitjans."
 
 #: virtManager/delete.py:627
-#, fuzzy
-#| msgid ""
-#| "Storage is in use by the following virtual machines:\n"
-#| "- %s "
 msgid "Storage is in use by the following virtual machines"
-msgstr ""
-"L'emmagatzematge s'està utilitzant per a les següents màquines virtuals:\n"
-"- %s "
+msgstr "L'emmagatzematge s'està utilitzant en les màquines virtuals següents"
 
 #: virtManager/delete.py:632
 msgid "Failed to check disk usage conflict."
-msgstr ""
+msgstr "No s'ha pogut comprovar si hi ha conflictes d'ús del disc."
 
 #: virtManager/details/console.py:155
-#, fuzzy
-#| msgid "Leave fullscreen"
 msgid "Leave Fullscreen"
 msgstr "Surt de la pantalla completa"
 
@@ -3471,8 +3378,6 @@ msgid "Graphical Console"
 msgstr "Consola gràfica"
 
 #: virtManager/details/console.py:258
-#, fuzzy
-#| msgid "virt-manager does not support more that one graphical console"
 msgid "virt-manager does not support more than one graphical console"
 msgstr "El virt-manager no admet més d'una consola gràfica"
 
@@ -3493,12 +3398,13 @@ msgid "Connecting to graphical console for guest"
 msgstr "S'està connectant a la consola gràfica per al convidat"
 
 #: virtManager/details/console.py:671
-#, fuzzy, python-format
-#| msgid "Error connecting to graphical console"
+#, python-format
 msgid ""
 "Error connecting to graphical console:\n"
 "%s"
-msgstr "Error en connectar a la consola gràfica"
+msgstr ""
+"Error en connectar amb la consola gràfica:\n"
+"%s"
 
 #: virtManager/details/console.py:724
 #, python-format
@@ -3519,16 +3425,12 @@ msgid "SSH tunnel error output: %s"
 msgstr "Sortida de l'error del túnel SSH: %s"
 
 #: virtManager/details/console.py:775
-#, fuzzy
-#| msgid "Viewer was disconnected."
 msgid "Viewer is disconnecting."
-msgstr "S'ha desconnectat el visualitzador."
+msgstr "El visualitzador s'està desconnectant."
 
 #: virtManager/details/console.py:914
-#, fuzzy
-#| msgid "Viewer disconnected."
 msgid "Viewer window closed."
-msgstr "Visualitzador desconnectat."
+msgstr "S'ha tancat la finestra del visualitzador."
 
 #: virtManager/details/console.py:919
 #, python-format
@@ -3536,63 +3438,54 @@ msgid "Press %s to release pointer."
 msgstr "Premeu %s per alliberar el punter."
 
 #: virtManager/details/details.py:159
-#, fuzzy, python-format
-#| msgid "Floppy device"
+#, python-format
 msgid "Floppy %(index)d"
-msgstr "Dispositiu de disquet"
+msgstr "Disquet %(index)d"
 
 #: virtManager/details/details.py:165
-#, fuzzy, python-format
-#| msgid "%s Redirector %s"
+#, python-format
 msgid "%(bus)s CDROM %(index)d"
-msgstr "%s Redirector %s"
+msgstr "CD-ROM %(bus)s %(index)d"
 
 #: virtManager/details/details.py:170
-#, fuzzy, python-format
-#| msgid "%s Redirector %s"
+#, python-format
 msgid "%(bus)s Disk %(index)d"
-msgstr "%s Redirector %s"
+msgstr "Disc %(bus)s %(index)d"
 
 #: virtManager/details/details.py:174
-#, fuzzy, python-format
-#| msgid "%s Redirector %s"
+#, python-format
 msgid "%(bus)s %(device)s %(index)d"
-msgstr "%s Redirector %s"
+msgstr "%(device)s %(bus)s %(index)d"
 
 #: virtManager/details/details.py:182
 #, python-format
 msgid "NIC %(mac)s"
-msgstr ""
+msgstr "NIC %(mac)s"
 
 #: virtManager/details/details.py:195
-#, fuzzy, python-format
-#| msgid "Serial %d"
+#, python-format
 msgid "Serial %(num)d"
-msgstr "Sèrie %d"
+msgstr "Sèrie %(num)d"
 
 #: virtManager/details/details.py:199
-#, fuzzy, python-format
-#| msgid "Parallel"
+#, python-format
 msgid "Parallel %(num)d"
-msgstr "Paral·lel"
+msgstr "Paral·lel %(num)d"
 
 #: virtManager/details/details.py:203
-#, fuzzy, python-format
-#| msgid "Text Console %d"
+#, python-format
 msgid "Console %(num)d"
-msgstr "Consola de text %d"
+msgstr "Consola %(num)d"
 
 #: virtManager/details/details.py:211
-#, fuzzy, python-format
-#| msgid "Channel"
+#, python-format
 msgid "Channel (%(name)s)"
-msgstr "Canal"
+msgstr "Canal (%(name)s)"
 
 #: virtManager/details/details.py:212
-#, fuzzy, python-format
-#| msgid "Channel"
+#, python-format
 msgid "Channel %(type)s"
-msgstr "Canal"
+msgstr "Canal %(type)s"
 
 #: virtManager/details/details.py:216
 #, python-format
@@ -3600,10 +3493,9 @@ msgid "Display %s"
 msgstr "Pantalla %s"
 
 #: virtManager/details/details.py:218
-#, fuzzy, python-format
-#| msgid "%s Redirector %s"
+#, python-format
 msgid "%(bus)s Redirector %(index)d"
-msgstr "%s Redirector %s"
+msgstr "Redirector %(bus)s %(index)d"
 
 #: virtManager/details/details.py:225
 #, python-format
@@ -3616,39 +3508,34 @@ msgid "Video %s"
 msgstr "Vídeo %s"
 
 #: virtManager/details/details.py:229
-#, fuzzy, python-format
-#| msgid "Filesystem %s"
+#, python-format
 msgid "Filesystem %(path)s"
-msgstr "Sistema de fitxers %s"
+msgstr "Sistema de fitxers %(path)s"
 
 #: virtManager/details/details.py:233
-#, fuzzy, python-format
-#| msgid "Controller %s %s"
+#, python-format
 msgid "Controller %(controller)s %(index)s"
-msgstr "Controlador %s %s"
+msgstr "Controlador %(controller)s %(index)s"
 
 #: virtManager/details/details.py:237
-#, fuzzy, python-format
-#| msgid "Controller %s %s"
+#, python-format
 msgid "Controller %(controller)s"
-msgstr "Controlador %s %s"
+msgstr "Controlador %(controller)s"
 
 #: virtManager/details/details.py:242
-#, fuzzy, python-format
-#| msgid "CDROM device"
+#, python-format
 msgid "RNG %(device)s"
-msgstr "Dispositiu de CD-ROM"
+msgstr "RNG %(device)s"
 
 #: virtManager/details/details.py:246
-#, fuzzy, python-format
-#| msgid "CDROM device"
+#, python-format
 msgid "TPM %(device)s"
-msgstr "Dispositiu de CD-ROM"
+msgstr "TPM %(device)s"
 
 #: virtManager/details/details.py:247
 #, python-format
 msgid "TPM v%(version)s"
-msgstr ""
+msgstr "TPM v%(version)s"
 
 #: virtManager/details/details.py:498
 msgid "_Add Hardware"
@@ -3660,7 +3547,7 @@ msgstr "_Suprimeix maquinari"
 
 #: virtManager/details/details.py:626 virtManager/details/details.py:1725
 msgid "UEFI"
-msgstr ""
+msgstr "UEFI"
 
 #: virtManager/details/details.py:634
 msgid "Libvirt or hypervisor does not support UEFI."
@@ -3691,7 +3578,7 @@ msgstr "Neteja la configuració de la CPU"
 
 #: virtManager/details/details.py:769
 msgid "Disk bus:"
-msgstr ""
+msgstr "Bus del disc:"
 
 #: virtManager/details/details.py:979
 #, python-format
@@ -3711,7 +3598,7 @@ msgstr "Desconegut"
 #: virtManager/details/details.py:1317
 #, python-format
 msgid "Error applying changes: %s"
-msgstr ""
+msgstr "Error en aplicar els canvis: %s"
 
 #: virtManager/details/details.py:1444
 #, python-format
@@ -3733,10 +3620,9 @@ msgid "An init path must be specified"
 msgstr "S'ha d'especificar un camí per a l'init"
 
 #: virtManager/details/details.py:1482 virtManager/device/addstorage.py:271
-#, fuzzy, python-format
-#| msgid "Disk %s is already in use by other guests %s."
+#, python-format
 msgid "Disk '%(path)s' is already in use by other guests %(names)s"
-msgstr "El disc %s ja s'està utilitzant per a altres convidats %s."
+msgstr "El disc «%(path)s» ja s'està utilitzant en altres convidats: %(names)s"
 
 #: virtManager/details/details.py:1486 virtManager/device/addstorage.py:275
 msgid "Do you really want to use the disk?"
@@ -3764,7 +3650,7 @@ msgstr "%(received)d %(units)s llegits"
 #: virtManager/details/details.py:1800
 #, python-format
 msgid "%(transferred)d %(units)s write"
-msgstr ""
+msgstr "%(transferred)d %(units)s escrits"
 
 #: virtManager/details/details.py:1806
 #, python-format
@@ -3774,7 +3660,7 @@ msgstr "%(received)d %(units)s d'entrada"
 #: virtManager/details/details.py:1806
 #, python-format
 msgid "%(transferred)d %(units)s out"
-msgstr ""
+msgstr "%(transferred)d %(units)s de sortida"
 
 #: virtManager/details/details.py:1809 virtManager/details/details.py:1810
 #: virtManager/details/details.py:1811 virtManager/details/details.py:1812
@@ -3841,12 +3727,13 @@ msgstr "Dispositiu %s físic"
 #: virtManager/details/details.py:2143
 msgid "Cannot remove last video device while Graphics/Display is attached."
 msgstr ""
+"No es pot treure l'últim dispositiu de vídeo mentre hi hagi gràfics o una "
+"pantalla connectats."
 
 #: virtManager/details/details.py:2167
-#, fuzzy, python-format
-#| msgid "%(mode)s to %(device)s"
+#, python-format
 msgid "%(device)s on %(address)s"
-msgstr "%(mode)s a %(device)s"
+msgstr "%(device)s a %(address)s"
 
 #: virtManager/details/details.py:2173 virtManager/details/details.py:2182
 msgid "Cannot remove controller while devices are attached."
@@ -3892,15 +3779,15 @@ msgstr "Opcions d'arrencada"
 #: virtManager/details/serialcon.py:189
 #, python-format
 msgid "Console for device type '%s' is not supported"
-msgstr ""
+msgstr "No s'admet la consola per al tipus de dispositiu «%s»"
 
 #: virtManager/details/serialcon.py:251
 msgid "_Copy"
-msgstr ""
+msgstr "_Copia"
 
 #: virtManager/details/serialcon.py:255
 msgid "_Paste"
-msgstr ""
+msgstr "_Enganxa"
 
 #: virtManager/details/serialcon.py:342
 #, python-format
@@ -3909,7 +3796,7 @@ msgstr "Error en connectar amb la consola de text: %s"
 
 #: virtManager/details/snapshots.py:125
 msgid "external snapshots not supported with this libvirt connection"
-msgstr ""
+msgstr "no s'admeten instantànies externes amb aquesta connexió de libvirt"
 
 #: virtManager/details/snapshots.py:291
 #, python-format
@@ -3918,7 +3805,7 @@ msgstr "Error en crear la instantània: %s"
 
 #: virtManager/details/snapshots.py:312
 msgid "Snapshot"
-msgstr ""
+msgstr "Instantània"
 
 #: virtManager/details/snapshots.py:315
 #, python-format
@@ -3938,6 +3825,8 @@ msgid ""
 "Mixing external and internal snapshots for the same VM is not recommended. "
 "Are you sure you want to continue?"
 msgstr ""
+"No es recomana barrejar instantànies externes i internes a la mateixa MV. "
+"Esteu segur que voleu continuar?"
 
 #: virtManager/details/snapshots.py:503
 msgid "_Start snapshot"
@@ -3958,6 +3847,8 @@ msgid ""
 "%(vm)s\n"
 "<span size='small'>VM State: %(state)s (External)</span>"
 msgstr ""
+"%(vm)s\n"
+"<span size='small'>Estat de la MV: %(state)s (extern)</span>"
 
 #: virtManager/details/snapshots.py:577
 #, python-format
@@ -3965,11 +3856,13 @@ msgid ""
 "%(vm)s\n"
 "<span size='small'>VM State: %(state)s</span>"
 msgstr ""
+"%(vm)s\n"
+"<span size='small'>Estat de la MV: %(state)s</span>"
 
 #: virtManager/details/snapshots.py:634
 #, python-format
 msgid "<b>Snapshot '%(name)s':</b>"
-msgstr ""
+msgstr "<b>Instantània «%(name)s»:</b>"
 
 #: virtManager/details/snapshots.py:650
 msgid "External disk and memory"
@@ -3985,7 +3878,7 @@ msgstr "Només disc extern"
 
 #: virtManager/details/snapshots.py:743
 msgid "Saved memory state will not be part of the snapshot"
-msgstr ""
+msgstr "L'estat de la memòria desat no formarà part de la instantània"
 
 #: virtManager/details/snapshots.py:745
 msgid ""
@@ -3994,34 +3887,35 @@ msgid ""
 "the same as having forced the system off mid-flight. It is recommended to "
 "snapshot either the running or shut down system instead."
 msgstr ""
+"El domini està desat actualment. A causa de limitacions tècniques, l'estat "
+"de la memòria desat no formarà part de la instantània. Executar-lo més "
+"endavant serà com si s'hagués forçat l'apagada del sistema enmig del "
+"funcionament. Es recomana fer la instantània del sistema en execució o bé "
+"del sistema aturat."
 
 #: virtManager/details/snapshots.py:769
-#, fuzzy, python-format
-#| msgid ""
-#| "Are you sure you want to run snapshot '%s'? All %s changes since the last "
-#| "snapshot was created will be discarded."
+#, python-format
 msgid ""
 "Are you sure you want to run the snapshot '%(name)s'? All the disk changes "
 "since the last snapshot was created will be discarded."
 msgstr ""
-"Esteu segur que voleu executar la instantània «%s»? Totes les modificacions "
-"de %s des de la creació de la darrera instantània es descartaran."
+"Esteu segur que voleu executar la instantània «%(name)s»? Es descartaran "
+"tots els canvis del disc des que es va crear l'última instantània."
 
 #: virtManager/details/snapshots.py:775
-#, fuzzy, python-format
-#| msgid ""
-#| "Are you sure you want to run snapshot '%s'? All %s changes since the last "
-#| "snapshot was created will be discarded."
+#, python-format
 msgid ""
 "Are you sure you want to run the snapshot '%(name)s'? All the disk and "
 "configuration changes since the last snapshot was created will be discarded."
 msgstr ""
-"Esteu segur que voleu executar la instantània «%s»? Totes les modificacions "
-"de %s des de la creació de la darrera instantània es descartaran."
+"Esteu segur que voleu executar la instantània «%(name)s»? Es descartaran "
+"tots els canvis del disc i de la configuració des que es va crear l'última "
+"instantània."
 
 #: virtManager/details/snapshots.py:787
 msgid "Saved state will be removed to avoid filesystem corruption"
 msgstr ""
+"L'estat desat s'eliminarà per evitar la corrupció del sistema de fitxers"
 
 #: virtManager/details/snapshots.py:789
 #, python-format
@@ -4032,6 +3926,12 @@ msgid ""
 "result in extensive filesystem corruption. Therefore the saved state will be "
 "removed before restoring the snapshot."
 msgstr ""
+"La instantània «%s» només conté el disc i no l'estat de la memòria. "
+"Restaurar la instantània deixaria l'estat desat existent, cosa que "
+"equivaldria a canviar el disc per sota d'un sistema en execució. Executar el "
+"domini després provocaria probablement una corrupció greu del sistema de "
+"fitxers. Per tant, l'estat desat s'eliminarà abans de restaurar la "
+"instantània."
 
 #: virtManager/details/snapshots.py:807
 msgid "Running snapshot"
@@ -4106,20 +4006,17 @@ msgstr ""
 "canviar l'adreça d'escolta del convidat."
 
 #: virtManager/details/viewers.py:389
-#, fuzzy, python-format
-#| msgid ""
-#| "Unable to provide requested credentials to the VNC server.\n"
-#| " The credential type %s is not supported"
+#, python-format
 msgid ""
 "Unable to provide requested credentials to the VNC server.\n"
 "The credential type %s is not supported"
 msgstr ""
-"No es poden proporcionar les credencials sol·licitades al servidor de VNC.\n"
-" El tipus de credencial %s no està admès"
+"No es poden proporcionar les credencials sol·licitades al servidor VNC.\n"
+"No s'admet el tipus de credencial %s"
 
 #: virtManager/details/viewers.py:446
 msgid "GTK-VNC viewer is too old"
-msgstr ""
+msgstr "El visualitzador GTK-VNC és massa antic"
 
 #: virtManager/details/viewers.py:594
 #, python-format
@@ -4170,6 +4067,7 @@ msgstr "_Camí d'origen:"
 #: virtManager/device/fsdetails.py:154
 msgid "You may need to 'Enable shared memory' on the 'Memory' screen."
 msgstr ""
+"Potser cal activar «Habilita la memòria compartida» a la pantalla «Memòria»."
 
 #: virtManager/device/gfxdetails.py:89
 msgid "Spice server"
@@ -4198,11 +4096,11 @@ msgstr "Automàtic"
 #: virtManager/device/gfxdetails.py:211
 #, python-format
 msgid "A_uto (Port %(port)d)"
-msgstr ""
+msgstr "A_utomàtic (port %(port)d)"
 
 #: virtManager/device/mediacombo.py:65
 msgid "No media selected"
-msgstr ""
+msgstr "No s'ha seleccionat cap mitjà"
 
 #: virtManager/device/mediacombo.py:100
 msgid "Media Unknown"
@@ -4226,17 +4124,15 @@ msgstr "Inactiu"
 
 #: virtManager/device/netlist.py:136
 msgid "Bridge device..."
-msgstr ""
+msgstr "Dispositiu pont..."
 
 #: virtManager/device/netlist.py:141
 msgid "Macvtap device..."
-msgstr ""
+msgstr "Dispositiu macvtap..."
 
 #: virtManager/device/netlist.py:146
-#, fuzzy
-#| msgid "Disk device"
 msgid "vDPA device..."
-msgstr "Dispositiu de disc"
+msgstr "Dispositiu vDPA..."
 
 #: virtManager/device/netlist.py:204
 msgid "Virtual Network is not active."
@@ -4249,10 +4145,9 @@ msgid ""
 msgstr "La xarxa virtual «%s» no està activada. Voleu iniciar la xarxa ara?"
 
 #: virtManager/device/netlist.py:217
-#, fuzzy, python-format
-#| msgid "Could not start virtual network '%s': %s"
+#, python-format
 msgid "Could not start virtual network '%(device)s': %(error)s"
-msgstr "No s'ha pogut iniciar la xarxa virtual «%s»: %s"
+msgstr "No s'ha pogut iniciar la xarxa virtual «%(device)s»: %(error)s"
 
 #: virtManager/device/tpmdetails.py:12
 msgid "TIS"
@@ -4264,21 +4159,19 @@ msgstr "CRB"
 
 #: virtManager/device/tpmdetails.py:14
 msgid "SPAPR"
-msgstr ""
+msgstr "SPAPR"
 
 #: virtManager/device/tpmdetails.py:72
-#, fuzzy
-#| msgid "Emulator:"
 msgid "Emulated"
-msgstr "Emulador:"
+msgstr "Emulat"
 
 #: virtManager/device/vsockdetails.py:58
 msgid "CID"
-msgstr ""
+msgstr "CID"
 
 #: virtManager/engine.py:120
 msgid "Checking for virtualization packages..."
-msgstr ""
+msgstr "S'està comprovant si hi ha paquets de virtualització..."
 
 #: virtManager/error.py:145
 msgid "Input Error"
@@ -4312,10 +4205,9 @@ msgid "%(currentmem)s of %(maxmem)s"
 msgstr "%(currentmem)s de %(maxmem)s"
 
 #: virtManager/host.py:175
-#, fuzzy, python-format
-#| msgid "Connecting..."
+#, python-format
 msgid "%(connection)s - Connection Details"
-msgstr "S'està connectant..."
+msgstr "%(connection)s - Detalls de la connexió"
 
 #: virtManager/hostnets.py:100
 msgid "Networks"
@@ -4413,10 +4305,9 @@ msgid "Libvirt connection does not support storage management."
 msgstr "La connexió libvirt no admet la gestió de l'emmagatzematge."
 
 #: virtManager/hoststorage.py:302
-#, fuzzy, python-format
-#| msgid "%s Free / <i>%s In Use</i>"
+#, python-format
 msgid "%(bytesfree)s Free / <i>%(bytesinuse)s In Use</i>"
-msgstr "%s lliures / <i>%s utilitzats</i>"
+msgstr "%(bytesfree)s lliures / <i>%(bytesinuse)s en ús</i>"
 
 #: virtManager/hoststorage.py:321
 msgid "Create new volume"
@@ -4500,14 +4391,15 @@ msgid ""
 "Configure SSH key access for the remote host, or install an SSH askpass "
 "package locally."
 msgstr ""
+"Configureu l'accés amb clau SSH per a l'amfitrió remot o instal·leu "
+"localment un paquet SSH askpass."
 
 #: virtManager/lib/connectauth.py:170
-#, fuzzy
-#| msgid "Verify that the 'libvirtd' daemon is running on the remote host."
 msgid ""
 "Verify that an appropriate libvirt daemon is running on the remote host."
 msgstr ""
-"Verifiqueu que el dimoni «libvirtd» s'estigui executant en l'amfitrió remot."
+"Verifiqueu que s'estigui executant un dimoni de libvirt adequat a l'amfitrió "
+"remot."
 
 #: virtManager/lib/connectauth.py:174
 msgid ""
@@ -4530,10 +4422,8 @@ msgstr ""
 "Proveu d'executar-ho com a root."
 
 #: virtManager/lib/connectauth.py:189
-#, fuzzy
-#| msgid "Verify that the 'libvirtd' daemon is running."
 msgid "Verify that an appropriate libvirt daemon is running."
-msgstr "Verifiqueu que el dimoni «libvirtd» s'estigui executant."
+msgstr "Verifiqueu que s'estigui executant un dimoni de libvirt adequat."
 
 #: virtManager/lib/connectauth.py:192
 #, python-format
@@ -4550,11 +4440,16 @@ msgid ""
 "virtualization and libvirt packages are installed to manage virtualization "
 "on this host."
 msgstr ""
+"No s'ha pogut detectar cap hipervisor per defecte. Assegureu-vos que els "
+"paquets de virtualització QEMU/KVM i de libvirt adequats estiguin "
+"instal·lats per gestionar la virtualització en aquest amfitrió."
 
 #: virtManager/lib/connectauth.py:227
 msgid ""
 "A virtualization connection can be manually added via File->Add Connection"
 msgstr ""
+"Es pot afegir manualment una connexió de virtualització des de Fitxer->"
+"Afegeix una connexió"
 
 #: virtManager/lib/inspection.py:77
 #, python-format
@@ -4563,16 +4458,16 @@ msgstr "Error en llançar l'aparell libguestfs: %s"
 
 #: virtManager/lib/inspection.py:85
 msgid "Inspection found no operating systems."
-msgstr ""
+msgstr "La inspecció no ha trobat cap sistema operatiu."
 
 #: virtManager/lib/inspection.py:319
 #, python-format
 msgid "Error inspection VM: %s"
-msgstr ""
+msgstr "Error en inspeccionar la MV: %s"
 
 #: virtManager/lib/inspection.py:329
 msgid "Cannot inspect VM on remote connection"
-msgstr ""
+msgstr "No es pot inspeccionar la MV en una connexió remota"
 
 #: virtManager/lib/libvirtenummap.py:66
 msgid "Running"
@@ -4683,25 +4578,19 @@ msgstr "Error en llançar l'eina de gestió: %s"
 
 #: virtManager/manager.py:289
 msgid "_New"
-msgstr ""
+msgstr "_Nova"
 
 #: virtManager/manager.py:290
-#, fuzzy
-#| msgid "Connect"
 msgid "_Connect"
-msgstr "Connecta"
+msgstr "_Connecta"
 
 #: virtManager/manager.py:291
-#, fuzzy
-#| msgid "Disconnected"
 msgid "Dis_connect"
-msgstr "Desconnectat"
+msgstr "De_sconnecta"
 
 #: virtManager/manager.py:293
-#, fuzzy
-#| msgid "_Delete"
 msgid "De_lete"
-msgstr "_Suprimeix"
+msgstr "Su_primeix"
 
 #: virtManager/manager.py:370
 msgid "CPU usage"
@@ -4739,22 +4628,19 @@ msgstr ""
 "Esteu segur?"
 
 #: virtManager/manager.py:570
-#, fuzzy, python-format
-#| msgid "Double click to connect"
+#, python-format
 msgid "%(uri)s (Double click to connect)"
-msgstr "feu doble clic per connectar"
+msgstr "%(uri)s (feu doble clic per connectar)"
 
 #: virtManager/manager.py:577
-#, fuzzy, python-format
-#| msgid "Connection not active."
+#, python-format
 msgid "%(connection)s - Not Connected"
-msgstr "La connexió no està activa."
+msgstr "%(connection)s - No connectat"
 
 #: virtManager/manager.py:579
-#, fuzzy, python-format
-#| msgid "Connecting..."
+#, python-format
 msgid "%(connection)s - Connecting..."
-msgstr "S'està connectant..."
+msgstr "%(connection)s - S'està connectant..."
 
 #: virtManager/manager.py:750 virtManager/vmwindow.py:368
 msgid "_Restore"
@@ -4784,7 +4670,7 @@ msgstr "Per túnel"
 #: virtManager/migrate.py:159
 #, python-format
 msgid "<span size='large'>Migrate '%(vm)s'</span>"
-msgstr ""
+msgstr "<span size='large'>Migra «%(vm)s»</span>"
 
 #: virtManager/migrate.py:219
 msgid "A valid destination connection must be selected."
@@ -4801,22 +4687,19 @@ msgstr ""
 "ho rebutjarà, llevat que hi afegiu un transport."
 
 #: virtManager/migrate.py:287
-#, fuzzy, python-format
-#| msgid "Hypervisors do not match"
+#, python-format
 msgid "%(uri)s (Hypervisors do not match)"
-msgstr "Els hipervisors no concorden"
+msgstr "%(uri)s (els hipervisors no coincideixen)"
 
 #: virtManager/migrate.py:289
-#, fuzzy, python-format
-#| msgid "Disconnected"
+#, python-format
 msgid "%(uri)s (Disconnected)"
-msgstr "Desconnectat"
+msgstr "%(uri)s (desconnectat)"
 
 #: virtManager/migrate.py:291
-#, fuzzy, python-format
-#| msgid "Same connection"
+#, python-format
 msgid "%(uri)s (Same connection)"
-msgstr "Mateixa connexió"
+msgstr "%(uri)s (mateixa connexió)"
 
 #: virtManager/migrate.py:307
 msgid "No usable connections available."
@@ -4838,12 +4721,9 @@ msgid "Migrating VM '%s'"
 msgstr "S'està migrant la MV «%s»"
 
 #: virtManager/migrate.py:393
-#, fuzzy, python-format
-#| msgid "Migrating VM '%s' to %s. This may take a while."
+#, python-format
 msgid "Migrating VM '%(name)s' to %(host)s. This may take a while."
-msgstr ""
-"S'està fent la migració de la màquina virtual «%s» a %s. Això pot trigar una "
-"estona."
+msgstr "S'està migrant la MV «%(name)s» a %(host)s. Això pot trigar una estona."
 
 #: virtManager/migrate.py:407
 #, python-format
@@ -4853,10 +4733,12 @@ msgstr "Error en cancel·lar el treball de migració: %s"
 #: virtManager/object/domain.py:446
 msgid "Can not change shared memory setting when <numa> is configured."
 msgstr ""
+"No es pot canviar la configuració de la memòria compartida quan hi ha <numa> "
+"configurat."
 
 #: virtManager/object/domain.py:450
 msgid "Libvirt may not be new enough to support memfd."
-msgstr ""
+msgstr "Pot ser que el libvirt no sigui prou recent per admetre memfd."
 
 #: virtManager/object/domain.py:468
 msgid "Libvirt connection does not support snapshots."
@@ -4974,11 +4856,11 @@ msgstr "Valor per defecte del sistema (%s)"
 
 #: virtManager/preferences.py:135
 msgid "Manual redirect only"
-msgstr ""
+msgstr "Només redirecció manual"
 
 #: virtManager/preferences.py:136
 msgid "Auto redirect on USB attach"
-msgstr ""
+msgstr "Redirecció automàtica en connectar un USB"
 
 #: virtManager/preferences.py:171
 msgid "Application default"
@@ -4989,14 +4871,12 @@ msgid "Nearest host CPU model"
 msgstr "Model de CPU més proper al de l'amfitrió"
 
 #: virtManager/preferences.py:185
-#, fuzzy
-#| msgid "System default (%s)"
 msgid "System default"
-msgstr "Valor per defecte del sistema (%s)"
+msgstr "Valor per defecte del sistema"
 
 #: virtManager/preferences.py:193
 msgid "python libguestfs support is not installed"
-msgstr ""
+msgstr "No s'ha instal·lat la compatibilitat amb libguestfs per a Python"
 
 #: virtManager/preferences.py:338
 msgid "Configure grab key combination"
@@ -5061,16 +4941,17 @@ msgid ""
 "AppIndicator not installed or usable, system tray icon not available on "
 "Wayland"
 msgstr ""
+"AppIndicator no està instal·lat o no es pot utilitzar; la icona de la safata "
+"del sistema no està disponible a Wayland"
 
 #: virtManager/virtmanager.py:43
 msgid "Error starting Virtual Machine Manager"
 msgstr "Error en iniciar l'eina de gestió de màquines virtuals"
 
 #: virtManager/virtmanager.py:44
-#, fuzzy, python-format
-#| msgid "Error starting Virtual Machine Manager"
+#, python-format
 msgid "Error starting Virtual Machine Manager: %(error)s"
-msgstr "Error en iniciar l'eina de gestió de màquines virtuals"
+msgstr "Error en iniciar l'eina de gestió de màquines virtuals: %(error)s"
 
 #: virtManager/vmmenu.py:57
 msgid "_Reboot"
@@ -5154,10 +5035,9 @@ msgid "Error unpausing domain"
 msgstr "Error en reactivar el domini"
 
 #: virtManager/vmmenu.py:231
-#, fuzzy, python-format
-#| msgid "Error restoring domain"
+#, python-format
 msgid "Error restoring domain: %s"
-msgstr "Error en restaurar el domini"
+msgstr "Error en restaurar el domini: %s"
 
 #: virtManager/vmmenu.py:234
 msgid ""
@@ -5256,82 +5136,69 @@ msgid "PNG files"
 msgstr "Fitxers PNG"
 
 #: virtManager/vmwindow.py:548
-#, fuzzy
-#| msgid "Saved"
 msgid "_Save"
-msgstr "Desada"
+msgstr "_Desa"
 
 #: virtManager/xmleditor.py:131 virtManager/xmleditor.py:144
 msgid "There are unapplied changes."
-msgstr ""
+msgstr "Hi ha canvis que no s'han aplicat."
 
 #: virtManager/xmleditor.py:132
 msgid "Your changes will be lost if you leave this tab. Really leave this tab?"
 msgstr ""
+"Els canvis es perdran si sortiu d'aquesta pestanya. Segur que voleu sortir-"
+"ne?"
 
 #: virtManager/xmleditor.py:145
 msgid ""
 "Your XML changes will be lost if you leave this tab. Really leave this tab?"
 msgstr ""
+"Els canvis a l'XML es perdran si sortiu d'aquesta pestanya. Segur que voleu "
+"sortir-ne?"
 
 #: virtinst/capabilities.py:300
-#, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
+#, python-format
 msgid ""
 "Host does not support virtualization type '%(virttype)s' for architecture "
 "'%(arch)s'"
 msgstr ""
-"L'amfitrió no admet el tipus de domini %(domain)s%(machine)s per al tipus de "
-"virtualització '%(virttype)s' amb arquitectura '%(arch)s'"
+"L'amfitrió no admet el tipus de virtualització «%(virttype)s» per a "
+"l'arquitectura «%(arch)s»"
 
 #: virtinst/capabilities.py:305
-#, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
+#, python-format
 msgid ""
 "Host does not support any virtualization options for architecture '%(arch)s'"
 msgstr ""
-"L'amfitrió no admet el tipus de domini %(domain)s%(machine)s per al tipus de "
-"virtualització '%(virttype)s' amb arquitectura '%(arch)s'"
+"L'amfitrió no admet cap opció de virtualització per a l'arquitectura «%(arch)"
+"s»"
 
 #: virtinst/capabilities.py:309
-#, fuzzy, python-format
-#| msgid "Host does not support %(virttype)s %(arch)s"
+#, python-format
 msgid "Host does not support virtualization type '%(virttype)s'"
-msgstr "L'amfitrió no admet %(virttype)s %(arch)s"
+msgstr "L'amfitrió no admet el tipus de virtualització «%(virttype)s»"
 
 #: virtinst/capabilities.py:313
-#, fuzzy
-#| msgid "any virtualization options"
 msgid "Host does not support any virtualization options"
-msgstr "opcions de virtualització qualssevol"
+msgstr "L'amfitrió no admet cap opció de virtualització"
 
 #: virtinst/capabilities.py:320
-#, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
+#, python-format
 msgid ""
 "Host does not support domain type %(domain)s with machine '%(machine)s' for "
 "virtualization type '%(virttype)s' with architecture '%(arch)s'"
 msgstr ""
-"L'amfitrió no admet el tipus de domini %(domain)s%(machine)s per al tipus de "
-"virtualització '%(virttype)s' amb arquitectura '%(arch)s'"
+"L'amfitrió no admet el tipus de domini %(domain)s amb la màquina «%(machine)s"
+"» per al tipus de virtualització «%(virttype)s» amb l'arquitectura «%(arch)s»"
 
 #: virtinst/capabilities.py:331
-#, fuzzy, python-format
-#| msgid ""
-#| "Host does not support domain type %(domain)s%(machine)s for "
-#| "virtualization type '%(virttype)s' arch '%(arch)s'"
+#, python-format
 msgid ""
 "Host does not support domain type %(domain)s for virtualization type "
 "'%(virttype)s' with architecture '%(arch)s'"
 msgstr ""
-"L'amfitrió no admet el tipus de domini %(domain)s%(machine)s per al tipus de "
-"virtualització '%(virttype)s' amb arquitectura '%(arch)s'"
+"L'amfitrió no admet el tipus de domini %(domain)s per al tipus de "
+"virtualització «%(virttype)s» amb l'arquitectura «%(arch)s»"
 
 #: virtinst/cli.py:115
 msgid "See man page for examples and full option syntax."
@@ -5358,16 +5225,13 @@ msgstr ""
 "En altre cas, si us plau, reinicieu la vostra instal·lació."
 
 #: virtinst/cli.py:316
-#, fuzzy, python-format
-#| msgid ""
-#| "%s may not be accessible by the hypervisor. You will need to grant the "
-#| "'%s' user search permissions for the following directories: %s"
+#, python-format
 msgid ""
 "%(path)s may not be accessible by the hypervisor. You will need to grant the "
 "'%(user)s' user search permissions for the following directories: %(dirs)s"
 msgstr ""
-"Pot ser que %s no estigui disponible per a l'hipervisor. Necessitareu "
-"atorgar els permisos d'usuari de cerca «%s» per als següents directoris: %s"
+"Pot ser que l'hipervisor no pugui accedir a %(path)s. Caldrà que doneu a "
+"l'usuari «%(user)s» permisos de cerca per als directoris següents: %(dirs)s"
 
 #: virtinst/cli.py:329
 #, python-format
@@ -5380,34 +5244,31 @@ msgid "This will overwrite the existing path '%s'"
 msgstr "Això sobreescriurà el camí existent «%s»"
 
 #: virtinst/cli.py:370
-#, fuzzy, python-format
-#| msgid "Disk %s is already in use by other guests %s."
+#, python-format
 msgid "Disk %(path)s is already in use by other guests %(names)s."
-msgstr "El disc %s ja s'està utilitzant per a altres convidats %s."
+msgstr "El disc %(path)s ja s'està utilitzant en altres convidats: %(names)s."
 
 #: virtinst/cli.py:414
-#, fuzzy, python-format
-#| msgid "Connecting to graphical console for guest"
+#, python-format
 msgid "Running graphical console command: %(command)s"
-msgstr "S'està connectant a la consola gràfica per al convidat"
+msgstr "S'està executant l'ordre de la consola gràfica: %(command)s"
 
 #: virtinst/cli.py:426
 #, python-format
 msgid "Running text console command: %(command)s"
-msgstr ""
+msgstr "S'està executant l'ordre de la consola de text: %(command)s"
 
 #: virtinst/cli.py:470
-#, fuzzy, python-format
-#| msgid "Could not find domain '%s': %s"
+#, python-format
 msgid "Could not find domain '%(domain)s': %(error)s"
-msgstr "No s'ha pogut trobar el domini «%s»: %s"
+msgstr "No s'ha pogut trobar el domini «%(domain)s»: %(error)s"
 
 #. translators: option1 and option2 are command line options,
 #. e.g. -a or --disk
 #: virtinst/cli.py:490
 #, python-format
 msgid "Cannot use %(option1)s and %(option2)s at the same time"
-msgstr ""
+msgstr "No es poden utilitzar %(option1)s i %(option2)s alhora"
 
 #: virtinst/cli.py:608 virtinst/cli.py:612
 msgid "Connect to hypervisor with libvirt URI"
@@ -5420,6 +5281,10 @@ msgid ""
 "--autoconsole graphical\n"
 "--autoconsole none"
 msgstr ""
+"Configura la connexió automàtica a la consola del convidat. Exemple:\n"
+"--autoconsole text\n"
+"--autoconsole graphical\n"
+"--autoconsole none"
 
 #: virtinst/cli.py:646
 msgid "Don't automatically try to connect to the guest console"
@@ -5480,6 +5345,9 @@ msgid ""
 "--memory 1024 (in MiB)\n"
 "--memory memory=1024,currentMemory=512\n"
 msgstr ""
+"Configura l'assignació de memòria del convidat. P. ex.:\n"
+"--memory 1024 (en MiB)\n"
+"--memory memory=1024,currentMemory=512\n"
 
 #: virtinst/cli.py:738
 msgid ""
@@ -5488,6 +5356,10 @@ msgid ""
 "--vcpus 5,maxvcpus=10,cpuset=1-4,6,8\n"
 "--vcpus sockets=2,cores=4,threads=2"
 msgstr ""
+"Nombre de vCPU que es configuraran per al convidat. P. ex.:\n"
+"--vcpus 5\n"
+"--vcpus 5,maxvcpus=10,cpuset=1-4,6,8\n"
+"--vcpus sockets=2,cores=4,threads=2"
 
 #: virtinst/cli.py:751
 msgid ""
@@ -5506,6 +5378,10 @@ msgid ""
 "--graphics vnc,port=5901,listen=0.0.0.0\n"
 "--graphics none\n"
 msgstr ""
+"Configura els paràmetres de pantalla del convidat. P. ex.:\n"
+"--graphics spice\n"
+"--graphics vnc,port=5901,listen=0.0.0.0\n"
+"--graphics none\n"
 
 #: virtinst/cli.py:781
 msgid ""
@@ -5529,6 +5405,9 @@ msgid ""
 "--controller type=usb,model=qemu-xhci\n"
 "--controller type=scsi,model=virtio-scsi\n"
 msgstr ""
+"Configura un dispositiu controlador del convidat. P. ex.:\n"
+"--controller type=usb,model=qemu-xhci\n"
+"--controller type=scsi,model=virtio-scsi\n"
 
 #: virtinst/cli.py:806
 msgid ""
@@ -5578,10 +5457,8 @@ msgid "Configure guest sound device emulation"
 msgstr "Configura l'emulació de dispositiu de so del convidat"
 
 #: virtinst/cli.py:856
-#, fuzzy
-#| msgid "Configure a guest watchdog device"
 msgid "Configure host audio backend for sound devices"
-msgstr "Configura un dispositiu watchdog del convidat"
+msgstr "Configura el rerefons d'àudio de l'amfitrió per als dispositius de so"
 
 #: virtinst/cli.py:860
 msgid "Configure a guest watchdog device"
@@ -5640,22 +5517,20 @@ msgstr ""
 "--panic default"
 
 #: virtinst/cli.py:902
-#, fuzzy
-#| msgid ""
-#| "Configure a guest smartcard device. Ex:\n"
-#| "--smartcard mode=passthrough"
 msgid ""
 "Configure a guest shared memory device. Ex:\n"
 "--shmem name=shmem0"
 msgstr ""
-"Configura un dispositiu de targetes intel·ligents del convidat. P. ex.\n"
-"--smartcard mode=passthrough"
+"Configura un dispositiu de memòria compartida del convidat. P. ex.:\n"
+"--shmem name=shmem0"
 
 #: virtinst/cli.py:908
 msgid ""
 "Configure a guest memory device. Ex:\n"
 "--memdev dimm,target.size=1024"
 msgstr ""
+"Configura un dispositiu de memòria del convidat. P. ex.:\n"
+"--memdev dimm,target.size=1024"
 
 #: virtinst/cli.py:914
 msgid ""
@@ -5663,12 +5538,17 @@ msgid ""
 "--vsock cid.auto=yes\n"
 "--vsock cid.address=7"
 msgstr ""
+"Configura els sòcols vsock del convidat. P. ex.:\n"
+"--vsock cid.auto=yes\n"
+"--vsock cid.address=7"
 
 #: virtinst/cli.py:920
 msgid ""
 "Configure an IOMMU device. Ex:\n"
 "--iommu model=intel,driver.aw_bits=48"
 msgstr ""
+"Configura un dispositiu IOMMU. P. ex.:\n"
+"--iommu model=intel,driver.aw_bits=48"
 
 #: virtinst/cli.py:927
 msgid ""
@@ -5676,18 +5556,24 @@ msgid ""
 "It's for guest kernel to record oops/panic logs. Ex:\n"
 "--pstore backend=acpi-erst,size=8"
 msgstr ""
+"Configura un dispositiu d'emmagatzematge nvram.\n"
+"Serveix perquè el nucli del convidat hi enregistri els registres d'oops/"
+"pànic. P. ex.:\n"
+"--pstore backend=acpi-erst,size=8"
 
 #: virtinst/cli.py:939
 msgid "Set domain <iothreads> and <iothreadids> configuration."
-msgstr ""
+msgstr "Estableix la configuració <iothreads> i <iothreadids> del domini."
 
 #: virtinst/cli.py:944
 msgid "Set domain seclabel configuration."
-msgstr ""
+msgstr "Estableix la configuració seclabel del domini."
 
 #: virtinst/cli.py:951
 msgid "Set guest to perform the S390 cryptographic key management operations."
 msgstr ""
+"Estableix que el convidat faci les operacions de gestió de claus "
+"criptogràfiques S390."
 
 #: virtinst/cli.py:956
 msgid "Tune CPU parameters for the domain process."
@@ -5719,6 +5605,9 @@ msgid ""
 "--features acpi=off\n"
 "--features apic=on,apic.eoi=on"
 msgstr ""
+"Estableix l'XML de <features> del domini. P. ex.:\n"
+"--features acpi=off\n"
+"--features apic=on,apic.eoi=on"
 
 #: virtinst/cli.py:998
 msgid ""
@@ -5746,19 +5635,17 @@ msgid ""
 "--sysinfo host\n"
 "--sysinfo bios.vendor=MyVendor,bios.version=1.2.3,...\n"
 msgstr ""
+"Configura la informació del sistema SMBIOS. P. ex.:\n"
+"--sysinfo host\n"
+"--sysinfo bios.vendor=MyVendor,bios.version=1.2.3,...\n"
 
 #: virtinst/cli.py:1030
-#, fuzzy
-#| msgid ""
-#| "Pass arguments directly to the qemu emulator. Ex:\n"
-#| "--qemu-commandline='-display gtk,gl=on'\n"
-#| "--qemu-commandline env=DISPLAY=:0.1"
 msgid ""
 "Pass arguments directly to the QEMU emulator. Ex:\n"
 "--qemu-commandline='-display gtk,gl=on'\n"
 "--qemu-commandline env=DISPLAY=:0.1"
 msgstr ""
-"Passeu directament els arguments a l'emulador qemu emulator. P. ex.:\n"
+"Passa arguments directament a l'emulador QEMU. P. ex.:\n"
 "--qemu-commandline='-display gtk,gl=on'\n"
 "--qemu-commandline env=DISPLAY=:0.1"
 
@@ -5767,6 +5654,9 @@ msgid ""
 "Configure VM launch security (e.g. SEV memory encryption). Ex:\n"
 "--launchSecurity sev"
 msgstr ""
+"Configura la seguretat d'inici de la MV (com ara el xifratge de memòria SEV)"
+". P. ex.:\n"
+"--launchSecurity sev"
 
 #: virtinst/cli.py:1054
 msgid ""
@@ -5783,6 +5673,8 @@ msgid ""
 "Enable user namespace for LXC container. Ex:\n"
 "--idmap uid.start=0,uid.target=1000,uid.count=10"
 msgstr ""
+"Habilita l'espai de noms d'usuari per al contenidor LXC. P. ex.:\n"
+"--idmap uid.start=0,uid.target=1000,uid.count=10"
 
 #: virtinst/cli.py:1080
 msgid ""
@@ -5804,11 +5696,11 @@ msgstr "Opcions del SO"
 
 #: virtinst/cli.py:1094
 msgid "The OS being installed in the guest."
-msgstr ""
+msgstr "El SO que s'instal·la al convidat."
 
 #: virtinst/cli.py:1096
 msgid "The OS installed in the guest."
-msgstr ""
+msgstr "El SO instal·lat al convidat."
 
 #: virtinst/cli.py:1099
 msgid ""
@@ -5816,6 +5708,9 @@ msgid ""
 "Example values: fedora29, rhel7.0, win10, ...\n"
 "Use '--osinfo list' to see a full list."
 msgstr ""
+"S'utilitza per decidir valors per defecte òptims, com ara VirtIO.\n"
+"Valors d'exemple: fedora29, rhel7.0, win10, ...\n"
+"Utilitzeu «--osinfo list» per veure'n la llista completa."
 
 #: virtinst/cli.py:1115
 msgid ""
@@ -5824,6 +5719,10 @@ msgid ""
 "--xml ./devices/disk[2]/serial=new-serial\n"
 "--xml xpath.delete=./clock"
 msgstr ""
+"Aplica opcions XPath directament sobre l'XML final. P. ex.:\n"
+"--xml ./cpu/@mode=host-passthrough\n"
+"--xml ./devices/disk[2]/serial=new-serial\n"
+"--xml xpath.delete=./clock"
 
 #: virtinst/cli.py:1148
 #, python-format
@@ -5842,20 +5741,16 @@ msgstr ""
 #: virtinst/cli.py:1673
 #, python-format
 msgid "Unknown %(optionflag)s options: %(string)s"
-msgstr ""
+msgstr "Opcions de %(optionflag)s desconegudes: %(string)s"
 
 #: virtinst/cli.py:1729 virtinst/cli.py:1760
 #, python-format
 msgid "Error: %(cli_flag_name)s %(options)s: %(err)s"
-msgstr ""
+msgstr "Error: %(cli_flag_name)s %(options)s: %(err)s"
 
 #: virtinst/cli.py:2193
-#, fuzzy
-#| msgid "Graphics requested but DISPLAY is not set. Not running virt-viewer."
 msgid "No display detected. Not running virt-viewer."
-msgstr ""
-"S'han sol·licitat els gràfics però no s'ha establert DISPLAY. El virt-viewer "
-"no s'està executant."
+msgstr "No s'ha detectat cap pantalla. No s'executa el virt-viewer."
 
 #: virtinst/cli.py:2199
 msgid ""
@@ -5868,11 +5763,11 @@ msgstr ""
 #: virtinst/cli.py:2213
 #, python-format
 msgid "Unknown autoconsole type '%s'"
-msgstr ""
+msgstr "Tipus d'autoconsole desconegut «%s»"
 
 #: virtinst/cli.py:2615
 msgid "CPU model=host is deprecated, use model=host-model"
-msgstr ""
+msgstr "El model de CPU model=host està en desús; utilitzeu model=host-model"
 
 #: virtinst/cli.py:3914
 #, python-format
@@ -5880,10 +5775,9 @@ msgid "Improper value for 'size': %s"
 msgstr "Valor incorrecte per a «size»: %s"
 
 #: virtinst/cli.py:3928
-#, fuzzy, python-format
-#| msgid "Unknown '%s' value '%s'"
+#, python-format
 msgid "Unknown '%(optionname)s' value '%(string)s'"
-msgstr "«%s» amb valor «%s» desconegut"
+msgstr "Valor «%(string)s» desconegut per a «%(optionname)s»"
 
 #: virtinst/cli.py:3944
 msgid "Storage volume must be specified as vol=poolname/volname"
@@ -5893,7 +5787,7 @@ msgstr ""
 #: virtinst/cli.py:4470
 #, python-format
 msgid "Expected PCI format string for '%s'"
-msgstr ""
+msgstr "S'esperava una cadena en format PCI per a «%s»"
 
 #: virtinst/cli.py:5229
 #, python-format
@@ -5911,12 +5805,14 @@ msgid ""
 "\n"
 "  osinfo-query os\n"
 msgstr ""
+"Podeu veure informació addicional amb:\n"
+"\n"
+"  osinfo-query os\n"
 
 #: virtinst/cloner.py:46
-#, fuzzy, python-format
-#| msgid "Could not remove old vm '%s': %s"
+#, python-format
 msgid "Could not remove old vm '%(vm)s': %(error)s"
-msgstr "No s'ha pogut eliminar l'anterior MV «%s»: %s"
+msgstr "No s'ha pogut eliminar la MV antiga «%(vm)s»: %(error)s"
 
 #: virtinst/cloner.py:111
 #, python-format
@@ -5936,34 +5832,26 @@ msgid "Disk path '%s' does not exist."
 msgstr "El camí al disc «%s» no existeix."
 
 #: virtinst/cloner.py:191
-#, fuzzy
-#| msgid "Clone onto existing storage volume is not currently supported: '%s'"
 msgid "Cloning rbd volumes is not yet supported."
-msgstr ""
-"La clonació en un volum d'emmagatzematge existent actualment no està admesa: "
-"«%s»"
+msgstr "Encara no s'admet la clonació de volums rbd."
 
 #: virtinst/cloner.py:194
-#, fuzzy, python-format
-#| msgid "Architecture '%s' is not installable"
+#, python-format
 msgid "Disk network type '%s' is not cloneable."
-msgstr "No es pot instal·lar l'arquitectura «%s»"
+msgstr "El tipus de xarxa de disc «%s» no es pot clonar."
 
 #: virtinst/cloner.py:201
 msgid "Read Only"
 msgstr "Només de lectura"
 
 #: virtinst/cloner.py:203
-#, fuzzy
-#| msgid "Storage is marked as shareable."
 msgid "Marked as shareable"
-msgstr "L'emmagatzematge està marcat com a recurs compartit."
+msgstr "Marcat com a compartible"
 
 #: virtinst/cloner.py:277
-#, fuzzy, python-format
-#| msgid "Could not use path '%s' for cloning: %s"
+#, python-format
 msgid "Could not use path '%(path)s' for cloning: %(error)s"
-msgstr "No s'ha pogut utilitzar el camí «%s» per clonar: %s"
+msgstr "No s'ha pogut utilitzar el camí «%(path)s» per clonar: %(error)s"
 
 #: virtinst/cloner.py:297
 #, python-format
@@ -5972,7 +5860,7 @@ msgstr "No s'ha pogut determinar la informació del disc original: %s"
 
 #: virtinst/cloner.py:350
 msgid "Domain to clone must be shutoff."
-msgstr ""
+msgstr "El domini que s'ha de clonar ha d'estar apagat."
 
 #: virtinst/cloner.py:385
 msgid ""
@@ -6017,12 +5905,11 @@ msgstr ""
 "camí inexistent «%s»."
 
 #: virtinst/devices/disk.py:982
-#, fuzzy, python-format
-#| msgid "Only %s disks for bus '%s' are supported"
+#, python-format
 msgid "Only %(number)s disk for bus '%(bus)s' are supported"
 msgid_plural "Only %(number)s disks for bus '%(bus)s' are supported"
-msgstr[0] "Només s'admeten els discs %s per al bus «%s»"
-msgstr[1] "Només s'admeten els discs %s per al bus «%s»"
+msgstr[0] "Només s'admet %(number)s disc per al bus «%(bus)s»"
+msgstr[1] "Només s'admeten %(number)s discs per al bus «%(bus)s»"
 
 #: virtinst/devices/filesystem.py:127
 #, python-format
@@ -6035,16 +5922,15 @@ msgid "%s must be above 5900, or -1 for auto allocation"
 msgstr "%s ha de ser superior a 5900, o bé -1 per a una assignació automàtica"
 
 #: virtinst/devices/hostdev.py:87
-#, fuzzy, python-format
-#| msgid "Don't know how to setup UEFI for arch '%s'"
+#, python-format
 msgid "Don't know how to generate nodedev for mdev type id '%s'"
-msgstr "Es desconeix com configurar la UEFI per a l'arquitectura «%s»"
+msgstr ""
+"Es desconeix com generar el nodedev per a l'identificador de tipus mdev «%s»"
 
 #: virtinst/devices/hostdev.py:93 virtinst/devices/interface.py:357
-#, fuzzy, python-format
-#| msgid "Unknown node device type %s"
+#, python-format
 msgid "Unsupported node device type '%s'"
-msgstr "Tipus de dispositiu node desconeut %s"
+msgstr "No s'admet el tipus de dispositiu de node «%s»"
 
 #: virtinst/devices/interface.py:218
 #, python-format
@@ -6074,10 +5960,9 @@ msgid "There is not enough free space to create the disk."
 msgstr "No hi ha prou espai disponible per crear el disc."
 
 #: virtinst/diskbackend.py:568
-#, fuzzy, python-format
-#| msgid " %d M requested > %d M available"
+#, python-format
 msgid "%(mem1)s M requested > %(mem2)s M available"
-msgstr " %d M sol·licitats > %d M disponibles"
+msgstr "%(mem1)s M sol·licitats > %(mem2)s M disponibles"
 
 #: virtinst/diskbackend.py:576
 #, python-format
@@ -6090,10 +5975,10 @@ msgid "Cloning %(srcfile)s"
 msgstr "S'està clonant %(srcfile)s"
 
 #: virtinst/diskbackend.py:656
-#, fuzzy, python-format
-#| msgid "Error cloning diskimage %s to %s: %s"
+#, python-format
 msgid "Error cloning diskimage %(inputpath)s to %(outputpath)s: %(error)s"
-msgstr "Error en clonar la imatge de disc %s a %s: %s"
+msgstr ""
+"Error en clonar la imatge de disc %(inputpath)s a %(outputpath)s: %(error)s"
 
 #: virtinst/domain/cpu.py:60
 #, python-format
@@ -6102,23 +5987,26 @@ msgid ""
 "cores=%(cores)d * threads=%(threads)d == %(total)d) does not match vCPU "
 "count %(vcpus)d"
 msgstr ""
+"El total de CPU que implica la topologia (sockets=%(sockets)d * dies=%(dies)"
+"d * cores=%(cores)d * threads=%(threads)d == %(total)d) no coincideix amb el "
+"nombre de vCPU %(vcpus)d"
 
 #: virtinst/domain/launch_security.py:33
 msgid "SEV launch security requires a Q35 UEFI machine"
-msgstr ""
+msgstr "La seguretat d'inici SEV requereix una màquina Q35 amb UEFI"
 
 #: virtinst/domain/launch_security.py:47
 msgid "SEV-SNP launch security requires a Q35 UEFI machine"
-msgstr ""
+msgstr "La seguretat d'inici SEV-SNP requereix una màquina Q35 amb UEFI"
 
 #: virtinst/domain/launch_security.py:51
 msgid "TDX launch security requires a Q35 UEFI machine"
-msgstr ""
+msgstr "La seguretat d'inici TDX requereix una màquina Q35 amb UEFI"
 
 #: virtinst/domcapabilities.py:217
 #, python-format
 msgid "Failed to get expanded CPU XML: %s"
-msgstr ""
+msgstr "No s'ha pogut obtenir l'XML expandit de la CPU: %s"
 
 #: virtinst/domcapabilities.py:346
 msgid "BIOS"
@@ -6171,6 +6059,8 @@ msgstr "S'està traient el disc «%s»"
 msgid ""
 "Overriding memory to %(number)s MiB needed for %(osname)s network install."
 msgstr ""
+"Es canvia la memòria a %(number)s MiB, que calen per a la instal·lació per "
+"xarxa de %(osname)s."
 
 #: virtinst/install/installer.py:652
 msgid "Creating domain..."
@@ -6181,70 +6071,75 @@ msgid "Domain type 'vz' doesn't support transient installs."
 msgstr "El tipus de domini «vz» no admet les instal·lacions transitòries."
 
 #: virtinst/install/installertreemedia.py:66
-#, fuzzy, python-format
-#| msgid "Validating install media '%s' failed: %s"
+#, python-format
 msgid "Validating install media '%(media)s' failed: %(error)s"
-msgstr "La validació del mitjà d'instal·lació «%s» ha fallat: %s"
+msgstr "Ha fallat la validació del mitjà d'instal·lació «%(media)s»: %(error)s"
 
 #: virtinst/install/installertreemedia.py:125
 msgid "location kernel/initrd may only be specified with a location URL/path"
 msgstr ""
+"Els paràmetres kernel/initrd de location només es poden especificar amb un "
+"URL o camí de location"
 
 #: virtinst/install/installertreemedia.py:128
-#, fuzzy
-#| msgid "An init path must be specified"
 msgid "location kernel/initrd must be specified as a pair"
-msgstr "S'ha d'especificar un camí per a l'init"
+msgstr "Els valors kernel/initrd de location s'han d'especificar en parella"
 
 #: virtinst/install/installertreemedia.py:155
 #, python-format
 msgid "Cannot access install tree on remote connection: %s"
-msgstr ""
+msgstr "No es pot accedir a l'arbre d'instal·lació en una connexió remota: %s"
 
 #: virtinst/install/installertreemedia.py:213
 msgid "Couldn't find kernel for install tree."
-msgstr ""
+msgstr "No s'ha pogut trobar el nucli per a l'arbre d'instal·lació."
 
 #: virtinst/install/installertreemedia.py:270
 msgid ""
 "Directory tree installs typically do not work unless extra kernel args are "
 "passed to point the installer at a network accessible install tree."
 msgstr ""
+"Les instal·lacions des d'un arbre de directoris normalment no funcionen si "
+"no es passen arguments addicionals al nucli perquè l'instal·lador apunti a "
+"un arbre d'instal·lació accessible per la xarxa."
 
 #: virtinst/install/unattended.py:64
 #, python-format
 msgid "%(osname)s cannot use '%(loginname)s' as user-login."
-msgstr ""
+msgstr "%(osname)s no pot utilitzar «%(loginname)s» com a user-login."
 
 #: virtinst/install/unattended.py:74
 #, python-format
 msgid "%s requires the user-password to be set."
-msgstr ""
+msgstr "%s requereix que s'estableixi user-password."
 
 #: virtinst/install/unattended.py:80
 #, python-format
 msgid "%s requires the admin-password to be set."
-msgstr ""
+msgstr "%s requereix que s'estableixi admin-password."
 
 #: virtinst/install/unattended.py:176
 msgid "libosinfo or osinfo-db is too old to support unattended installs."
 msgstr ""
+"El libosinfo o l'osinfo-db és massa antic per admetre instal·lacions "
+"desateses."
 
 #: virtinst/install/unattended.py:194
 #, python-format
 msgid ""
 "OS '%(osname)s' does not support required injection method '%(methodname)s'"
 msgstr ""
+"El SO «%(osname)s» no admet el mètode d'injecció necessari «%(methodname)s»"
 
 #: virtinst/install/unattended.py:323
 #, python-format
 msgid "OS '%s' media does not support unattended installation"
-msgstr ""
+msgstr "El mitjà del SO «%s» no admet la instal·lació desatesa"
 
 #: virtinst/install/unattended.py:333
 #, python-format
 msgid "OS '%s' does not support unattended installation."
-msgstr ""
+msgstr "El SO «%s» no admet la instal·lació desatesa."
 
 #: virtinst/install/unattended.py:342
 #, python-format
@@ -6252,11 +6147,13 @@ msgid ""
 "OS '%(osname)s' does not support unattended installation for the "
 "'%(profilename)s' profile. Available profiles: %(profiles)s"
 msgstr ""
+"El SO «%(osname)s» no admet la instal·lació desatesa per al perfil «%"
+"(profilename)s». Perfils disponibles: %(profiles)s"
 
 #: virtinst/install/unattended.py:354
 #, python-format
 msgid "Using unattended profile '%s'"
-msgstr ""
+msgstr "S'utilitza el perfil desatès «%s»"
 
 #: virtinst/install/urldetect.py:315
 msgid "The URL could not be accessed, maybe you mistyped?"
@@ -6265,67 +6162,55 @@ msgstr "No es pot accedir a l'URL, potser l'heu teclejat malament?"
 #: virtinst/install/urldetect.py:317
 #, python-format
 msgid "Could not find an installable distribution at URL '%s'"
-msgstr ""
+msgstr "No s'ha pogut trobar cap distribució instal·lable a l'URL «%s»"
 
 #: virtinst/install/urldetect.py:321
-#, fuzzy
-#| msgid ""
-#| "Could not find an installable distribution at '%s'%s\n"
-#| "\n"
-#| "The location must be the root directory of an install tree.\n"
-#| "See virt-install man page for various distro examples."
 msgid ""
 "The location must be the root directory of an install tree.\n"
 "See virt-install man page for various distro examples."
 msgstr ""
-"No s'ha pogut trobar una distribució instal·lable a «%s»%s\n"
-"\n"
 "La ubicació ha de ser el directori arrel d'un arbre d'instal·lació.\n"
-"Consulteu la pàgina man de virt-install per a diversos exemples de "
+"Consulteu la pàgina man de virt-install per a exemples de diverses "
 "distribucions."
 
 #: virtinst/install/urlfetcher.py:101
-#, fuzzy, python-format
-#| msgid "Couldn't acquire file %s: %s"
+#, python-format
 msgid "Couldn't acquire file %(url)s: %(error)s"
-msgstr "No s'ha pogut obtenir el fitxer %s: %s"
+msgstr "No s'ha pogut obtenir el fitxer %(url)s: %(error)s"
 
 #: virtinst/install/urlfetcher.py:105
-#, fuzzy, python-format
-#| msgid "Retrieving file %s..."
+#, python-format
 msgid "Retrieving '%(filename)s'"
-msgstr "S'està recuperant el fitxer %s..."
+msgstr "S'està recuperant «%(filename)s»"
 
 #: virtinst/install/urlfetcher.py:278
-#, fuzzy, python-format
-#| msgid "Opening URL %s failed: %s."
+#, python-format
 msgid "Opening URL %(url)s failed: %(error)s"
-msgstr "L'obertura de l'URL %s ha fallat: %s."
+msgstr "Ha fallat l'obertura de l'URL %(url)s: %(error)s"
 
 #: virtinst/install/volumeupload.py:107
-#, fuzzy, python-format
-#| msgid "Transferring %s"
+#, python-format
 msgid "Transferring '%(filename)s'"
-msgstr "S'està transferint %s"
+msgstr "S'està transferint «%(filename)s»"
 
 #: virtinst/osdict.py:72
 msgid "Generic or unknown OS. Usage is not recommended."
-msgstr ""
+msgstr "SO genèric o desconegut. No se'n recomana l'ús."
 
 #: virtinst/osdict.py:97
 #, python-format
 msgid "Unknown libosinfo ID '%s'"
-msgstr ""
+msgstr "ID de libosinfo desconegut «%s»"
 
 #: virtinst/osdict.py:111
 #, python-format
 msgid "Unknown OS name '%s'. See `--osinfo list` for valid values."
-msgstr ""
+msgstr "Nom de SO desconegut «%s». Vegeu `--osinfo list` per als valors vàlids."
 
 #: virtinst/osdict.py:535
 #, python-format
 msgid "OS '%s' does not have a URL location"
-msgstr ""
+msgstr "El SO «%s» no té cap ubicació URL"
 
 #: virtinst/osdict.py:547
 #, python-format
@@ -6333,12 +6218,14 @@ msgid ""
 "OS '%(osname)s' does not have a URL location for the architecture "
 "'%(archname)s'"
 msgstr ""
+"El SO «%(osname)s» no té cap ubicació URL per a l'arquitectura «%(archname)s»"
 
 #: virtinst/storage.py:162
-#, fuzzy, python-format
-#| msgid "Couldn't create default storage pool '%s': %s"
+#, python-format
 msgid "Couldn't create default storage pool '%(path)s': %(error)s"
-msgstr "No s'ha pogut crear la reserva d'emmagatzematge per defecte «%s»: %s"
+msgstr ""
+"No s'ha pogut crear la reserva d'emmagatzematge per defecte «%(path)s»: %"
+"(error)s"
 
 #: virtinst/storage.py:218 virtinst/storage.py:563
 msgid "Storage object"
@@ -6383,48 +6270,37 @@ msgstr ""
 "que la capacitat"
 
 #: virtinst/storage.py:714
-#, fuzzy, python-format
-#| msgid "Allocating '%s'"
+#, python-format
 msgid "Allocating '%(filename)s'"
-msgstr "S'està assignant «%s»"
+msgstr "S'està assignant «%(filename)s»"
 
 #: virtinst/storage.py:755
-#, fuzzy, python-format
-#| msgid ""
-#| "There is not enough free space on the storage pool to create the volume. "
-#| "(%d M requested allocation > %d M available)"
+#, python-format
 msgid ""
 "There is not enough free space on the storage pool to create the volume. "
 "(%(mem1)s M requested allocation > %(mem2)s M available)"
 msgstr ""
-"No hi ha prou espai lliure per crear el volum en la reserva "
-"d'emmagatzematge. (%d M assignació demanada > %d M disponible)"
+"No hi ha prou espai lliure a la reserva d'emmagatzematge per crear el volum. "
+"(%(mem1)s M d'assignació sol·licitada > %(mem2)s M disponibles)"
 
 #: virtinst/storage.py:762
-#, fuzzy, python-format
-#| msgid ""
-#| "The requested volume capacity will exceed the available pool space when "
-#| "the volume is fully allocated. (%d M requested capacity > %d M available)"
+#, python-format
 msgid ""
 "The requested volume capacity will exceed the available pool space when the "
 "volume is fully allocated. (%(mem1)s M requested capacity > %(mem2)s M "
 "available)"
 msgstr ""
-"La capacitat de volum sol·licitada excedirà l'espai disponible de la reserva "
-"quan el volum quedi completament ocupat. (%d M capacitat sol·licitada > %d M "
-"disponible)"
+"La capacitat del volum sol·licitada superarà l'espai disponible de la "
+"reserva quan el volum estigui completament assignat. (%(mem1)s M de "
+"capacitat sol·licitada > %(mem2)s M disponibles)"
 
 #: virtinst/virtclone.py:20
-#, fuzzy
-#| msgid ""
-#| "An original machine name is required, use '--original ORIGINAL_GUEST' and "
-#| "try again."
 msgid ""
 "An original machine name is required, use '--original src_name' and try "
 "again."
 msgstr ""
-"Es requereix un nom de màquina original, utilitzeu «--original "
-"ORIGINAL_GUEST» i torneu-ho a intentar."
+"Cal el nom d'una màquina original; utilitzeu «--original src_name» i torneu-"
+"ho a provar."
 
 #: virtinst/virtclone.py:66
 msgid ""
@@ -6452,7 +6328,7 @@ msgstr "Opcions generals"
 
 #: virtinst/virtclone.py:79
 msgid "Name of the original guest to clone."
-msgstr ""
+msgstr "Nom del convidat original que s'ha de clonar."
 
 #: virtinst/virtclone.py:81
 msgid "XML file to use as the original guest."
@@ -6495,6 +6371,9 @@ msgid ""
 "Skip copy of the device target. (eg, if 'vda' is a disk you don't want to "
 "copy and use the same path in the new VM, use --skip-copy=vda)"
 msgstr ""
+"Omet la còpia del dispositiu de destinació. (p. ex., si «vda» és un disc que "
+"no voleu copiar i voleu utilitzar el mateix camí a la MV nova, utilitzeu --"
+"skip-copy=vda)"
 
 #: virtinst/virtclone.py:119
 msgid "Do not use a sparse file for the clone's disk image"
@@ -6506,6 +6385,9 @@ msgid ""
 "be left untouched. This requires specifying existing paths for every "
 "cloneable disk image."
 msgstr ""
+"No clonis el contingut de l'emmagatzematge als camins de fitxer "
+"especificats; el seu contingut es deixarà intacte. Això requereix "
+"especificar camins existents per a cada imatge de disc clonable."
 
 #: virtinst/virtclone.py:134
 msgid "New file to use as storage for nvram VARS"
@@ -6558,6 +6440,8 @@ msgid ""
 "-c specified with what looks like a libvirt URI. Did you mean to use --"
 "connect? If not, use --cdrom instead"
 msgstr ""
+"S'ha especificat -c amb el que sembla un URI de libvirt. Volíeu utilitzar --"
+"connect? Si no és així, utilitzeu --cdrom"
 
 #: virtinst/virtinstall.py:128
 msgid "Cannot specify storage and use --nodisks"
@@ -6573,7 +6457,7 @@ msgstr ""
 
 #: virtinst/virtinstall.py:154
 msgid "--os-type is deprecated and does nothing. Please stop using it."
-msgstr ""
+msgstr "--os-type està en desús i no fa res. Deixeu d'utilitzar-lo."
 
 #: virtinst/virtinstall.py:229
 msgid "Cannot mix --graphics and old style graphical options"
@@ -6622,54 +6506,54 @@ msgid ""
 "Requested memory %(mem1)s MiB is less than the recommended %(mem2)s MiB for "
 "OS %(osname)s"
 msgstr ""
+"La memòria sol·licitada, %(mem1)s MiB, és inferior als %(mem2)s MiB "
+"recomanats per al SO %(osname)s"
 
 #: virtinst/virtinstall.py:363
 #, python-format
 msgid ""
 "Requested memory %s MiB is abnormally low. Were you trying to specify GiB?"
 msgstr ""
+"La memòria sol·licitada, %s MiB, és anormalment baixa. Volíeu especificar "
+"GiB?"
 
 #: virtinst/virtinstall.py:380
 msgid "The guest's network configuration may not support PXE"
-msgstr ""
+msgstr "És possible que la configuració de xarxa del convidat no admeti PXE"
 
 #: virtinst/virtinstall.py:385
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "No operating system detected, VM performance may suffer. Specify an OS "
-#| "with --os-variant for optimal results."
+#, python-brace-format
 msgid ""
 "Using --osinfo {osname}, VM performance may suffer. Specify an accurate OS "
 "for optimal results."
 msgstr ""
-"No s'ha detectat cap sistema operatiu, el rendiment de la MV pot veure's "
-"afectat. Especifiqueu un sistema operatiu amb --os-variant per obtenir "
-"resultats òptims."
+"S'utilitza --osinfo {osname}; el rendiment de la MV se'n pot ressentir. "
+"Especifiqueu un SO precís per obtenir resultats òptims."
 
 #: virtinst/virtinstall.py:401
 #, python-brace-format
 msgid "Using {osname} --location {url}"
-msgstr ""
+msgstr "S'utilitza {osname} --location {url}"
 
 #: virtinst/virtinstall.py:484
 #, python-brace-format
 msgid "Using default --name {vm_name}"
-msgstr ""
+msgstr "S'utilitza el --name per defecte {vm_name}"
 
 #: virtinst/virtinstall.py:495
 #, python-brace-format
 msgid "Using container default --memory {megabytes}"
-msgstr ""
+msgstr "S'utilitza el --memory per defecte per a contenidors {megabytes}"
 
 #: virtinst/virtinstall.py:515
 #, python-brace-format
 msgid "Using {os_name} default --memory {megabytes}"
-msgstr ""
+msgstr "S'utilitza el --memory per defecte de {os_name} {megabytes}"
 
 #: virtinst/virtinstall.py:528
 #, python-brace-format
 msgid "Using {os_name} default --disk {disk_options}"
-msgstr ""
+msgstr "S'utilitza el --disk per defecte de {os_name} {disk_options}"
 
 #: virtinst/virtinstall.py:580
 #, python-brace-format
@@ -6679,6 +6563,9 @@ msgid ""
 "Please file a bug against virt-install if you expected the detection to "
 "succeed."
 msgstr ""
+"No s'ha pogut detectar el nom de SO d'osinfo a partir del mitjà "
+"d'instal·lació; s'utilitza el nom alternatiu «{name}».\n"
+"Informeu d'un error de virt-install si esperàveu que la detecció funcionés."
 
 #: virtinst/virtinstall.py:587
 #, python-format
@@ -6690,12 +6577,17 @@ msgid ""
 "--osinfo/--os-variant OS name is required, but no value was\n"
 "set or detected."
 msgstr ""
+"Cal el nom de SO de --osinfo/--os-variant, però no s'ha\n"
+"establert ni detectat cap valor."
 
 #: virtinst/virtinstall.py:600
 msgid ""
 "This is now a fatal error. Specifying an OS name is required\n"
 "for modern, performant, and secure virtual machine defaults.\n"
 msgstr ""
+"Ara això és un error fatal. Cal especificar un nom de SO per\n"
+"obtenir valors per defecte moderns, eficients i segurs per a la màquina "
+"virtual.\n"
 
 #: virtinst/virtinstall.py:605
 msgid ""
@@ -6704,6 +6596,10 @@ msgid ""
 "\n"
 "  --osinfo detect=on,name=OSNAME\n"
 msgstr ""
+"Si esperàveu que virt-install detectés un nom de SO a partir del\n"
+"mitjà d'instal·lació, podeu establir un nom de SO alternatiu amb:\n"
+"\n"
+"  --osinfo detect=on,name=OSNAME\n"
 
 #: virtinst/virtinstall.py:615
 msgid ""
@@ -6711,6 +6607,9 @@ msgid ""
 "\n"
 "   virt-install --osinfo list\n"
 msgstr ""
+"Podeu veure una llista completa dels valors possibles de nom de SO amb:\n"
+"\n"
+"   virt-install --osinfo list\n"
 
 #: virtinst/virtinstall.py:622
 #, python-brace-format
@@ -6718,6 +6617,9 @@ msgid ""
 "If your Linux distro is not listed, try one of generic values\n"
 "such as: {oslist}\n"
 msgstr ""
+"Si la vostra distribució Linux no és a la llista, proveu un dels valors "
+"genèrics,\n"
+"com ara: {oslist}\n"
 
 #: virtinst/virtinstall.py:629
 #, python-brace-format
@@ -6728,42 +6630,46 @@ msgid ""
 "\n"
 "Or export {env_var}=1\n"
 msgstr ""
+"Si només necessiteu recuperar el comportament antic, podeu utilitzar:\n"
+"\n"
+"  --osinfo detect=on,require=off\n"
+"\n"
+"O bé exporteu {env_var}=1\n"
 
 #: virtinst/virtinstall.py:639
 #, python-brace-format
 msgid "{env_var} set. Skipping fatal error."
-msgstr ""
+msgstr "{env_var} està establerta. S'omet l'error fatal."
 
 #: virtinst/virtinstall.py:723
 msgid "No console to launch for the guest, defaulting to --wait -1"
 msgstr "Sense consoles per llançar al convidat, es predetermina a --wait -1"
 
 #: virtinst/virtinstall.py:761
-#, fuzzy
-#| msgid "Minutes to wait for install to complete."
 msgid "Waiting for the installation to complete."
-msgstr "Minuts d'espera per completar la instal·lació."
+msgstr "S'està esperant que s'acabi la instal·lació."
 
 #: virtinst/virtinstall.py:763
-#, fuzzy, python-format
-#| msgid "Minutes to wait for install to complete."
+#, python-format
 msgid "Waiting %(minutes)d minute for the installation to complete."
 msgid_plural "Waiting %(minutes)d minutes for the installation to complete."
-msgstr[0] "Minuts d'espera per completar la instal·lació."
-msgstr[1] "Minuts d'espera per completar la instal·lació."
+msgstr[0] "S'està esperant durant %(minutes)d minut que s'acabi la instal·lació."
+msgstr[1] "S'està esperant durant %(minutes)d minuts que s'acabi la instal·lació."
 
 #: virtinst/virtinstall.py:787
 #, python-format
 msgid "Password for first root login is: %s"
-msgstr ""
+msgstr "La contrasenya per al primer inici de sessió de root és: %s"
 
 #: virtinst/virtinstall.py:797
 msgid "Installation will continue in 10 seconds (press Enter to skip)..."
 msgstr ""
+"La instal·lació continuarà d'aquí a 10 segons (premeu Retorn per ometre-ho)"
+"..."
 
 #: virtinst/virtinstall.py:823
 msgid "Console command returned failure."
-msgstr ""
+msgstr "L'ordre de la consola ha retornat un error."
 
 #: virtinst/virtinstall.py:862
 msgid "Domain has crashed."
@@ -6772,15 +6678,19 @@ msgstr "El domini ha fallat."
 #: virtinst/virtinstall.py:872
 #, python-format
 msgid "VM disappeared unexpectedly: %s"
-msgstr ""
+msgstr "La MV ha desaparegut inesperadament: %s"
 
 #: virtinst/virtinstall.py:894
 msgid "Domain is still running. Installation may be in progress."
 msgstr ""
+"El domini encara s'està executant. Pot ser que la instal·lació estigui en "
+"curs."
 
 #: virtinst/virtinstall.py:904
 msgid "You can reconnect to the console to complete the installation process."
 msgstr ""
+"Podeu tornar a connectar-vos a la consola per completar el procés "
+"d'instal·lació."
 
 #: virtinst/virtinstall.py:914
 msgid "Domain has shutdown. Continuing."
@@ -6807,7 +6717,7 @@ msgstr ""
 
 #: virtinst/virtinstall.py:955
 msgid "User stopped the VM. Not rebooting."
-msgstr ""
+msgstr "L'usuari ha aturat la MV. No es reinicia."
 
 #: virtinst/virtinstall.py:958
 msgid "Restarting guest."
@@ -6859,6 +6769,8 @@ msgid ""
 "Distro install URL, eg. https://host/path. See man page for specific distro "
 "examples."
 msgstr ""
+"URL d'instal·lació de la distribució, p. ex. https://host/path. Consulteu la "
+"pàgina man per veure exemples de distribucions concretes."
 
 #: virtinst/virtinstall.py:1077
 msgid "Boot from the network using the PXE protocol"
@@ -6881,21 +6793,24 @@ msgstr "Afegeix el fitxer indicat a l'arrel d'initrd de --location"
 
 #: virtinst/virtinstall.py:1098
 msgid "Perform an unattended installation"
-msgstr ""
+msgstr "Fes una instal·lació desatesa"
 
 #: virtinst/virtinstall.py:1100
 msgid "Specify fine grained install options"
-msgstr ""
+msgstr "Especifica opcions d'instal·lació detallades"
 
 #: virtinst/virtinstall.py:1105
 msgid ""
 "Reinstall existing VM. Only install options are applied, all other VM "
 "configuration options are ignored."
 msgstr ""
+"Reinstal·la una MV existent. Només s'apliquen les opcions d'instal·lació; la "
+"resta d'opcions de configuració de la MV s'ignoren."
 
 #: virtinst/virtinstall.py:1113
 msgid "Perform a cloud image installation, configuring cloud-init"
 msgstr ""
+"Fes una instal·lació a partir d'una imatge al núvol i configura el cloud-init"
 
 #: virtinst/virtinstall.py:1127
 msgid "Device Options"
@@ -6944,6 +6859,7 @@ msgstr "Crea un domini transitori."
 #: virtinst/virtinstall.py:1201
 msgid "Force power off the domain when the console viewer is closed."
 msgstr ""
+"Força l'apagada del domini quan es tanqui el visualitzador de la consola."
 
 #: virtinst/virtinstall.py:1204
 msgid "Minutes to wait for install to complete."
@@ -6955,39 +6871,35 @@ msgstr "Si us plau, introduïu 'yes' o 'no'."
 
 #: virtinst/virtxml.py:105
 msgid "--osinfo/--os-variant is not supported with --edit"
-msgstr ""
+msgstr "--osinfo/--os-variant no s'admet amb --edit"
 
 #: virtinst/virtxml.py:107
 msgid "--osinfo/--os-variant is not supported with --remove-device"
-msgstr ""
+msgstr "--osinfo/--os-variant no s'admet amb --remove-device"
 
 #: virtinst/virtxml.py:109
 msgid "--osinfo/--os-variant is not supported with --build-xml"
-msgstr ""
+msgstr "--osinfo/--os-variant no s'admet amb --build-xml"
 
 #: virtinst/virtxml.py:113
-#, fuzzy, python-brace-format
-#| msgid "--build-xml not supported for --%s"
+#, python-brace-format
 msgid "--build-xml not supported for {cli_flag}"
-msgstr "--build-xml no està admès per --%s"
+msgstr "--build-xml no s'admet per a {cli_flag}"
 
 #: virtinst/virtxml.py:122
-#, fuzzy, python-brace-format
-#| msgid "Cannot use --remove-device with --%s"
+#, python-brace-format
 msgid "Cannot use --remove-device with {cli_flag}"
-msgstr "No es pot utilitzar --remove-device amb --%s"
+msgstr "No es pot utilitzar --remove-device amb {cli_flag}"
 
 #: virtinst/virtxml.py:128
-#, fuzzy, python-brace-format
-#| msgid "Cannot use --add-device with --%s"
+#, python-brace-format
 msgid "Cannot use --add-device with {cli_flag}"
-msgstr "No es pot utilitzar --add-device amb --%s"
+msgstr "No es pot utilitzar --add-device amb {cli_flag}"
 
 #: virtinst/virtxml.py:135
-#, fuzzy, python-brace-format
-#| msgid "Don't know how to --update for --%s"
+#, python-brace-format
 msgid "Don't know how to --update for {cli_flag}"
-msgstr "No sé com fer --update per a --%s"
+msgstr "Es desconeix com fer --update per a {cli_flag}"
 
 #: virtinst/virtxml.py:151
 #, python-format
@@ -7015,35 +6927,36 @@ msgid "Invalid --edit option '%s'"
 msgstr "L'opció «%s» no és vàlida per a --edit"
 
 #: virtinst/virtxml.py:216
-#, fuzzy, python-brace-format
-#| msgid "No --%s objects found in the XML"
+#, python-brace-format
 msgid "No {cli_flag} objects found in the XML"
-msgstr "No s'ha trobat cap objecte --%s al XML"
+msgstr "No s'ha trobat cap objecte {cli_flag} a l'XML"
 
 #: virtinst/virtxml.py:223
-#, fuzzy, python-brace-format
-#| msgid "--edit %s requested but there's only %s --%s object in the XML"
+#, python-brace-format
 msgid ""
 "'--edit {number}' requested but there's only {maxnum} {cli_flag} object in "
 "the XML"
 msgid_plural ""
 "'--edit {number}' requested but there are only {maxnum} {cli_flag} objects "
 "in the XML"
-msgstr[0] "S'ha sol·licitat --edit %s però tan sols hi ha %s --%s al XML"
-msgstr[1] "S'ha sol·licitat --edit %s però tan sols hi ha %s --%s al XML"
+msgstr[0] ""
+"S'ha demanat «--edit {number}», però només hi ha {maxnum} objecte {cli_flag} "
+"a l'XML"
+msgstr[1] ""
+"S'ha demanat «--edit {number}», però només hi ha {maxnum} objectes "
+"{cli_flag} a l'XML"
 
 #: virtinst/virtxml.py:244
-#, fuzzy, python-format
-#| msgid "No matching objects found for --%s %s"
+#, python-format
 msgid "No matching objects found for %s"
-msgstr "No s'ha trobat cap objecte que coincidís amb --%s %s"
+msgstr "No s'ha trobat cap objecte que coincideixi amb %s"
 
 #: virtinst/virtxml.py:261
-#, fuzzy, python-brace-format
-#| msgid "'--edit %s' doesn't make sense with --%s, just use empty '--edit'"
+#, python-brace-format
 msgid ""
 "'--edit {option}' doesn't make sense with {cli_flag}, just use empty '--edit'"
-msgstr "«--edit %s» no té sentit amb --%s, utilitzeu «--edit» sense res"
+msgstr ""
+"«--edit {option}» no té sentit amb {cli_flag}; utilitzeu «--edit» sense res"
 
 #: virtinst/virtxml.py:334
 #, python-format
@@ -7058,18 +6971,17 @@ msgstr "El domini «%s» s'ha definit correctament."
 #: virtinst/virtxml.py:348
 #, python-format
 msgid "Start '%s' with the changed XML?"
-msgstr ""
+msgstr "Voleu iniciar «%s» amb l'XML canviat?"
 
 #: virtinst/virtxml.py:359 virtinst/virtxml.py:671
-#, fuzzy, python-format
-#| msgid "Error starting domain"
+#, python-format
 msgid "Failed starting domain '%(domain)s': %(error)s"
-msgstr "Error en iniciar el domini"
+msgstr "Error en iniciar el domini «%(domain)s»: %(error)s"
 
 #: virtinst/virtxml.py:366 virtinst/virtxml.py:677
 #, python-format
 msgid "Domain '%s' started successfully."
-msgstr ""
+msgstr "El domini «%s» s'ha iniciat correctament."
 
 #: virtinst/virtxml.py:372
 #, python-format
@@ -7078,18 +6990,18 @@ msgid ""
 "\n"
 "Hotplug this device to the guest '%(domain)s'?"
 msgstr ""
+"%(xml)s\n"
+"\n"
+"Voleu connectar en calent aquest dispositiu al convidat «%(domain)s»?"
 
 #: virtinst/virtxml.py:373
-#, fuzzy
-#| msgid "Device %s successful."
 msgid "Device hotplug successful."
-msgstr "Dispositiu %s correcte."
+msgstr "La connexió en calent del dispositiu s'ha fet correctament."
 
 #: virtinst/virtxml.py:374
-#, fuzzy, python-format
-#| msgid "Error attempting device %s: %s"
+#, python-format
 msgid "Error attempting device hotplug: %(error)s"
-msgstr "Error en intentar el dispositiu %s: %s"
+msgstr "Error en intentar la connexió en calent del dispositiu: %(error)s"
 
 #: virtinst/virtxml.py:376
 #, python-format
@@ -7098,18 +7010,18 @@ msgid ""
 "\n"
 "Hotunplug this device from the guest '%(domain)s'?"
 msgstr ""
+"%(xml)s\n"
+"\n"
+"Voleu desconnectar en calent aquest dispositiu del convidat «%(domain)s»?"
 
 #: virtinst/virtxml.py:377
-#, fuzzy
-#| msgid "Device %s successful."
 msgid "Device hotunplug successful."
-msgstr "Dispositiu %s correcte."
+msgstr "La desconnexió en calent del dispositiu s'ha fet correctament."
 
 #: virtinst/virtxml.py:378
-#, fuzzy, python-format
-#| msgid "Error attempting device %s: %s"
+#, python-format
 msgid "Error attempting device hotunplug: %(error)s"
-msgstr "Error en intentar el dispositiu %s: %s"
+msgstr "Error en intentar la desconnexió en calent del dispositiu: %(error)s"
 
 #: virtinst/virtxml.py:380
 #, python-format
@@ -7118,22 +7030,24 @@ msgid ""
 "\n"
 "Update this device for the guest '%(domain)s'?"
 msgstr ""
+"%(xml)s\n"
+"\n"
+"Voleu actualitzar aquest dispositiu per al convidat «%(domain)s»?"
 
 #: virtinst/virtxml.py:381
-#, fuzzy
-#| msgid "Device %s successful."
 msgid "Device update successful."
-msgstr "Dispositiu %s correcte."
+msgstr "El dispositiu s'ha actualitzat correctament."
 
 #: virtinst/virtxml.py:382
-#, fuzzy, python-format
-#| msgid "Error attempting device %s: %s"
+#, python-format
 msgid "Error attempting device update: %(error)s"
-msgstr "Error en intentar el dispositiu %s: %s"
+msgstr "Error en intentar actualitzar el dispositiu: %(error)s"
 
 #: virtinst/virtxml.py:433
 msgid "No XML diff was generated. The requested changes will have no effect."
 msgstr ""
+"No s'ha generat cap diferència d'XML. Els canvis sol·licitats no tindran cap "
+"efecte."
 
 #: virtinst/virtxml.py:452
 msgid "Edit libvirt XML using command line options."
@@ -7186,6 +7100,8 @@ msgid ""
 "Output built device XML. Domain is optional but recommended to ensure "
 "optimal defaults."
 msgstr ""
+"Mostra l'XML del dispositiu generat. El domini és opcional, però es recomana "
+"per garantir uns valors per defecte òptims."
 
 #: virtinst/virtxml.py:497
 msgid "Output options"
@@ -7212,11 +7128,11 @@ msgstr ""
 
 #: virtinst/virtxml.py:515
 msgid "Force not defining the domain."
-msgstr ""
+msgstr "Força que no es defineixi el domini."
 
 #: virtinst/virtxml.py:518
 msgid "Start the domain."
-msgstr ""
+msgstr "Inicia el domini."
 
 #: virtinst/virtxml.py:522
 msgid "Only print the requested change, in diff format"
@@ -7231,20 +7147,20 @@ msgid "Require confirmation before saving any results."
 msgstr "Demana la confirmació abans de desar qualsevol resultat."
 
 #: virtinst/virtxml.py:535
-#, fuzzy
-#| msgid "Conflicting options %s"
 msgid "Conversion options"
-msgstr "Opcions %s en conflicte"
+msgstr "Opcions de conversió"
 
 #: virtinst/virtxml.py:541
 msgid "Convert an existing VM from PC/i440FX to Q35."
-msgstr ""
+msgstr "Converteix una MV existent de PC/i440FX a Q35."
 
 #: virtinst/virtxml.py:550
 msgid ""
 "Convert an existing VM to use VNC graphics. This removes any remnants of "
 "Spice graphics."
 msgstr ""
+"Converteix una MV existent perquè utilitzi gràfics VNC. Això elimina "
+"qualsevol resta dels gràfics Spice."
 
 #: virtinst/virtxml.py:555
 msgid "XML options"
@@ -7264,17 +7180,19 @@ msgstr "S'ha d'especificar un domini"
 
 #: virtinst/virtxml.py:647
 msgid "The VM is not running, --update is inapplicable."
-msgstr ""
+msgstr "La MV no s'està executant; --update no és aplicable."
 
 #: virtinst/virtxml.py:680
 msgid "Changes will take effect after the domain is fully powered off."
-msgstr ""
+msgstr "Els canvis tindran efecte quan el domini s'hagi apagat completament."
 
 #: virtinst/virtxml.py:684
 msgid ""
 "XML did not change after domain define. You may have changed a value that "
 "libvirt is setting by default."
 msgstr ""
+"L'XML no ha canviat després de definir el domini. Potser heu canviat un "
+"valor que el libvirt estableix per defecte."
 
 #: virtinst/virtxml.py:699
 msgid "Aborted at user request"
@@ -7286,6 +7204,8 @@ msgid ""
 "XML did not have expected root element name '%(expectname)s', found "
 "'%(foundname)s'"
 msgstr ""
+"L'XML no tenia el nom d'element arrel esperat «%(expectname)s»; s'ha trobat "
+"«%(foundname)s»"
 
 #. translators: value is a generic object type name
 #: virtinst/xmlbuilder.py:517
@@ -7294,10 +7214,10 @@ msgid "A name must be specified for the %s"
 msgstr "S'ha d'especificar un nom per a %s"
 
 #: virtinst/xmlbuilder.py:521
-#, fuzzy, python-format
-#| msgid "%s name '%s' can not contain '%s' character."
+#, python-format
 msgid "%(objecttype)s name '%(name)s' can not contain '%(char)s' character."
-msgstr "el nom de %s «%s» no pot contenir el caràcter «%s»."
+msgstr ""
+"El nom de %(objecttype)s «%(name)s» no pot contenir el caràcter «%(char)s»."
 
 #~ msgid "ISA"
 #~ msgstr "ISA"
