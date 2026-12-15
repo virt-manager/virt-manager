@@ -99,6 +99,8 @@ def test_misc_nonpredicatble_generate():
     predconn = utils.URIs.open_testdefault_cached()
     kvm_uri = utils.URIs.kvm_x86.replace(",predictable", "")
     kvmconn = cli.getConnection(kvm_uri)
+    xen_uri = utils.URIs.xen.replace(",predictable", "")
+    xenconn = cli.getConnection(xen_uri)
     testconn = cli.getConnection("test:///default")
 
     testuuid = virtinst.Guest.generate_uuid(predconn)
@@ -109,9 +111,13 @@ def test_misc_nonpredicatble_generate():
     testmac = virtinst.DeviceInterface.generate_mac(predconn)
     randommac = virtinst.DeviceInterface.generate_mac(testconn)
     qemumac = virtinst.DeviceInterface.generate_mac(kvmconn)
+    xenmac = virtinst.DeviceInterface.generate_mac(xenconn)
     assert randommac != testmac
     assert qemumac != testmac
     assert len(randommac) == len(testmac)
+    assert randommac.startswith("52:54:00:")
+    assert qemumac.startswith("52:54:00:")
+    assert xenmac.startswith("00:16:3e:")
 
     # Ensure check_mac_in_use doesn't error on None
     virtinst.DeviceInterface.check_mac_in_use(predconn, None)
