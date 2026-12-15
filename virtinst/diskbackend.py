@@ -18,6 +18,12 @@ from .storage import StoragePool, StorageVolume
 from . import xmlutil
 
 
+class CloneCancelled(Exception):
+    """
+    Raised when a storage clone was stopped at the user's request
+    """
+
+
 def _lookup_vol_by_path(conn, path):
     """
     Try to find a volume matching the full passed path. Call info() on
@@ -418,9 +424,23 @@ class _StorageBase:
     def will_create_storage(self):
         raise NotImplementedError()
 
-    def create(self, meter):
+    def create(self, meter, cancel_event=None):
         ignore = meter  # pragma: no cover
+        ignore = cancel_event  # pragma: no cover
         raise xmlutil.DevError("%s can't create storage" % self.__class__.__name__)
+
+    def can_interrupt_create(self):
+        """
+        True if create() can stop part way through when cancel_event is
+        set. Otherwise cancel_event is only honored between disks.
+        """
+        return False
+
+    def rollback(self):
+        """
+        Remove anything create() wrote that did not exist beforehand
+        """
+        return
 
 
 class _StorageCreator(_StorageBase):
@@ -441,7 +461,7 @@ class _StorageCreator(_StorageBase):
     # Public API #
     ##############
 
-    def create(self, meter):
+    def create(self, meter, cancel_event=None):
         raise NotImplementedError
 
     def validate(self):
@@ -510,7 +530,10 @@ class ManagedStorageCreator(_StorageCreator):
         self._pool = vol_install.pool
         self._vol_install = vol_install
 
-    def create(self, meter):
+    def create(self, meter, cancel_event=None):
+        # libvirt copies the volume in a single blocking call that we
+        # can't abort, so cancel_event is not used here
+        ignore = cancel_event
         return self._vol_install.install(meter=meter)
 
     def is_size_conflict(self):
@@ -539,9 +562,25 @@ class CloneStorageCreator(_StorageCreator):
         self._input_path = input_path
         self._size = size
         self._sparse = sparse
+        self._created_output = False
 
     def get_size(self):
         return self._size
+
+    def can_interrupt_create(self):
+        return True
+
+    def rollback(self):
+        # Only remove a file that we created: if the user pointed us at
+        # an existing file or device, it is not ours to delete
+        if not self._created_output:
+            return
+        log.debug("Removing cloned file %s", self._output_path)
+        try:
+            os.remove(self._output_path)
+        except FileNotFoundError:
+            pass
+        self._created_output = False
 
     def is_size_conflict(self):
         ret = False
@@ -581,16 +620,16 @@ class CloneStorageCreator(_StorageCreator):
         if msg:
             log.warning(msg)  # pragma: no cover
 
-    def create(self, meter):
+    def create(self, meter, cancel_event=None):
         text = _("Cloning %(srcfile)s") % {"srcfile": os.path.basename(self._input_path)}
 
         size_bytes = int(self.get_size() * 1024 * 1024 * 1024)
         meter.start(text, size_bytes)
 
         # Plain file clone
-        self._clone_local(meter, size_bytes)
+        self._clone_local(meter, size_bytes, cancel_event)
 
-    def _clone_local(self, meter, size_bytes):
+    def _clone_local(self, meter, size_bytes, cancel_event=None):
         if self._input_path == "/dev/null":  # pragma: no cover
             # Not really sure why this check is here,
             # but keeping for compat
@@ -599,6 +638,8 @@ class CloneStorageCreator(_StorageCreator):
         if self._input_path == self._output_path:
             log.debug("Source and destination are the same. Skipping.")
             return
+
+        self._created_output = not os.path.exists(self._output_path)
 
         # If a destination file exists and sparse flag is True,
         # this priority takes an existing file.
@@ -635,6 +676,9 @@ class CloneStorageCreator(_StorageCreator):
 
                 i = 0
                 while 1:
+                    if cancel_event is not None and cancel_event.is_set():
+                        log.debug("Clone of %s cancelled", self._input_path)
+                        raise CloneCancelled(_("Clone cancelled"))
                     data = os.read(src_fd, clone_block_size)
                     s = len(data)
                     if s == 0:
