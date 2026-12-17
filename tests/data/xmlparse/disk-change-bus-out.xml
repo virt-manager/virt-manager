@@ -18,5 +18,9 @@
       <target dev="sda" bus="scsi"/>
       <readonly/>
     </disk>
+    <disk type="file" device="disk">
+      <source file="/var/lib/libvirt/images/ssd.img"/>
+      <target dev="vda" bus="virtio"/>
+    </disk>
   </devices>
 </domain>

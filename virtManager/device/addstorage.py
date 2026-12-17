@@ -20,7 +20,8 @@ from ..baseclass import vmmGObjectUI
     _EDIT_SHARE,
     _EDIT_REMOVABLE,
     _EDIT_SERIAL,
-) = range(1, 7)
+    _EDIT_ROTATION_RATE,
+) = range(1, 8)
 
 
 class vmmAddStorage(vmmGObjectUI):
@@ -50,6 +51,7 @@ class vmmAddStorage(vmmGObjectUI):
                 "on_disk_shareable_changed": _e(_EDIT_SHARE),
                 "on_disk_removable_changed": _e(_EDIT_REMOVABLE),
                 "on_disk_serial_changed": _e(_EDIT_SERIAL),
+                "on_disk_rotation_rate_changed": _e(_EDIT_ROTATION_RATE),
             }
         )
 
@@ -105,6 +107,25 @@ class vmmAddStorage(vmmGObjectUI):
         for m in virtinst.DeviceDisk.DISCARD_MODES:
             values.append([m, m])
         uiutil.build_simple_combo(self.widget("disk-discard"), values, sort=False)
+
+        # Rotation rate combo. 1 means non-rotational (SSD), others are RPM
+        values = [
+            [None, _("Hypervisor default")],
+            [1, _("SSD")],
+            [7200, _("HDD (7200 RPM)")],
+        ]
+        uiutil.build_simple_combo(self.widget("disk-rotation-rate"), values, sort=False)
+        self._rotation_rate_count = len(values)
+
+    def _set_rotation_rate(self, current):
+        combo = self.widget("disk-rotation-rate")
+        model = combo.get_model()
+        # Drop any 'Custom' row left over from a previous disk
+        while len(model) > self._rotation_rate_count:
+            model.remove(model[-1].iter)
+        if current is not None and current not in [row[0] for row in model]:
+            model.append([current, _("Custom (%s RPM)") % current])
+        uiutil.set_list_selection(combo, current)
 
     ##############
     # Public API #
@@ -172,6 +193,8 @@ class vmmAddStorage(vmmGObjectUI):
         self.widget("disk-shareable").set_active(False)
         self.widget("disk-removable").set_active(False)
         uiutil.set_grid_row_visible(self.widget("disk-removable"), False)
+        self._set_rotation_rate(None)
+        self.set_disk_bus(None)
 
         storage_tooltip = None
 
@@ -231,6 +254,12 @@ class vmmAddStorage(vmmGObjectUI):
             disk.serial = vals.get("serial")
         if vals.get("removable") is not None and self.widget("disk-removable").get_visible():
             disk.removable = vals.get("removable")
+        if (
+            vals.get("rotation_rate") is not None
+            and disk.is_disk()
+            and self.widget("disk-rotation-rate").get_visible()
+        ):
+            disk.rotation_rate = vals.get("rotation_rate")
 
         if disk.wants_storage_creation():
             path = disk.get_source_path()
@@ -285,6 +314,8 @@ class vmmAddStorage(vmmGObjectUI):
     def set_disk_bus(self, bus):
         show_removable = bus == "usb"
         uiutil.set_grid_row_visible(self.widget("disk-removable"), show_removable)
+        show_rotation = bus in virtinst.DeviceDisk.ROTATION_RATE_BUSES
+        uiutil.set_grid_row_visible(self.widget("disk-rotation-rate"), show_rotation)
 
     def set_dev(self, disk):
         cache = disk.driver_cache
@@ -304,6 +335,9 @@ class vmmAddStorage(vmmGObjectUI):
         self.widget("disk-readonly").set_sensitive(not disk.is_cdrom())
         self.widget("disk-shareable").set_active(share)
         self.widget("disk-removable").set_active(removable)
+        self._set_rotation_rate(disk.rotation_rate)
+        if not disk.is_disk():
+            uiutil.set_grid_row_visible(self.widget("disk-rotation-rate"), False)
 
         # This comes last
         self._active_edits = []
@@ -323,6 +357,8 @@ class vmmAddStorage(vmmGObjectUI):
             ret["removable"] = bool(self.widget("disk-removable").get_active())
         if _EDIT_SERIAL in self._active_edits:
             ret["serial"] = self.widget("disk-serial").get_text()
+        if _EDIT_ROTATION_RATE in self._active_edits:
+            ret["rotation_rate"] = uiutil.get_list_selection(self.widget("disk-rotation-rate"))
 
         return ret
 
