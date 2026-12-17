@@ -636,6 +636,9 @@ class SpiceViewer(Viewer):
             display = SpiceClientGtk.Display.new(self._spice_session, channel_id)
             self._set_display(display)
 
+            display.connect("notify::scale-factor", self._scale_factor_changed)
+            self._scale_factor_changed(display, None)
+
             _SIGS.connect_after(channel, "display-primary-create", self._display_primary_create_cb)
             self.emit("connected")
 
@@ -647,6 +650,9 @@ class SpiceViewer(Viewer):
             # does matter:
             # https://bugzilla.redhat.com/show_bug.cgi?id=1881080
             self._audio = SpiceClientGLib.Audio.get(self._spice_session, None)
+
+    def _scale_factor_changed(self, display, pspec):
+        display.set_property("zoom-level", 100 * display.get_scale_factor())
 
     def _agent_connected_cb(self, src, val):
         self.emit("agent-connected")  # pragma: no cover
