@@ -19,12 +19,12 @@
     <emulator>bhyve</emulator>
     <disk type="file" device="disk">
       <source file="/var/lib/libvirt/images/foobhyve.img"/>
-      <target dev="sda" bus="sata"/>
+      <target dev="vda" bus="virtio"/>
     </disk>
     <interface type="bridge">
       <source bridge="testsuitebr0"/>
       <mac address="00:11:22:33:44:55"/>
-      <model type="e1000"/>
+      <model type="virtio"/>
     </interface>
     <console type="nmdm">
       <source master="/dev/nmdm00000000-1111-2222-3333-444444444444A" slave="/dev/nmdm00000000-1111-2222-3333-444444444444B"/>
