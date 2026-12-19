@@ -1409,6 +1409,9 @@ class Guest(XMLBuilder):
             return
         if not self.os.is_hvm():
             return  # pragma: no cover
+        if self.lookup_domcaps().supported_sound_models() == []:
+            # libvirt explicitly advertises no sound support
+            return
 
         dev = DeviceSound(self.conn)
         dev.set_defaults(self)

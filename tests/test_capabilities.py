@@ -102,6 +102,16 @@ def testDomainCapabilitiesx86():
     assert caps.supports_redirdev_usb()
     assert caps.supports_channel_spicevmc()
     assert caps.supported_panic_models() == ["isa", "hyperv", "pvpanic"]
+    assert caps.supported_sound_models() == [
+        "sb16",
+        "es1370",
+        "pcspk",
+        "ac97",
+        "ich6",
+        "ich9",
+        "usb",
+        "virtio",
+    ]
 
     xml = open(DATADIR + "/kvm-x86_64-domcaps-amd-sev.xml").read()
     caps = DomainCapabilities(utils.URIs.open_testdriver_cached(), xml)
@@ -121,6 +131,7 @@ def testDomainCapabilitiesAArch64():
     assert caps.supports_redirdev_usb()
     assert caps.supports_channel_spicevmc()
     assert caps.supported_panic_models() == ["pvpanic"]
+    assert caps.supported_sound_models() == ["es1370", "ac97", "ich6", "ich9", "usb", "virtio"]
 
 
 def testDomainCapabilitiesPPC64le():
@@ -140,6 +151,8 @@ def testDomainCapabilitiesPPC64le():
     assert caps.supports_redirdev_usb()
     assert not caps.supports_channel_spicevmc()
     assert caps.supported_panic_models() == ["pseries", "pvpanic"]
+    # No <sound> element: older libvirt, callers should use fallback
+    assert caps.supported_sound_models() is None
 
 
 def testDomainCapabilitiesRISCV64():
@@ -202,3 +215,13 @@ def testDomainCapabilitiesLoongArch64():
     assert caps.supports_redirdev_usb()
     assert caps.supports_channel_spicevmc()
     assert caps.supported_panic_models() == ["pvpanic"]
+
+
+def testDomainCapabilitiesBhyve():
+    xml = open(DATADIR + "/bhyve-domcaps.xml").read()
+    caps = DomainCapabilities(utils.URIs.open_testdriver_cached(), xml)
+    assert caps.supported_sound_models() == ["ich7"]
+
+    xml = open(DATADIR + "/bhyve-domcaps-nosound.xml").read()
+    caps = DomainCapabilities(utils.URIs.open_testdriver_cached(), xml)
+    assert caps.supported_sound_models() == []

@@ -2004,6 +2004,23 @@ c.add_compare(
 c = vinst.add_category("bhyve", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve)
 c.add_compare("--osinfo generic --boot uefi --disk none --ram 256 --pxe", "bhyve-uefi")
 c.add_compare("--os-variant fedora27", "bhyve-default-f27")
+c.add_valid(
+    "--osinfo generic --disk none --pxe --sound default --print-xml",
+    grep='<sound model="ich7"/>',
+)  # default sound model is picked from domcaps
+
+c = vinst.add_category(
+    "bhyve-nosound", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve_nosound
+)
+c.add_invalid(
+    "--osinfo generic --disk none --pxe --sound default",
+    grep="No sound device model is supported",
+)  # domcaps reports sound as unsupported
+c.add_valid(
+    "--osinfo generic --disk none --pxe --graphics spice --print-xml",
+    grep='<graphics type="spice"',
+    nogrep="<sound model",
+)  # no default spice sound device if domcaps reports sound as unsupported
 
 
 ###########################
