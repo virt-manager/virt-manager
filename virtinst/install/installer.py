@@ -183,9 +183,16 @@ class Installer:
             return
         for disk in guest.devices.disk:
             if disk.is_cdrom() and disk.get_source_path() == self._cdrom_path():
-                disk.set_source_path(None)
-                disk.sync_path_props()
+                self._eject_install_cdrom(guest, disk)
                 break
+
+    def _eject_install_cdrom(self, guest, disk):
+        if self.conn.is_bhyve():
+            # bhyve doesn't support CDROM devices without media
+            guest.remove_device(disk)
+            return
+        disk.set_source_path(None)
+        disk.sync_path_props()
 
     def _add_unattended_install_cdrom_device(self, guest, location):
         if self._unattended_install_cdrom_device:
@@ -215,8 +222,7 @@ class Installer:
         disk = [d for d in guest.devices.disk if d.target == self._unattended_install_cdrom_device][
             0
         ]
-        disk.set_source_path(None)
-        disk.sync_path_props()
+        self._eject_install_cdrom(guest, disk)
 
     def _build_boot_order(self, guest, bootdev):
         bootorder = [bootdev]
