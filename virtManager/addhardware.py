@@ -241,12 +241,17 @@ class vmmAddHardware(vmmGObjectUI):
             _("Not supported for this guest type."),
         )
         add_hw_option(_("Graphics"), "video-display", PAGE_GRAPHICS, True, None)
+        sound_supported = self.vm.is_hvm()
+        sound_errstr = _("Not supported for this guest type.")
+        if sound_supported and self.vm.get_xmlobj().lookup_domcaps().supported_sound_models() == []:
+            sound_supported = False
+            sound_errstr = _("Not supported for this hypervisor/libvirt/arch combination.")
         add_hw_option(
             _("Sound"),
             "audio-card",
             PAGE_SOUND,
-            self.vm.is_hvm(),
-            _("Not supported for this guest type."),
+            sound_supported,
+            sound_errstr,
         )
         add_hw_option(
             _("Serial"),
@@ -565,13 +570,17 @@ class vmmAddHardware(vmmGObjectUI):
         return labels.get(val, val)
 
     @staticmethod
-    def sound_recommended_models(_guest):
-        return ["ich6", "ich9", "ac97", "usb"]
+    def sound_recommended_models(guest):
+        models = guest.lookup_domcaps().supported_sound_models()
+        if models is None:
+            # libvirt doesn't report sound models, use our hardcoded list
+            return ["ich6", "ich9", "ac97", "usb"]
+        return models
 
     @staticmethod
     def sound_pretty_model(model):
         ret = model.upper()
-        if model in ["ich6", "ich9"]:
+        if model in ["ich6", "ich7", "ich9"]:
             ret = "HDA (%s)" % model.upper()
         return ret
 

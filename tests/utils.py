@@ -91,6 +91,9 @@ class _URIs:
         self.lxc = _m("lxc:///") + _caps("lxc.xml")
         self.vz = _m("vz:///") + _caps("vz.xml")
         self.bhyve = _m("bhyve:///") + _caps("bhyve.xml") + _domcaps("bhyve-domcaps.xml")
+        self.bhyve_nosound = (
+            _m("bhyve:///") + _caps("bhyve.xml") + _domcaps("bhyve-domcaps-nosound.xml")
+        )
 
         _uri_qemu = _m("qemu:///system")
 

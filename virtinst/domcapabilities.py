@@ -121,6 +121,7 @@ class _Devices(_CapsBlock):
     redirdev = XMLChildProperty(_make_capsblock("redirdev"), is_single=True)
     channel = XMLChildProperty(_make_capsblock("channel"), is_single=True)
     panic = XMLChildProperty(_make_capsblock("panic"), is_single=True)
+    sound = XMLChildProperty(_make_capsblock("sound"), is_single=True)
 
 
 class _Features(_CapsBlock):
@@ -521,3 +522,23 @@ class DomainCapabilities(XMLBuilder):
         Return list of supported panic device models.
         """
         return self.devices.panic.get_enum("model").get_values()
+
+    def supported_sound_models(self):
+        """
+        Return supported sound device models. There are three distinct
+        results, and callers must not treat None and [] the same:
+
+        - None: libvirt doesn't report sound info at all (no <sound>
+          element: libvirt older than 13.0.0, or the driver doesn't fill
+          it in). Support is unknown; fall back to the hardcoded models
+          and defaults.
+        - []: libvirt explicitly reports <sound supported='no'/>. The
+          hypervisor has no usable sound model; don't offer or add
+          sound devices.
+        - non-empty list: the models libvirt reports as supported.
+        """
+        if not self.devices.sound.present:
+            return None
+        if not self.devices.sound.supported:
+            return []
+        return self.devices.sound.get_enum("model").get_values()
