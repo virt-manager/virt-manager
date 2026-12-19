@@ -66,10 +66,6 @@
       <source file="/var/lib/libvirt/images/foobhyve.img"/>
       <target dev="vda" bus="virtio"/>
     </disk>
-    <disk type="file" device="cdrom">
-      <target dev="sda" bus="sata"/>
-      <readonly/>
-    </disk>
     <interface type="bridge">
       <source bridge="testsuitebr0"/>
       <mac address="00:11:22:33:44:55"/>
