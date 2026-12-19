@@ -424,10 +424,17 @@ class Guest(XMLBuilder):
         return os_support
 
     def supports_virtionet(self):
-        return self._supports_virtio(self.osinfo.supports_virtionet(self._extra_drivers))
+        os_support = self.osinfo.supports_virtionet(self._extra_drivers)
+        if self.conn.is_bhyve():
+            return os_support
+        return self._supports_virtio(os_support)
 
     def supports_virtiodisk(self):
-        return self._supports_virtio(self.osinfo.supports_virtiodisk(self._extra_drivers))
+        os_support = self.osinfo.supports_virtiodisk(self._extra_drivers)
+        if self.conn.is_bhyve():
+            domcaps = self.lookup_domcaps()
+            return os_support and domcaps.devices.disk.get_enum("bus").has_value("virtio")
+        return self._supports_virtio(os_support)
 
     def supports_virtioscsi(self):
         return self._supports_virtio(self.osinfo.supports_virtioscsi(self._extra_drivers))

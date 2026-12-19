@@ -2004,6 +2004,9 @@ c.add_compare(
 c = vinst.add_category("bhyve", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve)
 c.add_compare("--osinfo generic --boot uefi --disk none --ram 256 --pxe", "bhyve-uefi")
 c.add_compare("--os-variant fedora27", "bhyve-default-f27")
+c.add_compare(
+    "--os-variant freebsd14.0 --cdrom %(EXISTIMG1)s --disk size=1", "bhyve-freebsd-virtio"
+)
 
 
 ###########################
