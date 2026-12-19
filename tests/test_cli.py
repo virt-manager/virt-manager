@@ -2007,6 +2007,8 @@ c.add_compare("--os-variant fedora27", "bhyve-default-f27")
 c.add_compare(
     "--os-variant freebsd14.0 --cdrom %(EXISTIMG1)s --disk size=1", "bhyve-freebsd-virtio"
 )
+c.add_compare("--osinfo generic --cdrom %(EXISTIMG1)s --disk size=1", "bhyve-cdrom")
+c.add_compare("--osinfo fedora28 --import --disk %(EXISTIMG1)s --cloud-init", "bhyve-cloud-init")
 
 
 ###########################
