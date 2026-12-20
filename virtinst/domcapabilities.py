@@ -121,6 +121,7 @@ class _Devices(_CapsBlock):
     redirdev = XMLChildProperty(_make_capsblock("redirdev"), is_single=True)
     channel = XMLChildProperty(_make_capsblock("channel"), is_single=True)
     panic = XMLChildProperty(_make_capsblock("panic"), is_single=True)
+    sound = XMLChildProperty(_make_capsblock("sound"), is_single=True)
 
 
 class _Features(_CapsBlock):
@@ -521,3 +522,19 @@ class DomainCapabilities(XMLBuilder):
         Return list of supported panic device models.
         """
         return self.devices.panic.get_enum("model").get_values()
+
+    def supports_sound(self):
+        if self.devices.sound.supported is None:
+            # If domcaps has no sound device information, we're likely
+            # running against an older libvirt or a driver that does not
+            # fill this information. In this case we should fall back
+            # to using a hardcoded model list
+            return True
+
+        return self.devices.sound.supported
+
+    def supported_sound_models(self):
+        """
+        Return list of supported sound device models.
+        """
+        return self.devices.sound.get_enum("model").get_values()
