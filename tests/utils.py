@@ -108,6 +108,7 @@ class _URIs:
             "kvm-x86_64-domcaps-oldfirmware.xml"
         )
         self.kvm_amd_sev = self.kvm_x86_nodomcaps + _domcaps("kvm-x86_64-domcaps-amd-sev.xml")
+        self.kvm_x86_nosound = self.kvm_x86_nodomcaps + _domcaps("kvm-x86_64-domcaps-nosound.xml")
 
         # Non-x86 arch URIs
         self.kvm_armv7l_nodomcaps = _uri_qemu + _caps("kvm-armv7l.xml")
