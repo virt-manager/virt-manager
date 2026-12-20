@@ -1679,6 +1679,10 @@ c.add_compare(
     "boot-uefi-oldcaps",
 )
 c.add_compare(
+    "--osinfo generic --disk none --pxe --graphics spice --connect " + utils.URIs.kvm_x86_nosound,
+    "kvm-nosound-spice",
+)  # no default spice sound device if domcaps reports sound as unsupported
+c.add_compare(
     "--osinfo linux2020 --boot uefi=on --launchSecurity sev --connect " + utils.URIs.kvm_amd_sev,
     "amd-sev",
     prerun_check=no_osinfo_linux2020_virtio,
