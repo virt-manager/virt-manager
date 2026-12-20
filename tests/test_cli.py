@@ -2014,6 +2014,14 @@ c.add_compare(
 c.add_compare("--osinfo generic --cdrom %(EXISTIMG1)s --disk size=1", "bhyve-cdrom")
 c.add_compare("--osinfo fedora28 --import --disk %(EXISTIMG1)s --cloud-init", "bhyve-cloud-init")
 
+c = vinst.add_category(
+    "bhyve-nosound", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve_nosound
+)
+c.add_invalid(
+    "--osinfo generic --disk none --pxe --sound default",
+    grep="No sound device model is supported",
+)  # domcaps reports sound as unsupported
+
 
 ###########################
 # qemu hvf specific tests #

@@ -33,10 +33,31 @@ class DeviceSound(Device):
 
     @staticmethod
     def default_model(guest):
-        if guest.defaults_to_pcie():
-            return "ich9"
-        return "ich6"
+        """
+        Return the default sound model for the guest, or None if libvirt
+        explicitly reports that no sound model is supported.
+        """
+        preferred = ["ich9", "ich6"] if guest.defaults_to_pcie() else ["ich6", "ich9"]
+        preferred += ["ac97", "usb", "virtio"]
+
+        domcaps = guest.lookup_domcaps()
+        if not domcaps.supports_sound():
+            return None
+        models = domcaps.supported_sound_models()
+        if not models:
+            # libvirt doesn't report sound models: keep the old behavior
+            return preferred[0]
+
+        # libvirt lists models in its enum order, which isn't a preference
+        # order. Pick the most preferred reported model; min() is stable, so
+        # if none of them is preferred, the first reported model is used.
+        def _rank(model):
+            return preferred.index(model) if model in preferred else len(preferred)
+
+        return min(models, key=_rank)
 
     def set_defaults(self, guest):
         if not self.model:
             self.model = self.default_model(guest)
+            if not self.model:
+                raise ValueError(_("No sound device model is supported for this guest"))
