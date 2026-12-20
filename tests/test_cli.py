@@ -2013,6 +2013,9 @@ c.add_compare(
 )
 c.add_compare("--osinfo generic --cdrom %(EXISTIMG1)s --disk size=1", "bhyve-cdrom")
 c.add_compare("--osinfo fedora28 --import --disk %(EXISTIMG1)s --cloud-init", "bhyve-cloud-init")
+c.add_compare(
+    "--osinfo generic --disk none --pxe --sound default", "bhyve-sound-default"
+)  # default sound model is picked from domcaps
 
 c = vinst.add_category(
     "bhyve-nosound", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve_nosound

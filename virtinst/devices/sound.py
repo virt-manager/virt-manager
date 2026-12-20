@@ -38,7 +38,7 @@ class DeviceSound(Device):
         explicitly reports that no sound model is supported.
         """
         preferred = ["ich9", "ich6"] if guest.defaults_to_pcie() else ["ich6", "ich9"]
-        preferred += ["ac97", "usb", "virtio"]
+        preferred += ["ich7", "ac97", "usb", "virtio"]
 
         domcaps = guest.lookup_domcaps()
         if not domcaps.supports_sound():
