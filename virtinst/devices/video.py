@@ -17,9 +17,10 @@ class DeviceVideo(Device):
     ram = XMLProperty("./model/@ram", is_int=True)
     heads = XMLProperty("./model/@heads", is_int=True)
     vgamem = XMLProperty("./model/@vgamem", is_int=True)
-    accel3d = XMLProperty("./model/acceleration/@accel3d", is_yesno=True)
+    _accel3d = XMLProperty("./model/acceleration/@accel3d", is_yesno=True)
     blob = XMLProperty("./model/@blob", is_onoff=True)
     primary = XMLProperty("./model/@primary", is_yesno=True)
+    device = XMLProperty("./model/@device")
 
     def _set_model(self, val):
         self._model = val
@@ -33,6 +34,15 @@ class DeviceVideo(Device):
 
     _model = XMLProperty("./model/@type")
     model = property(_get_model, _set_model)
+
+    @property
+    def accel3d(self):
+        return self._accel3d
+
+    @accel3d.setter
+    def accel3d(self, val):
+        self._accel3d = val
+        self.device = None
 
     ##################
     # Default config #
