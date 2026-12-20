@@ -580,7 +580,7 @@ class vmmAddHardware(vmmGObjectUI):
     @staticmethod
     def sound_pretty_model(model):
         ret = model.upper()
-        if model in ["ich6", "ich9"]:
+        if model in ["ich6", "ich7", "ich9"]:
             ret = "HDA (%s)" % model.upper()
         return ret
 

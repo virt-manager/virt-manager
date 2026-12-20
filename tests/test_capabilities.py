@@ -219,6 +219,11 @@ def testDomainCapabilitiesLoongArch64():
 
 
 def testDomainCapabilitiesBhyve():
+    xml = open(DATADIR + "/bhyve-domcaps.xml").read()
+    caps = DomainCapabilities(utils.URIs.open_testdriver_cached(), xml)
+    assert caps.supports_sound()
+    assert caps.supported_sound_models() == ["ich7"]
+
     xml = open(DATADIR + "/bhyve-domcaps-nosound.xml").read()
     caps = DomainCapabilities(utils.URIs.open_testdriver_cached(), xml)
     assert not caps.supports_sound()
