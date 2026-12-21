@@ -121,7 +121,7 @@ class vmmManager(vmmGObjectUI):
                 "on_menu_host_details_activate": self.show_host,
                 "on_vm_list_row_activated": self.row_activated,
                 "on_vm_list_button_press_event": self.popup_vm_menu_button,
-                "on_vm_list_key_press_event": self.popup_vm_menu_key,
+                "on_vm_list_key_press_event": self.handle_vmlist_shortcut_key,
                 "on_menu_edit_preferences_activate": self.show_preferences,
                 "on_menu_help_about_activate": self.show_about,
             }
@@ -792,6 +792,33 @@ class vmmManager(vmmGObjectUI):
         self.widget("menu_edit_delete").set_sensitive(can_delete)
         self.widget("menu_edit_details").set_sensitive(show_details)
         self.widget("menu_host_details").set_sensitive(host_details)
+
+    def handle_vmlist_shortcut_key(self, widget_ignore, event):
+        keyval = event.keyval
+        mods = event.state & Gtk.accelerator_get_default_mod_mask()
+
+        if Gdk.keyval_name(keyval) == "Menu":
+            return self.popup_vm_menu_key(widget_ignore, event)
+        
+        if keyval in (Gdk.KEY_Delete, Gdk.KEY_KP_Delete) and not mods:
+            return self._shortcut_delete()
+
+        if mods == Gdk.ModifierType.CONTROL_MASK and keyval in (Gdk.KEY_c, Gdk.KEY_C):
+            return self._shortcut_clone()
+
+        return False
+
+    def _shortcut_delete(self):
+        if self.current_row():
+            self.do_delete()
+        return True
+
+    def _shortcut_clone(self):
+        vm = self.current_vm()
+        if not vm:
+            return False
+        vmmenu.VMActionUI.clone(self, vm)
+        return True
 
     def popup_vm_menu_key(self, widget_ignore, event):
         if Gdk.keyval_name(event.keyval) != "Menu":
