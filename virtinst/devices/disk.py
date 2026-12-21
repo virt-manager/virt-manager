@@ -828,25 +828,51 @@ class DeviceDisk(Device):
     # Storage building #
     ####################
 
-    def build_storage(self, meter):
+    def build_storage(self, meter, cancel_event=None):
         """
         Build storage (if required)
 
         If storage doesn't exist (a non-existent file 'path', or 'vol_install'
         was specified), we create it.
+
+        If cancel_event is passed and gets set while we are building,
+        diskbackend.CloneCancelled is raised, if the storage type supports
+        stopping part way through. See can_interrupt_build()
         """
         if not self._storage_backend.will_create_storage():
             return
 
         meter = progress.ensure_meter(meter)
         # pylint: disable=assignment-from-no-return
-        vol_object = self._storage_backend.create(meter)
+        vol_object = self._storage_backend.create(meter, cancel_event)
         self.storage_was_created = True
         if not vol_object:
             return
 
         parent_pool = self.get_vol_install().pool
         self._change_backend(None, vol_object, parent_pool)
+
+    def can_interrupt_build(self):
+        """
+        True if build_storage() can stop part way through when its
+        cancel_event is set
+        """
+        return self._storage_backend.can_interrupt_create()
+
+    def rollback_storage(self):
+        """
+        Remove storage that build_storage() created, including a
+        partially written file if build_storage() was interrupted.
+        Storage that already existed is never removed.
+        """
+        backend = self._storage_backend
+        vol_object = backend.get_vol_object()
+        if self.storage_was_created and vol_object:
+            log.debug("Removing storage volume %s", self.get_source_path())
+            vol_object.delete(0)
+        else:
+            backend.rollback()
+        self.storage_was_created = False
 
     ######################
     # validation helpers #

@@ -498,6 +498,12 @@ class vmmCloneVM(vmmGObjectUI):
     def _finish_cb(self, error, details, conn, cloner):
         self.reset_finish_cursor()
 
+        if cloner.was_cancelled:
+            log.debug("Clone cancelled by user")
+            conn.schedule_priority_tick(pollvm=True)
+            self.close()
+            return
+
         if error is not None:
             error = _("Error creating virtual machine clone '%(vm)s': %(error)s") % {
                 "vm": cloner.new_guest.name,
@@ -523,7 +529,12 @@ class vmmCloneVM(vmmGObjectUI):
             if poolname not in refresh_pools:
                 refresh_pools.append(poolname)
 
-        cloner.start_duplicate(meter)
+        try:
+            cloner.start_duplicate(meter)
+        except virtinst.CloneCancelled:
+            # The cloner has already cleaned up. Fall through to refresh
+            # pools, and _finish_cb checks cloner.was_cancelled
+            pass
 
         for poolname in refresh_pools:
             try:
@@ -576,6 +587,10 @@ class vmmCloneVM(vmmGObjectUI):
                 % cloner.new_guest.name
             )
 
+        cancel_cb = None
+        if cloner.is_cancelable():
+            cancel_cb = (self._cancel_clone, cloner)
+
         progWin = vmmAsyncJob(
             self._async_clone,
             [cloner],
@@ -584,8 +599,14 @@ class vmmCloneVM(vmmGObjectUI):
             title,
             text,
             self.topwin,
+            cancel_cb=cancel_cb,
         )
         progWin.run()
+
+    def _cancel_clone(self, asyncjob, cloner):
+        log.debug("Cancelling clone job")
+        cloner.cancel()
+        asyncjob.job_canceled = True
 
     ################
     # UI listeners #
