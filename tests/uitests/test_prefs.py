@@ -54,6 +54,17 @@ def testPrefsAll(app):
     tab.combo_select("Graphical console scaling", "Never")
     tab.find("Console autoconnect", "check box").click()
 
+    # Pick a custom console background color via the color chooser
+    tab.find("Console background color", "push button").click()
+    colorwin = app.find_window("Select console background color")
+    colorwin.find("Custom", "push button").click()
+    entry = colorwin.find(None, "text")
+    entry.set_text("#ff00ff")
+    entry.click()
+    app.rawinput.pressKey("Enter")
+    colorwin.find("Select", "push button").click()
+    lib.utils.check(lambda: not colorwin.showing)
+
     tab.find("Change...", "push button").click()
     keyframe = app.find_window("Configure grab")
 
@@ -131,3 +142,22 @@ def testPrefsKeyfile(app):
     # test:///default should be connected
     managerwin.find("test default", "table cell")
     managerwin.find("foo - Not Connected", "table cell")
+
+
+def _testConsoleBackgroundColor(app, keyfile):
+    """
+    Open a VM console with a preloaded console background color, and verify
+    the console window still comes up without raising any error.
+    """
+    app.open(show_console="test-clone-simple", keyfile=keyfile)
+    win = app.find_details_window("test-clone-simple")
+    win.find("console-pages")
+
+
+def testPrefsConsoleBackgroundColor(app):
+    _testConsoleBackgroundColor(app, "console-bgcolor.ini")
+
+
+def testPrefsConsoleBackgroundColorInvalid(app):
+    # An unparseable value should fall back to the default color
+    _testConsoleBackgroundColor(app, "console-bgcolor-bad.ini")

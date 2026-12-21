@@ -588,7 +588,7 @@ identical CPUs in order to migrate the VM.</property>
                 <property name="label-xalign">0</property>
                 <property name="shadow-type">none</property>
                 <child>
-                  <!-- n-columns=2 n-rows=5 -->
+                  <!-- n-columns=2 n-rows=6 -->
                   <object class="GtkGrid" id="table3">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
@@ -752,6 +752,35 @@ identical CPUs in order to migrate the VM.</property>
                       <packing>
                         <property name="left-attach">1</property>
                         <property name="top-attach">4</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">Color shown around the guest display, for example when the console is scaled to fit the window.</property>
+                        <property name="halign">start</property>
+                        <property name="label" translatable="yes">Console _background color:</property>
+                        <property name="use-underline">True</property>
+                        <property name="mnemonic-widget">prefs-console-background-color</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">5</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkColorButton" id="prefs-console-background-color">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">True</property>
+                        <property name="halign">start</property>
+                        <property name="title" translatable="yes">Select console background color</property>
+                        <signal name="color-set" handler="on_prefs_console_background_color_set" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="left-attach">1</property>
+                        <property name="top-attach">5</property>
                       </packing>
                     </child>
                   </object>

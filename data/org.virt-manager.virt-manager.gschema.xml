@@ -217,6 +217,12 @@
       <description>Automatically change guest resolution along with virt-manager window. Only works with spice with a vdagent set up. -1 = global default, 0 = off, 1 = on.</description>
     </key>
 
+    <key name="background-color" type="s">
+      <default>'#000000'</default>
+      <summary>Background color behind the graphical console</summary>
+      <description>Color of the area around the guest display in the graphical console, as a hex string like '#ff00ff'. Only visible where the display widget doesn't paint its own background, for example when console scaling is enabled.</description>
+    </key>
+
     <key name="grab-keys" type="s">
       <default>''</default>
       <summary>Grab keyboard sequence for the graphical console</summary>
