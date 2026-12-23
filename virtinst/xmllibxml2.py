@@ -31,7 +31,7 @@ class Libxml2API(XMLBase):
 
         self._doc = self._libxml2.parseDoc(xml)
         self._ctx = self._doc.xpathNewContext()
-        self._ctx.setContextNode(self._doc.children)
+        self._ctx.setContextNode(self._doc.getRootElement())
         for key, val in self.NAMESPACES.items():
             self._ctx.xpathRegisterNs(key, val)
 
@@ -50,7 +50,7 @@ class Libxml2API(XMLBase):
         return xml
 
     def copy_api(self):
-        return Libxml2API(self._doc.children.serialize())
+        return Libxml2API(self._node_tostring(self._doc.getRootElement()))
 
     def _find(self, fullxpath):
         xpath = XPath(fullxpath).xpath
@@ -65,10 +65,20 @@ class Libxml2API(XMLBase):
         return len(self._ctx.xpathEval(xpath))
 
     def _node_tostring(self, node):
-        return node.serialize()
+        if node != self._doc.getRootElement():
+            return node.serialize()
+
+        parts = []
+        sibling = self._doc.children
+        while sibling:
+            if sibling.type in ("element", "comment"):
+                parts.append(sibling.serialize())
+            sibling = sibling.get_next()
+
+        return "\n".join(parts)
 
     def _node_from_xml(self, xml):
-        return self._libxml2.parseDoc(xml).children
+        return self._libxml2.parseDoc(xml).getRootElement()
 
     def _node_get_text(self, node):
         return node.content

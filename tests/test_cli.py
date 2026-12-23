@@ -2151,6 +2151,17 @@ vixml = App("virt-xml")
 c = vixml.add_category("misc", "")
 c.add_valid("--help")  # basic --help test
 c.add_valid("--sound=? --tpm=?")  # basic introspection test
+c.add_valid(
+    "--edit --metadata name=new --print-xml",
+    input_text="<!-- before -->\n<domain><name>old</name></domain>\n<!-- after -->",
+    grep=r"<!-- before -->\n<domain><name>new</name></domain>\n<!-- after -->",
+)
+c.add_valid(
+    "--edit --metadata name=new --print-diff",
+    input_text="<!-- before -->\n<domain><name>old</name></domain>\n<!-- after -->",
+    grep=r" <!-- before -->\n-<domain><name>old</name></domain>\n"
+    r"\+<domain><name>new</name></domain>\n <!-- after -->",
+)
 c.add_valid("--os-variant list", grep="ubuntu10.10, ubuntumaverick")
 c.add_valid(
     "test-state-shutoff --edit --update --boot menu=on", grep="The VM is not running"

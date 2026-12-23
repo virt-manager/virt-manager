@@ -42,6 +42,8 @@ class _VirtinstElement(ET.Element):
 
 def _fromstring(xml):
     namespaces = {}
+    leading_comments = []
+    trailing_comments = []
 
     class _VirtinstTreeBuilder(ET.TreeBuilder):
         """
@@ -53,10 +55,23 @@ def _fromstring(xml):
 
         _ns_stack = []
         _last_element = None
+        _depth = 0
+
+        def start(self, tag, attrs):
+            self._depth += 1
+            return ET.TreeBuilder.start(self, tag, attrs)
 
         def end(self, tag):
+            self._depth -= 1
             self._last_element = ET.TreeBuilder.end(self, tag)
             return self._last_element
+
+        def comment(self, text):
+            node = ET.TreeBuilder.comment(self, text)
+            if not self._depth:
+                comments = trailing_comments if self._last_element is not None else leading_comments
+                comments.append(node)
+            return node
 
         def start_ns(self, prefix, uri):
             self._ns_stack.append((prefix, uri))
@@ -72,7 +87,7 @@ def _fromstring(xml):
     parser = ET.XMLParser(target=builder)
     parser.feed(xml)
     node = parser.close()
-    return node, namespaces
+    return node, namespaces, leading_comments, trailing_comments
 
 
 def _escape_cdata(xml):
@@ -155,7 +170,7 @@ def _tostring(node, namespaces):
 class ETreeAPI(XMLBase):
     def __init__(self, parsexml):
         XMLBase.__init__(self)
-        node, namespaces = _fromstring(parsexml)
+        node, namespaces, self._leading_comments, self._trailing_comments = _fromstring(parsexml)
         self._et = ET.ElementTree(node)
         self._namespaces = namespaces
 
@@ -167,7 +182,10 @@ class ETreeAPI(XMLBase):
         return xml
 
     def _node_tostring(self, node):
-        return _tostring(node, self._namespaces)
+        if node is not self._et.getroot():
+            return _tostring(node, self._namespaces)
+        nodes = [*self._leading_comments, node, *self._trailing_comments]
+        return "\n".join(_tostring(elem, self._namespaces) for elem in nodes)
 
     def _node_from_xml(self, xml):
         return _fromstring(xml)[0]
