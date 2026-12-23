@@ -644,10 +644,10 @@ class CloneStorageCreator(_StorageCreator):
                     if sparse and zeros == data:
                         os.lseek(dst_fd, s, 1)
                     else:
-                        b = os.write(dst_fd, data)
-                        if s != b:  # pragma: no cover
-                            meter.end()
-                            break
+                        # A short write means the destination is probably full.
+                        # Writing the remaining data reports the actual error.
+                        while data:
+                            data = data[os.write(dst_fd, data) :]
                     i += s
                     if i < size_bytes:
                         meter.update(i)
