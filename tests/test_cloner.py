@@ -3,12 +3,18 @@
 # This work is licensed under the GNU GPLv2 or later.
 # See the COPYING file in the top-level directory.
 
+import errno
 import os
 import tempfile
+import unittest.mock
+
+import pytest
 
 from tests import utils
 
 from virtinst import Cloner
+from virtinst import diskbackend
+from virtinst import progress
 
 
 CLI_XMLDIR = utils.DATADIR + "/cli/virtclone/"
@@ -42,6 +48,26 @@ def test_clone_unmanaged():
 
     assert open(tmp1.name).read() == open(inp1).read()
     assert open(tmp2.name).read() == open(inp2).read()
+
+
+def test_clone_unmanaged_disk_full():
+    """
+    Test that running out of space in the middle of a write is an error
+    """
+    conn = utils.URIs.open_testdefault_cached()
+    real_write = os.write
+
+    def _write(fd, data):
+        # Only the first 100 bytes fit
+        if os.fstat(fd).st_size:
+            raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+        return real_write(fd, data[:100])
+
+    with tempfile.NamedTemporaryFile() as tmp:
+        creator = diskbackend.CloneStorageCreator(conn, tmp.name, __file__, 1, False)
+        with unittest.mock.patch("os.write", _write):
+            with pytest.raises(RuntimeError, match=os.strerror(errno.ENOSPC)):
+                creator.create(progress.ensure_meter(None))
 
 
 def test_generate_name():
