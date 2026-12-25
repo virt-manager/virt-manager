@@ -2025,6 +2025,8 @@ class ParserCloudInit(VirtCLIParser):
         cls.add_arg("disable", "disable", is_onoff=True)
         cls.add_arg("root-ssh-key", "root_ssh_key")
         cls.add_arg("clouduser-ssh-key", "clouduser_ssh_key")
+        cls.add_arg("clouduser-password-generate", "clouduser_password_generate", is_onoff=True)
+        cls.add_arg("clouduser-password-file", "clouduser_password_file")
         cls.add_arg("user-data", "user_data")
         cls.add_arg("meta-data", "meta_data")
         cls.add_arg("network-config", "network_config")
@@ -2041,6 +2043,7 @@ def parse_cloud_init(optstr):
 
     parser = ParserCloudInit(optstr)
     if parser.parse(ret):
+        ret.validate()
         return ret
 
 

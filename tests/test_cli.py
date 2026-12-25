@@ -1428,6 +1428,28 @@ c.add_compare(
     "cloud-init-options6",
     env={"VIRTINST_TEST_SUITE_PRINT_CLOUDINIT": "1"},
 )  # --cloud-init network URLs
+c.add_compare(
+    "--disk %(EXISTIMG1)s --os-variant fedora28 --cloud-init clouduser-password-file=%(USER-PASSWORD-FILE)s,disable=on",
+    "cloud-init-options7",
+    env={"VIRTINST_TEST_SUITE_PRINT_CLOUDINIT": "1"},
+)  # --cloud-init clouduser-password-file
+c.add_compare(
+    "--disk %(EXISTIMG1)s --os-variant fedora28 --cloud-init clouduser-password-generate=yes,clouduser-ssh-key=%(XMLDIR)s/cloudinit/ssh-key2.txt",
+    "cloud-init-options8",
+    env={"VIRTINST_TEST_SUITE_PRINT_CLOUDINIT": "1"},
+)  # --cloud-init clouduser-password-generate
+c.add_valid(
+    "--disk %(EXISTIMG1)s --os-variant fedora28 --cloud-init clouduser-password-generate=yes",
+    grep="Password for first login of the default cloud user is",
+)  # generated clouduser password is printed
+c.add_invalid(
+    "--disk %(EXISTIMG1)s --os-variant fedora28 --cloud-init root-password-generate=yes,clouduser-password-file=%(USER-PASSWORD-FILE)s",
+    grep="can't be used together",
+)  # root and clouduser passwords conflict
+c.add_invalid(
+    "--disk %(EXISTIMG1)s --os-variant fedora28 --cloud-init clouduser-password-generate=yes,clouduser-password-file=%(USER-PASSWORD-FILE)s",
+    grep="can't be used together",
+)  # generated and file clouduser password conflict
 c.add_invalid(
     "--disk none --osinfo fedora28 --cloud-init user-data=badurl://example.com",
     env={"VIRTINST_TEST_SUITE_PRINT_CLOUDINIT": "1"},

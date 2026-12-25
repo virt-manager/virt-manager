@@ -247,3 +247,32 @@ def test_misc_meter():
     # BaseMeter coverage
     meter = _progresspriv.BaseMeter()
     _test_meter_values(meter)
+
+
+def test_misc_cloudinit_clouduser_password(tmp_path):
+    """
+    The clouduser password is written as a YAML double-quoted scalar,
+    so characters that are special in YAML survive
+    """
+    import json
+
+    from virtinst.install.cloudinit import CloudInitData
+
+    password = 'pa: ss #"word\\ 1'
+    pwfile = tmp_path / "password.txt"
+    pwfile.write_text(password + "\nsecond line is ignored\n")
+
+    data = CloudInitData()
+    data.clouduser_password_file = str(pwfile)
+    lines = data._create_userdata_content().splitlines()  # pylint: disable=protected-access
+    assert lines[1].startswith("password: ")
+    assert json.loads(lines[1][len("password: ") :]) == password
+    assert lines[2:4] == ["chpasswd:", "  expire: False"]
+
+    data = CloudInitData()
+    data.clouduser_password_generate = True
+    lines = data._create_userdata_content().splitlines()  # pylint: disable=protected-access
+    generated = data.get_clouduser_password_if_generated()
+    assert len(generated) == 16
+    assert lines[1] == 'password: "%s"' % generated
+    assert lines[2:4] == ["chpasswd:", "  expire: True"]

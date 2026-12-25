@@ -781,10 +781,20 @@ class WaitHandler:
 
 def _print_cloudinit_passwd(installer):
     passwd = installer.get_generated_password()
-    if not passwd:
+    userpasswd = installer.get_generated_clouduser_password()
+    if not passwd and not userpasswd:
         return
 
-    print_stdout(_("Password for first root login is: %s") % passwd, do_force=True, do_log=False)
+    if passwd:
+        print_stdout(
+            _("Password for first root login is: %s") % passwd, do_force=True, do_log=False
+        )
+    if userpasswd:
+        print_stdout(
+            _("Password for first login of the default cloud user is: %s") % userpasswd,
+            do_force=True,
+            do_log=False,
+        )
 
     stdins = [sys.stdin]
     timeout = 10

@@ -571,6 +571,10 @@ class Installer:
         if self._cloudinit_data:
             return self._cloudinit_data.get_password_if_generated()
 
+    def get_generated_clouduser_password(self):
+        if self._cloudinit_data:
+            return self._cloudinit_data.get_clouduser_password_if_generated()
+
     ##########################
     # guest install handling #
     ##########################
