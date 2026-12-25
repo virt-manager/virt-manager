@@ -914,6 +914,21 @@ Sub options are:
     distro cloud image. Some common ones are documented here:
     https://docs.openstack.org/image-guide/obtain-images.html
 
+``clouduser-password-generate=on``
+    Generate a new password for the default cloud-init user account. Like
+    with root-password-generate, virt-install prints the generated password
+    to the console and pauses for 10 seconds, and the password has to be
+    changed at the first login.
+
+``clouduser-password-file=``
+    A file used to set the password of the default cloud-init user account,
+    for example to log in on the VM console. Only the first line of the file
+    is used, like with root-password-file.
+
+    The clouduser-password options can't be combined with the
+    root-password options, because cloud-init ignores the default user's
+    password when the root password is set.
+
 ``network-config=``
     Specify a cloud-init network-config file to add directly to the iso.
     Can be path to local file or URL.
