@@ -129,7 +129,27 @@ def _build_clone_vol_install(orig_disk, new_disk):
     return vol_install
 
 
-def _build_clone_disk(orig_disk, clonepath, allow_create, sparse):
+def _set_clone_overlay(orig_disk, new_disk):
+    """
+    Set up new_disk to be a copy of only the top qcow2 layer of orig_disk
+    """
+    if orig_disk.conn.is_remote():
+        raise ValueError(_("Keeping the backing store is not supported for remote connections."))
+
+    path = orig_disk.get_source_path()
+    if orig_disk.driver_type != "qcow2" or not os.path.isfile(path):
+        raise ValueError(
+            _("Keeping the backing store requires a qcow2 file, but '%s' is not one.") % path
+        )
+    if new_disk.type != new_disk.TYPE_FILE:
+        raise ValueError(
+            _("Keeping the backing store requires the new disk to be a file: '%s'")
+            % new_disk.get_source_path()
+        )
+    new_disk.set_local_overlay_to_clone(orig_disk)
+
+
+def _build_clone_disk(orig_disk, clonepath, allow_create, sparse, keep_backingstore=False):
     conn = orig_disk.conn
     device = DeviceDisk.DEVICE_DISK
     if not clonepath:
@@ -140,6 +160,11 @@ def _build_clone_disk(orig_disk, clonepath, allow_create, sparse):
     new_disk.device = device
 
     if not allow_create:
+        new_disk.validate()
+        return new_disk
+
+    if keep_backingstore and orig_disk.get_source_path():
+        _set_clone_overlay(orig_disk, new_disk)
         new_disk.validate()
         return new_disk
 
@@ -235,6 +260,7 @@ class _CloneDiskInfo:
 
         self._share_msg = _get_shareable_msg(self.disk)
         self._newpath_msg = None
+        self._keep_backingstore = False
 
         self._action = None
         self.set_clone_requested()
@@ -263,6 +289,14 @@ class _CloneDiskInfo:
     def set_preserve_requested(self):
         self._set_action(self._ACTION_PRESERVE)
 
+    def set_keep_backingstore(self, val):
+        """
+        If True, cloning copies only the top qcow2 layer, and the new disk
+        shares the backing file of the original. Must be set before the
+        new path is.
+        """
+        self._keep_backingstore = bool(val)
+
     def set_new_path(self, path, sparse):
         allow_create = not self.is_preserve_requested()
         if allow_create:
@@ -271,7 +305,9 @@ class _CloneDiskInfo:
                 return
 
         try:
-            self.new_disk = Cloner.build_clone_disk(self.disk, path, allow_create, sparse)
+            self.new_disk = Cloner.build_clone_disk(
+                self.disk, path, allow_create, sparse, self._keep_backingstore
+            )
         except Exception as e:
             log.debug("Error setting clone path.", exc_info=True)
             err = _("Could not use path '%(path)s' for cloning: %(error)s") % {
@@ -316,8 +352,8 @@ class Cloner:
         return _generate_clone_path(origname, newname, origpath, cb_exists)
 
     @staticmethod
-    def build_clone_disk(orig_disk, clonepath, allow_create, sparse):
-        return _build_clone_disk(orig_disk, clonepath, allow_create, sparse)
+    def build_clone_disk(orig_disk, clonepath, allow_create, sparse, keep_backingstore=False):
+        return _build_clone_disk(orig_disk, clonepath, allow_create, sparse, keep_backingstore)
 
     def __init__(self, conn, src_name=None, src_xml=None):
         self.conn = conn

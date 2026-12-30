@@ -2701,6 +2701,26 @@ c.add_invalid(
 )  # catch failure of clone path setting
 c.add_invalid(_CLONE_NET_HTTP + " --auto-clone", grep="'http' is not cloneable")
 c.add_invalid(
+    _CLONE_MANAGED + " --auto-clone --keep-backingstore --reflink",
+    grep="--keep-backingstore can not be used with --reflink",
+)
+c.add_invalid(
+    _CLONE_MANAGED + " --auto-clone --keep-backingstore --preserve-data",
+    grep="--keep-backingstore can not be used with --preserve-data",
+)
+c.add_invalid(
+    _CLONE_MANAGED + " --auto-clone --keep-backingstore --nonsparse",
+    grep="--keep-backingstore can not be used with --nonsparse",
+)
+c.add_invalid(
+    "--connect %(URI-TEST-REMOTE)s -o test-clone-simple --auto-clone --keep-backingstore",
+    grep="not supported for remote connections",
+)
+c.add_invalid(
+    "--connect %(URI-TEST-FULL)s -o test-clone-simple --auto-clone --keep-backingstore",
+    grep="requires a qcow2 file",
+)  # path only exists in the test driver
+c.add_invalid(
     _CLONE_NET_RBD + " --connect %(URI-TEST-FULL)s --auto-clone",
     grep="Cloning rbd volumes is not yet supported",
 )

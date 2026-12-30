@@ -793,6 +793,15 @@ class DeviceDisk(Device):
             self.conn, self.get_source_path(), disk.get_source_path(), disk.get_size(), sparse
         )
 
+    def set_local_overlay_to_clone(self, disk):
+        """
+        Set a qcow2 path to manually clone, copying only the top layer and
+        keeping the reference to its backing file
+        """
+        self._storage_backend = diskbackend.CloneOverlayStorageCreator(
+            self.conn, self.get_source_path(), disk.get_source_path()
+        )
+
     #####################
     # Utility functions #
     #####################
