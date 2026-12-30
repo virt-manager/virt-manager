@@ -126,6 +126,24 @@ storage options via -file.
     a VM XML template, but not the storage contents.
 
 
+``--keep-backingstore``
+    Only copy the top layer of qcow2 disk images. The new disks use the same
+    backing files as the original disks, which are not copied. This is faster
+    and uses less space than the default, which merges the whole backing chain
+    into one new image.
+
+    This requires every cloned disk to be a qcow2 file with a backing file, on a
+    local connection, and ``virt-clone`` must be able to read the original disk.
+    Use ``--skip-copy`` for disks that shouldn't be cloned. The new disk paths
+    must not exist yet. If a disk image has a relative backing file path, the
+    path must also be correct from the location of the new disk.
+
+    The backing files must not be changed or removed as long as any VM uses them.
+
+    This can't be combined with ``--nonsparse``, ``--preserve-data``, or
+    ``--reflink``.
+
+
 ``--reflink``
     Perform a lightweight copy. This is much faster if source images and destination
     images are all on the same btrfs filesystem. This only works for raw format disk

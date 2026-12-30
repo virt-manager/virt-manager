@@ -4,6 +4,7 @@
 # See the COPYING file in the top-level directory.
 
 import argparse
+import os
 import sys
 
 from . import cli
@@ -60,6 +61,31 @@ def _process_disks(options, cloner):
             newpath = None
         diskinfo.set_new_path(newpath, options.sparse)
         diskinfo.raise_error()
+
+
+def _validate_keep_backingstore(options):
+    if not options.keep_backingstore:
+        return
+
+    conflicts = {
+        "--nonsparse": not options.sparse,
+        "--preserve-data": options.preserve,
+        "--reflink": options.reflink,
+    }
+    for name, is_set in conflicts.items():
+        if is_set:
+            fail(_("--keep-backingstore can not be used with %s") % name)
+
+
+def _validate_unique_paths(cloner):
+    paths = set()
+    for diskinfo in cloner.get_nonshare_diskinfos():
+        path = diskinfo.new_disk.get_source_path()
+        if not path:
+            continue
+        if os.path.realpath(path) in paths:
+            fail(_("Path '%s' is used for more than one new disk.") % path)
+        paths.add(os.path.realpath(path))
 
 
 def _validate_disks(cloner):
@@ -142,6 +168,16 @@ def parse_args():
         ),
     )
     stog.add_argument(
+        "--keep-backingstore",
+        action="store_true",
+        help=_(
+            "Only copy the top layer of qcow2 disk images. The new disks "
+            "use the same backing files as the original disks. "
+            "This requires every cloned disk to be a local qcow2 file "
+            "with a backing file."
+        ),
+    )
+    stog.add_argument(
         "--nvram", dest="new_nvram", help=_("New file to use as storage for nvram VARS")
     )
 
@@ -192,6 +228,8 @@ def main(conn=None):
             )
         )
 
+    _validate_keep_backingstore(options)
+
     src_name, src_xml = _process_src(options)
     cloner = Cloner(conn, src_name, src_xml)
 
@@ -211,6 +249,10 @@ def main(conn=None):
             diskinfo.set_clone_requested()
         if diskinfo.disk.target in skip_targets:
             diskinfo.set_share_requested()
+
+    if options.keep_backingstore:
+        for diskinfo in cloner.get_nonshare_diskinfos():
+            diskinfo.set_keep_backingstore(True)
 
     if options.preserve:
         for diskinfo in cloner.get_nonshare_diskinfos():
@@ -234,6 +276,8 @@ def main(conn=None):
     cloner.prepare()
 
     _validate_disks(cloner)
+    if options.keep_backingstore:
+        _validate_unique_paths(cloner)
 
     run = True
     if options.xmlonly:

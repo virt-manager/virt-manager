@@ -9,6 +9,7 @@
 import os
 import re
 import stat
+import struct
 import subprocess
 
 import libvirt
@@ -664,6 +665,151 @@ class CloneStorageCreator(_StorageCreator):
                 os.close(src_fd)
             if dst_fd is not None:
                 os.close(dst_fd)
+
+
+def _read_qcow2_backing_file(path):
+    """
+    Return the backing file string of a qcow2 image, exactly as stored
+    in the image header.
+
+    The libvirt volume XML isn't enough here: it only reports the resolved
+    path, so we couldn't tell if the image uses a relative reference.
+    """
+    with open(path, "rb") as fobj:
+        header = fobj.read(104)
+        if not header.startswith(b"QFI\xfb"):
+            raise ValueError(_("'%s' is not a qcow2 image.") % path)
+
+        # The header is 72 bytes for version 2, and at least 104 for version 3
+        truncated = len(header) < 72
+        if not truncated:
+            version, offset, size = struct.unpack(">IQI", header[4:20])
+            if version not in [2, 3]:
+                raise ValueError(
+                    _("'%(path)s' has unsupported qcow2 version %(version)s.")
+                    % {"path": path, "version": version}
+                )
+            if version == 3:
+                truncated = len(header) < 104 or struct.unpack(">I", header[100:])[0] < 104
+        if truncated:
+            raise ValueError(_("'%s' has a truncated qcow2 header.") % path)
+
+        # Incompatible feature bit 2: guest data is in a separate raw file,
+        # which would end up being written to by both VMs
+        if version == 3 and struct.unpack(">Q", header[72:80])[0] & (1 << 2):
+            raise ValueError(_("'%s' uses an external data file.") % path)
+
+        if not offset:
+            raise ValueError(_("'%s' does not have a backing file.") % path)
+
+        # The qcow2 spec limits the name to 1023 bytes
+        backing = b""
+        if 0 < size <= 1023 and offset < os.fstat(fobj.fileno()).st_size:
+            fobj.seek(offset)
+            backing = fobj.read(size)
+        if not backing or len(backing) != size or b"\0" in backing:
+            raise ValueError(_("'%s' has an invalid backing file name.") % path)
+        return os.fsdecode(backing)
+
+
+class CloneOverlayStorageCreator(CloneStorageCreator):
+    """
+    Handles copying only the top layer of a local qcow2 image, so the
+    new image uses the same backing file as the original.
+    """
+
+    def __init__(self, conn, output_path, input_path):
+        # The space we need is the size of the top layer file, and not
+        # the virtual disk size that libvirt reports for volumes
+        size = float(_get_size(input_path)) / 1024.0 / 1024.0 / 1024.0
+        CloneStorageCreator.__init__(self, conn, output_path, input_path, size, True)
+
+    def get_driver_type(self):
+        return "qcow2"
+
+    def _validate_backing_file(self):
+        backing = _read_qcow2_backing_file(self._input_path)
+        if re.match(r"[^/:]*:", backing):
+            # qemu 'protocol:' syntax, like nbd:// or json:. These don't
+            # depend on the image location, and we can't check they exist
+            return
+
+        # Relative names are resolved against the directory of the overlay
+        srcpath = os.path.join(os.path.dirname(self._input_path), backing)
+        dstpath = os.path.join(os.path.dirname(self._output_path), backing)
+        if not os.path.exists(srcpath):
+            raise ValueError(
+                _("Backing file '%(backing)s' of '%(path)s' does not exist or is not accessible.")
+                % {"backing": backing, "path": self._input_path}
+            )
+        if os.path.realpath(srcpath) != os.path.realpath(dstpath):
+            raise ValueError(
+                _(
+                    "'%(path)s' uses relative backing file '%(backing)s', which "
+                    "can not be found from the location of the new disk."
+                )
+                % {"backing": backing, "path": self._input_path}
+            )
+
+    def validate(self):
+        if os.path.lexists(self._output_path):
+            raise ValueError(_("'%s' already exists.") % self._output_path)
+        self._validate_backing_file()
+        CloneStorageCreator.validate(self)
+
+    def _copy_data(self, src, dst, meter):
+        block_size = 64 * 1024
+        zeros = b"\0" * block_size
+        total = 0
+        while True:
+            data = src.read(block_size)
+            if not data:
+                break
+            if data == zeros:
+                dst.seek(block_size, os.SEEK_CUR)
+            else:
+                dst.write(data)
+            total += len(data)
+            meter.update(total)
+
+        # Needed if the file ends with a hole
+        dst.truncate()
+        # Some filesystems only report write errors at this point
+        os.fsync(dst.fileno())
+
+    def _clone_local(self, meter, size_bytes):
+        log.debug("Cloning top layer %s to %s", self._input_path, self._output_path)
+
+        def opener(path, flags):
+            return os.open(path, flags, 0o640)
+
+        created = False
+        try:
+            with open(self._input_path, "rb") as src:
+                # Mode 'x' fails if the path exists, so on error we only ever
+                # remove a file that we created
+                with open(self._output_path, "xb", opener=opener) as dst:
+                    created = True
+                    self._copy_data(src, dst, meter)
+        except BaseException as e:
+            log.debug("Error while cloning", exc_info=True)
+            if created:
+                self._remove_output()
+            if not isinstance(e, OSError):
+                raise
+            msg = _("Error cloning diskimage %(inputpath)s to %(outputpath)s: %(error)s") % {
+                "inputpath": self._input_path,
+                "outputpath": self._output_path,
+                "error": str(e),
+            }
+            raise RuntimeError(msg) from None
+        meter.end()
+
+    def _remove_output(self):
+        try:
+            os.unlink(self._output_path)
+        except OSError as e:  # pragma: no cover
+            log.warning("Failed to remove incomplete file '%s': %s", self._output_path, e)
 
 
 class StorageBackendStub(_StorageBase):
