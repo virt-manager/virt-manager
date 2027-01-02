@@ -32,6 +32,15 @@ class DeviceRng(Device):
     # Default config #
     ##################
 
+    @staticmethod
+    def default_random_device(conn):
+        if conn.is_bhyve():
+            # bhyve only accepts /dev/random
+            return "/dev/random"
+        if conn.support.conn_rng_urandom():
+            return "/dev/urandom"
+        return "/dev/random"
+
     def set_defaults(self, guest):
         if not self.model:
             self.model = "virtio"

@@ -1125,6 +1125,55 @@ def testGuestXMLDeviceMatch():
             raise AssertionError("guest.find_device failed for dev=%s" % srcdev)
 
 
+def testGuestDefaultRNGDeviceMatch():
+    """
+    Test that the default RNG device matches its parsed XML, which is
+    needed for removing it in 'Customize configuration before install'
+    """
+    conn = utils.URIs.open_kvm()
+    guest = virtinst.Guest(conn)
+    guest.name = "foo"
+    guest.set_os_name("fedora27")
+    guest.set_defaults(guest)
+
+    rngdev = guest.devices.rng[0]
+    newdev = virtinst.DeviceRng(conn, rngdev.get_xml())
+    assert guest.find_device(newdev) == rngdev
+
+
+def testGuestDefaultRNGDevice():
+    """
+    Test default RNG device corner cases
+    """
+
+    def _make_guest(conn, arch=None, machine=None):
+        guest = virtinst.Guest(conn)
+        guest.name = "foo"
+        if arch:
+            guest.os.arch = arch
+        if machine:
+            guest.os.machine = machine
+        guest.set_os_name("fedora27")
+        return guest
+
+    # qemu machine type without virtio support
+    conn = utils.URIs.openconn(utils.URIs.kvm_armv7l)
+    guest = _make_guest(conn, arch="armv7l", machine="vexpress-a9")
+    guest.set_defaults(guest)
+    assert not guest.devices.rng
+
+    # domcaps <rng> doesn't list the 'random' backend
+    conn = utils.URIs.open_kvm()
+    guest = _make_guest(conn)
+    with unittest.mock.patch("virtinst.DomainCapabilities.supports_rng_random", return_value=False):
+        guest.set_defaults(guest)
+    assert not guest.devices.rng
+
+    # libvirt older than 1.3.4 only accepts /dev/random
+    conn = utils.URIs.openconn(utils.URIs.kvm_x86 + ",libver=1003003")
+    assert virtinst.DeviceRng.default_random_device(conn) == "/dev/random"
+
+
 def testControllerAttachedDevices():
     """
     Test DeviceController.get_attached_devices

@@ -43,6 +43,14 @@
       </enum>
     </video>
     <hostdev supported='no'/>
+    <rng supported='yes'>
+      <enum name='model'>
+        <value>virtio</value>
+      </enum>
+      <enum name='backendModel'>
+        <value>random</value>
+      </enum>
+    </rng>
     <sound supported='yes'>
       <enum name='model'>
         <value>ich7</value>

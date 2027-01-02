@@ -95,6 +95,9 @@ class _URIs:
         self.bhyve_nosound = (
             _m("bhyve:///") + _caps("bhyve.xml") + _domcaps("bhyve-domcaps-nosound.xml")
         )
+        self.bhyve_norng = (
+            _m("bhyve:///") + _caps("bhyve.xml") + _domcaps("bhyve-domcaps-norng.xml")
+        )
 
         _uri_qemu = _m("qemu:///system")
 

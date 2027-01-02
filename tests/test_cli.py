@@ -2048,6 +2048,11 @@ c.add_invalid(
     grep="No sound device model is supported",
 )  # domcaps reports sound as unsupported
 
+c = vinst.add_category(
+    "bhyve-norng", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve_norng
+)
+c.add_compare("--os-variant fedora27", "bhyve-no-rng")  # domcaps without <rng>: no default RNG
+
 
 ###########################
 # qemu hvf specific tests #
