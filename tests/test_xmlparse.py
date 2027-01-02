@@ -1125,6 +1125,22 @@ def testGuestXMLDeviceMatch():
             raise AssertionError("guest.find_device failed for dev=%s" % srcdev)
 
 
+def testGuestDefaultRNGDeviceMatch():
+    """
+    Test that the default RNG device matches its parsed XML, which is
+    needed for removing it in 'Customize configuration before install'
+    """
+    conn = utils.URIs.open_kvm()
+    guest = virtinst.Guest(conn)
+    guest.name = "foo"
+    guest.set_os_name("fedora27")
+    guest.set_defaults(guest)
+
+    rngdev = guest.devices.rng[0]
+    newdev = virtinst.DeviceRng(conn, rngdev.get_xml())
+    assert guest.find_device(newdev) == rngdev
+
+
 def testControllerAttachedDevices():
     """
     Test DeviceController.get_attached_devices

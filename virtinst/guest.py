@@ -1295,7 +1295,7 @@ class Guest(XMLBuilder):
             and self.conn.support.conn_rng_urandom()
         ):
             dev = DeviceRng(self.conn)
-            dev.type = "random"
+            dev.backend_model = DeviceRng.TYPE_RANDOM
             dev.device = "/dev/urandom"
             self.add_device(dev)
 
