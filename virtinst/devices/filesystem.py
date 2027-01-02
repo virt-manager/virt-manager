@@ -115,10 +115,9 @@ class DeviceFilesystem(Device):
     ##############
 
     def validate_target(self, target):
-        # In case of qemu for default fs type (mount) target is not
-        # actually a directory, it is merely a arbitrary string tag
-        # that is exported to the guest as a hint for where to mount
-        if (self.conn.is_qemu() or self.conn.is_test()) and (
+        # For QEMU and bhyve, the target of a mount filesystem is a tag
+        # that the guest uses to identify the share.
+        if (self.conn.is_qemu() or self.conn.is_test() or self.conn.is_bhyve()) and (
             self.type is None or self.type == self.TYPE_MOUNT
         ):
             return

@@ -2039,6 +2039,10 @@ c.add_compare("--osinfo fedora28 --import --disk %(EXISTIMG1)s --cloud-init", "b
 c.add_compare(
     "--osinfo generic --disk none --pxe --sound default", "bhyve-sound-default"
 )  # default sound model is picked from domcaps
+c.add_compare(
+    "--osinfo generic --import --disk %(EXISTIMG1)s --filesystem /shared/dir,shared_dir,readonly=on",
+    "bhyve-9p-readonly",
+)
 
 c = vinst.add_category(
     "bhyve-nosound", "--name foobhyve --noautoconsole --connect " + utils.URIs.bhyve_nosound
