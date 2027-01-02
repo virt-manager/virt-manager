@@ -1279,7 +1279,10 @@ class Guest(XMLBuilder):
             return
         if self.devices.rng:
             return
-        if not (
+        if not self.osinfo.supports_virtiorng(self._extra_drivers):
+            return
+
+        if self.conn.is_qemu() and not (
             self.os.is_x86()
             or self.os.is_arm_machvirt()
             or self.os.is_riscv_virt()
@@ -1289,15 +1292,19 @@ class Guest(XMLBuilder):
         ):
             return
 
-        if (
-            self.conn.is_qemu()
-            and self.osinfo.supports_virtiorng(self._extra_drivers)
-            and self.conn.support.conn_rng_urandom()
-        ):
-            dev = DeviceRng(self.conn)
-            dev.backend_model = DeviceRng.TYPE_RANDOM
-            dev.device = DeviceRng.default_random_device(self.conn)
-            self.add_device(dev)
+        domcaps = self.lookup_domcaps()
+        if domcaps.devices.rng.present:
+            if not domcaps.supports_rng_random():
+                return
+        elif not (self.conn.is_qemu() and self.conn.support.conn_rng_urandom()):
+            # libvirt older than 5.7.0 doesn't report <rng> in domcaps,
+            # keep the old qemu-only behaviour there
+            return
+
+        dev = DeviceRng(self.conn)
+        dev.backend_model = DeviceRng.TYPE_RANDOM
+        dev.device = DeviceRng.default_random_device(self.conn)
+        self.add_device(dev)
 
     def _add_default_tpm(self):
         if self.skip_default_tpm:

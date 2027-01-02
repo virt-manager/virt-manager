@@ -33,6 +33,9 @@
     <video>
       <model type="vga"/>
     </video>
+    <rng model="virtio">
+      <backend model="random">/dev/random</backend>
+    </rng>
     <disk type="file" device="cdrom">
       <source file="/VIRTINST-TESTSUITE/cloudinit.iso"/>
       <target dev="sda" bus="sata"/>
@@ -77,5 +80,8 @@
     <video>
       <model type="vga"/>
     </video>
+    <rng model="virtio">
+      <backend model="random">/dev/random</backend>
+    </rng>
   </devices>
 </domain>

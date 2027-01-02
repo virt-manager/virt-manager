@@ -122,6 +122,7 @@ class _Devices(_CapsBlock):
     channel = XMLChildProperty(_make_capsblock("channel"), is_single=True)
     panic = XMLChildProperty(_make_capsblock("panic"), is_single=True)
     sound = XMLChildProperty(_make_capsblock("sound"), is_single=True)
+    rng = XMLChildProperty(_make_capsblock("rng"), is_single=True)
 
 
 class _Features(_CapsBlock):
@@ -495,6 +496,15 @@ class DomainCapabilities(XMLBuilder):
             return True
 
         return self.devices.redirdev.get_enum("bus").has_value("usb")
+
+    def supports_rng_random(self):
+        """
+        Return True if libvirt advertises support for a virtio RNG
+        with the 'random' backend
+        """
+        models = self.devices.rng.get_enum("model")
+        backends = self.devices.rng.get_enum("backendModel")
+        return models.has_value("virtio") and backends.has_value("random")
 
     def supports_filesystem_virtiofs(self):
         """
