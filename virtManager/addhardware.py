@@ -364,9 +364,7 @@ class vmmAddHardware(vmmGObjectUI):
         self.widget("char-vdagent-clipboard").set_active(True)
 
         # RNG params
-        default_rng = "/dev/random"
-        if self.conn.support.conn_rng_urandom():
-            default_rng = "/dev/urandom"
+        default_rng = DeviceRng.default_random_device(self.conn.get_backend())
         self.widget("rng-device").set_text(default_rng)
 
         # Remaining devices

@@ -1296,7 +1296,7 @@ class Guest(XMLBuilder):
         ):
             dev = DeviceRng(self.conn)
             dev.backend_model = DeviceRng.TYPE_RANDOM
-            dev.device = "/dev/urandom"
+            dev.device = DeviceRng.default_random_device(self.conn)
             self.add_device(dev)
 
     def _add_default_tpm(self):

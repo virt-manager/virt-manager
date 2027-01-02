@@ -1141,6 +1141,15 @@ def testGuestDefaultRNGDeviceMatch():
     assert guest.find_device(newdev) == rngdev
 
 
+def testGuestDefaultRNGDevice():
+    """
+    Test default RNG device corner cases
+    """
+    # libvirt older than 1.3.4 only accepts /dev/random
+    conn = utils.URIs.openconn(utils.URIs.kvm_x86 + ",libver=1003003")
+    assert virtinst.DeviceRng.default_random_device(conn) == "/dev/random"
+
+
 def testControllerAttachedDevices():
     """
     Test DeviceController.get_attached_devices
